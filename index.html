@@ -4,131 +4,156 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Phi Ngã • Khai Sáng Vô Thức • phinga.net</title>
+  <link rel="icon" type="image/png" href="logo_enlightenment.png">
+  <meta property="og:title" content="Phi Ngã — Khai Sáng Vô Thức">
+  <meta property="og:description" content="Nhận tặng miễn phí Ebook Phi Ngã của tác giả Nguyễn Anh Thái & đồng hành cùng Cộng Đồng Khai Sáng Vô Thức.">
+  <meta property="og:image" content="banner_enlightenment.jpg">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body { 
       font-family: 'Plus Jakarta Sans', sans-serif; 
-      background-color: #FAF7F0;
-      color: #2D2723;
+      background-color: #085A75;
+      color: #F0F9FF;
     }
     .serif-display { font-family: 'Cormorant Garamond', serif; }
     .serif-title { font-family: 'Playfair Display', serif; }
     
-    /* Vintage Paper Texture & Styling */
-    .bg-parchment {
-      background-color: #FAF7F0;
-      background-image: radial-gradient(#E8DFC9 0.75px, transparent 0.75px);
-      background-size: 20px 20px;
+    /* Enlightenment Petrol Teal-Blue (true sRGB match to IMG_5221.jpeg: #076682 -> #085A75 -> #05516A) */
+    .bg-enlightenment-hero {
+      background:
+        radial-gradient(circle at 74% 26%, rgba(255, 138, 0, 0.14) 0%, transparent 42%),
+        linear-gradient(135deg, #076682 0%, #085A75 52%, #05516A 100%);
     }
-    .vintage-card {
-      background: #FFFEFA;
-      border: 1px solid #E6DDC8;
-      box-shadow: 0 4px 20px -2px rgba(90, 70, 45, 0.05);
+    .bg-enlightenment-section {
+      background: linear-gradient(180deg, #085A75 0%, #05516A 50%, #085A75 100%);
     }
-    .vintage-border {
-      border: 1px solid #CDBFA8;
-      outline: 3px solid #FAF7F0;
-      outline-offset: -5px;
+    .glass-card {
+      background: rgba(4, 56, 75, 0.82);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(147, 197, 253, 0.28);
+      box-shadow: 0 20px 50px -12px rgba(4, 30, 42, 0.58);
+    }
+    .light-editorial-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4FAFC 100%);
+      border: 1px solid rgba(8, 90, 117, 0.24);
+      box-shadow: 0 18px 40px -10px rgba(4, 42, 56, 0.45);
+      color: #0F293A;
+    }
+    .sun-glow {
+      box-shadow: 0 0 36px rgba(255, 138, 0, 0.38);
+    }
+    .book-shadow {
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55), 0 0 28px rgba(7, 102, 130, 0.35);
     }
   </style>
 </head>
-<body class="bg-parchment antialiased selection:bg-rose-100 selection:text-rose-950 pb-20">
+<body class="antialiased selection:bg-amber-400/30 selection:text-amber-100 pb-20">
 
-  <!-- TOP BAR: THÔNG BÁO VINTAGE -->
-  <div class="bg-[#26201B] text-[#D8CEBC] text-xs py-2.5 px-4 text-center border-b border-[#3D352E] flex items-center justify-center gap-2">
-    <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#E5B54F] animate-pulse"></span>
-    <span class="tracking-wide">Tặng Phẩm Độc Quyền: Ebook <strong>"Phi Ngã — Khai Sáng Vô Thức"</strong> • Tác Giả <strong>Nguyễn Anh Thái</strong></span>
-    <a href="https://zalo.me/g/hjq2jotsedc9dtedeh3y" target="_blank" class="hidden sm:inline-flex items-center gap-1 ml-3 px-3 py-0.5 rounded-full bg-[#234E43] hover:bg-[#1A3B33] text-stone-100 font-semibold transition text-[11px] border border-[#3E6F62]">
+  <!-- TOP BAR: THÔNG BÁO ENLIGHTENMENT -->
+  <div class="bg-[#043F54] text-[#E0F2FE] text-xs py-2.5 px-4 text-center border-b border-sky-300/20 flex items-center justify-center gap-2">
+    <span class="inline-block w-2 h-2 rounded-full bg-[#FF8A00] animate-pulse shadow-[0_0_8px_#FF8A00]"></span>
+    <span class="tracking-wide">Tặng Phẩm Độc Quyền: Ebook <strong class="text-white">"Phi Ngã — Khai Sáng Vô Thức"</strong> • Tác Giả <strong class="text-amber-300">Nguyễn Anh Thái</strong></span>
+    <a href="https://zalo.me/g/hjq2jotsedc9dtedeh3y" target="_blank" class="hidden sm:inline-flex items-center gap-1 ml-3 px-3 py-0.5 rounded-full bg-[#076682] hover:bg-[#097899] text-white font-semibold transition text-[11px] border border-sky-200/35">
       💬 Tham Gia Nhóm Zalo
     </a>
   </div>
 
   <!-- NAVIGATION -->
-  <nav class="bg-[#FFFEFA]/95 backdrop-blur-md sticky top-0 z-40 border-b border-[#E6DDC8] shadow-sm">
+  <nav class="bg-[#05516A]/95 backdrop-blur-md sticky top-0 z-40 border-b border-sky-200/20 shadow-lg">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <span class="w-10 h-10 rounded-full bg-[#8F1C28] text-[#FDF9F0] font-black flex items-center justify-center text-xl shadow-md border-2 border-[#D4A373]">
-          Φ
-        </span>
-        <div>
-          <span class="serif-display font-bold text-2xl sm:text-3xl tracking-wider text-[#8F1C28]">PHI NGÃ</span>
-          <span class="block text-[11px] font-semibold text-[#234E43] uppercase tracking-[0.2em] -mt-1">Khai Sáng Vô Thức</span>
+      <a href="#tang-sach" class="flex items-center gap-3 group">
+        <div class="w-12 h-12 rounded-2xl bg-white/95 p-1.5 shadow-md border border-amber-400/60 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+          <img src="logo_enlightenment.png" alt="Logo Enlightenment" class="w-full h-full object-contain">
         </div>
-      </div>
+        <div>
+          <span class="serif-display font-bold text-2xl sm:text-3xl tracking-wider text-white">PHI NGÃ</span>
+          <span class="block text-[11px] font-semibold text-amber-400 uppercase tracking-[0.22em] -mt-1">Khai Sáng Vô Thức</span>
+        </div>
+      </a>
 
-      <div class="hidden md:flex items-center gap-7 text-xs font-semibold uppercase tracking-wider text-[#52463B]">
-        <a href="#tang-sach" class="hover:text-[#8F1C28] transition">Tặng Ebook Phi Ngã</a>
-        <a href="#sach-giay" class="hover:text-[#8F1C28] transition">Sách Giấy Tác Phẩm</a>
-        <a href="#khoa-hoc" class="hover:text-[#8F1C28] transition">Khóa Thiền Nguyện</a>
-        <a href="#dong-hanh" class="hover:text-[#8F1C28] transition">Cố Vấn 6 Tháng</a>
+      <div class="hidden md:flex items-center gap-7 text-xs font-semibold uppercase tracking-wider text-cyan-100/85">
+        <a href="#tang-sach" class="hover:text-amber-400 transition">Tặng Ebook Phi Ngã</a>
+        <a href="#sach-giay" class="hover:text-amber-400 transition">Sách Giấy Tác Phẩm</a>
+        <a href="#cong-dong" class="hover:text-amber-400 transition">Khai Sáng Vô Thức</a>
       </div>
 
       <div class="flex items-center gap-3">
-        <a href="https://zalo.me/g/hjq2jotsedc9dtedeh3y" target="_blank" class="hidden sm:flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#234E43] text-[#234E43] hover:bg-[#234E43] hover:text-white text-xs font-bold transition">
+        <a href="https://zalo.me/g/hjq2jotsedc9dtedeh3y" target="_blank" class="hidden sm:flex items-center gap-1.5 px-4 py-2 rounded-full border border-cyan-400/50 text-cyan-200 hover:bg-cyan-500/20 hover:text-white text-xs font-bold transition">
           Nhóm Zalo
         </a>
-        <a href="#nhan-ngay" class="bg-[#8F1C28] hover:bg-[#72151F] text-[#FDF9F0] text-xs sm:text-sm font-bold px-5 py-2.5 rounded-full transition shadow-md border border-[#A62734]">
+        <a href="#nhan-ngay" class="bg-gradient-to-r from-[#FF7A00] to-[#F59E0B] hover:from-[#EA580C] hover:to-[#D97706] text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-full transition shadow-lg shadow-amber-900/30 border border-amber-300/40">
           Tải Ebook Miễn Phí
         </a>
       </div>
     </div>
   </nav>
 
-  <!-- HERO SECTION: TẶNG EBOOK PHI NGÃ KHAI SÁNG VÔ THỨC -->
-  <header id="tang-sach" class="relative pt-12 pb-20 overflow-hidden">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      
+  <!-- HERO SECTION: ENLIGHTENMENT - KHAI SÁNG VÔ THỨC -->
+  <header id="tang-sach" class="relative pt-12 pb-20 overflow-hidden bg-enlightenment-hero border-b border-sky-400/20">
+    <div class="absolute inset-0 bg-gradient-to-b from-[#076682]/20 via-transparent to-[#085A75] pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         
         <!-- Cột Bên Trái: Giới thiệu Ebook Phi Ngã -->
         <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
           
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EAE2D0] border border-[#CDBFA8] text-[#52463B] text-xs font-semibold uppercase tracking-widest">
-            🎁 Tặng Phẩm Ebook • Khai Sáng Vô Thức
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#01466E]/85 border border-sky-300/45 text-amber-300 text-xs font-semibold uppercase tracking-widest shadow">
+            ✨ Tặng Phẩm Độc Quyền • Khai Sáng Vô Thức
           </div>
           
           <div class="space-y-2">
-            <h1 class="serif-display text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-[#8F1C28] leading-[1.05]">
+            <h1 class="serif-display text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.05] drop-shadow-lg">
               PHI NGÃ
             </h1>
-            <p class="serif-display text-2xl sm:text-3xl text-[#234E43] italic tracking-wide">
-              — Khai Sáng Vô Thức —
+            <p class="serif-display text-2xl sm:text-3xl text-amber-300 italic tracking-wide">
+              — Khổ Đau Không Trở Lại • Khai Sáng Vô Thức —
             </p>
-            <p class="text-xs uppercase tracking-widest text-[#786A5C] font-semibold pt-1">
+            <p class="text-xs uppercase tracking-widest text-cyan-200/80 font-semibold pt-1">
               Tác giả: NGUYỄN ANH THÁI • Ebook Độc Quyền Tại phinga.net
             </p>
           </div>
           
-          <p class="text-[#594C40] text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 font-normal">
-            Nhận tặng miễn phí cuốn Ebook <strong>"Phi Ngã — Khai Sáng Vô Thức"</strong> của Thầy Nguyễn Anh Thái. Tác phẩm giúp bạn thấu suốt 95% cơ chế vận hành của tâm trí vô thức, buông xả gánh nặng gồng gánh, làm dịu nỗi lo âu và chạm tới sự an lạc tự tại từ bên trong.
+          <p class="text-cyan-50/90 text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 font-normal">
+            Nhận tặng miễn phí cuốn Ebook <strong class="text-amber-300">"Phi Ngã — Khai Sáng Vô Thức"</strong> của Thầy Nguyễn Anh Thái. Tác phẩm giúp bạn thấu suốt 95% cơ chế vận hành của tâm trí vô thức, buông xả gánh nặng gồng gánh, làm dịu nỗi lo âu và chạm tới sự an lạc tự tại từ bên trong.
           </p>
 
-          <!-- Ảnh minh họa Bìa Sách Phi Ngã & Lợi ích độc giả -->
+          <!-- Ảnh Bìa Sách Phi Ngã Chính Thức & Lợi ích độc giả -->
           <div class="flex flex-col sm:flex-row items-center gap-6 pt-3 justify-center lg:justify-start">
-            <div class="w-36 sm:w-44 shrink-0 rounded-2xl overflow-hidden shadow-2xl border-4 border-white rotate-[-2deg] hover:rotate-0 transition duration-300">
-              <img src="bia_phi_nga.png?v=denvang" alt="Bìa sách Ebook Phi Ngã - Khai Sáng Vô Thức" class="w-full h-auto object-cover">
+            <div class="w-40 sm:w-48 shrink-0 rounded-xl overflow-hidden book-shadow border-2 border-amber-300/60 bg-white rotate-[-2deg] hover:rotate-0 transition duration-300">
+              <img src="bia_phi_nga.jpg" alt="Bìa sách Phi Ngã - Khổ Đau Không Trở Lại - Nguyễn Anh Thái" class="w-full h-auto object-cover">
             </div>
             
-            <div class="space-y-2 text-left text-xs sm:text-sm text-[#594C40]">
-              <div class="flex items-center gap-2">
-                <span class="text-[#234E43] font-bold text-base">✦</span>
+            <div class="space-y-2.5 text-left text-xs sm:text-sm text-cyan-50/90 bg-cyan-950/50 backdrop-blur-sm p-4 rounded-2xl border border-cyan-400/20">
+              <div class="flex items-start gap-2">
+                <span class="text-amber-400 font-bold text-base leading-none mt-0.5">✦</span>
                 <span>Giải mã cơ chế vô thức chi phối nỗi sợ và bất an</span>
               </div>
-              <div class="flex items-center gap-2">
-                <span class="text-[#234E43] font-bold text-base">✦</span>
+              <div class="flex items-start gap-2">
+                <span class="text-amber-400 font-bold text-base leading-none mt-0.5">✦</span>
                 <span>Buông bỏ sự kiểm soát gò bó để đạt tự do nội tâm</span>
               </div>
-              <div class="flex items-center gap-2">
-                <span class="text-[#234E43] font-bold text-base">✦</span>
-                <span>Nhận link tải Ebook PDF chất lượng cao sau 30 giây</span>
+              <div class="flex items-start gap-2">
+                <span class="text-amber-400 font-bold text-base leading-none mt-0.5">✦</span>
+                <span>Nhận link tải Ebook PDF chất lượng cao qua Email sau 30 giây</span>
               </div>
-              <div class="pt-2">
-                <a href="https://zalo.me/g/hjq2jotsedc9dtedeh3y" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#234E43] hover:underline">
-                  👉 Tham gia Nhóm Zalo cùng Chị & Trang ➔
+              <div class="pt-1.5">
+                <a href="https://zalo.me/g/hjq2jotsedc9dtedeh3y" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 hover:text-amber-200 hover:underline">
+                  👉 Tham gia Nhóm Cộng Đồng Khai Sáng Vô Thức ➔
                 </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual Banner Preview -->
+          <div class="pt-2 hidden sm:block">
+            <div class="rounded-2xl overflow-hidden border border-cyan-400/30 shadow-xl max-w-lg mx-auto lg:mx-0 relative group">
+              <img src="banner_enlightenment.jpg" alt="Enlightenment - Khai Sáng Vô Thức" class="w-full h-36 object-cover group-hover:scale-105 transition duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#031520]/80 via-transparent to-transparent flex items-end p-3">
+                <span class="text-[11px] font-semibold text-cyan-100 tracking-wide">Ánh sáng tỉnh thức chạm vào tâm trí vô thức — Cộng Đồng Khai Sáng Vô Thức</span>
               </div>
             </div>
           </div>
@@ -137,39 +162,116 @@
 
         <!-- Cột Bên Phải: Form Điền Nhận Ebook Phi Ngã -->
         <div id="nhan-ngay" class="lg:col-span-5">
-          <div class="vintage-card rounded-3xl p-6 sm:p-9 shadow-xl border-2 border-[#D8CCB5] relative vintage-border">
+          <div class="light-editorial-card rounded-3xl p-6 sm:p-9 relative border-2 border-amber-400/50 sun-glow">
             
             <div class="text-center mb-6">
-              <span class="text-[10px] font-bold uppercase tracking-widest text-[#8F1C28] bg-rose-50 px-3 py-1 rounded-full border border-rose-200">
+              <div class="w-14 h-14 mx-auto mb-2">
+                <img src="logo_enlightenment.png" alt="Logo Enlightenment" class="w-full h-full object-contain">
+              </div>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-[#096886] bg-cyan-50 px-3 py-1 rounded-full border border-cyan-200">
                 Tải Ebook Miễn Phí
               </span>
-              <h3 class="serif-display text-3xl font-bold text-[#26201B] mt-2">Nhận Ebook Phi Ngã</h3>
-              <p class="text-xs text-[#7A6B5C] mt-1">Hệ thống sẽ gửi link tải cuốn Ebook "Phi Ngã — Khai Sáng Vô Thức" về hộp thư của bạn sau 30 giây</p>
+              <h3 class="serif-display text-3xl font-bold text-[#041E2D] mt-2">Nhận Ebook Phi Ngã</h3>
+              <p class="text-xs text-[#475569] mt-1">Hệ thống sẽ gửi link đọc cuốn Ebook "Phi Ngã — Khai Sáng Vô Thức" (trực tiếp trên website) về hộp thư của bạn ngay lập tức</p>
             </div>
 
-            <form class="space-y-4" onsubmit="handleLeadSubmit(event)">
-              <div>
-                <label class="block text-xs font-bold text-[#594C40] uppercase tracking-wider mb-1.5">Họ và Tên</label>
-                <input id="lead_name" type="text" required placeholder="Ví dụ: Hoàng Lan Anh" class="w-full px-4 py-3 rounded-xl bg-[#FAF7F0] border border-[#D5C9B3] focus:border-[#8F1C28] focus:bg-white outline-none text-sm transition">
+            <form id="phiNgaLeadForm" class="space-y-4" onsubmit="handleLeadSubmit(event)">
+              <!-- BƯỚC 1: THÔNG TIN CƠ BẢN -->
+              <div id="step1_box" class="space-y-4">
+                <div>
+                  <label class="block text-xs font-bold text-[#1E3A4C] uppercase tracking-wider mb-1.5">Họ và Tên *</label>
+                  <input id="lead_name" type="text" required placeholder="Ví dụ: Hoàng Lan Anh" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:border-[#096886] focus:ring-2 focus:ring-cyan-500/20 focus:bg-white outline-none text-sm text-slate-900 transition">
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-[#1E3A4C] uppercase tracking-wider mb-1.5">Địa chỉ Email (Nhận link đọc sách) *</label>
+                  <input id="lead_email" type="email" required placeholder="lananh@gmail.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:border-[#096886] focus:ring-2 focus:ring-cyan-500/20 focus:bg-white outline-none text-sm text-slate-900 transition">
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-[#1E3A4C] uppercase tracking-wider mb-1.5">Số điện thoại / Zalo *</label>
+                  <input id="lead_phone" type="tel" required placeholder="0912 345 678" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:border-[#096886] focus:ring-2 focus:ring-cyan-500/20 focus:bg-white outline-none text-sm text-slate-900 transition">
+                </div>
+
+                <button type="button" onclick="goToStep2()" class="w-full py-4 rounded-xl bg-gradient-to-r from-[#FF7A00] via-[#F59E0B] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C] text-white font-bold text-sm tracking-wider uppercase shadow-lg shadow-amber-600/30 transition transform active:scale-95">
+                  Tiếp tục nhận Ebook (Bước 1/2) ➔
+                </button>
               </div>
 
-              <div>
-                <label class="block text-xs font-bold text-[#594C40] uppercase tracking-wider mb-1.5">Địa chỉ Email (Nhận sách)</label>
-                <input id="lead_email" type="email" required placeholder="lananh@gmail.com" class="w-full px-4 py-3 rounded-xl bg-[#FAF7F0] border border-[#D5C9B3] focus:border-[#8F1C28] focus:bg-white outline-none text-sm transition">
+              <!-- BƯỚC 2: BỘ 7 CÂU HỎI SOI CHIẾU TÂM THỨC -->
+              <div id="step2_box" class="hidden space-y-4">
+                <div class="flex items-center justify-between bg-cyan-50 border border-cyan-200 rounded-xl px-3 py-2">
+                  <span class="text-[11px] font-bold text-[#096886] uppercase tracking-wider">Bước 2/2 • 7 Câu Soi Chiếu Tâm Thức</span>
+                  <button type="button" onclick="backToStep1()" class="text-[11px] font-bold text-slate-500 hover:text-slate-800 underline">← Sửa thông tin</button>
+                </div>
+
+                <div class="max-h-[410px] overflow-y-auto pr-1.5 space-y-4 text-left">
+                  <!-- Câu 1 -->
+                  <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+                    <p class="text-xs font-bold text-[#041E2D]">1. Khi gạt bỏ danh vọng, tiền bạc và các vai diễn, trạng thái thật bên trong bạn lúc này là gì?</p>
+                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q1" value="Đủ đầy vật chất nhưng trống rỗng, cô độc" class="mt-0.5 accent-[#096886]"> <span>Có thành công/vật chất ổn định nhưng bên trong trống rỗng, cô độc</span></label>
+                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q1" value="Tâm trí quay cuồng toan tính và sợ mất mát" class="mt-0.5 accent-[#096886]"> <span>Tâm trí quay cuồng bởi toan tính, kiểm soát và nỗi sợ mất mát</span></label>
+                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q1" value="Đang trải qua biến cố lớn, niềm tin cũ sụp đổ" class="mt-0.5 accent-[#096886]"> <span>Đang đứng giữa biến cố lớn, mọi niềm tin từng bám víu đều sụp đổ</span></label>
+                    <input type="text" id="q1_other" placeholder="Hoặc tự viết trạng thái của bạn..." class="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs text-slate-800 outline-none focus:border-[#096886]">
+                  </div>
+
+                  <!-- Câu 2 -->
+                  <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+                    <p class="text-xs font-bold text-[#041E2D]">2. "Lớp áo giáp bản ngã" nào đang khiến bạn khổ đau nhưng vẫn vô thức bảo vệ mỗi ngày?</p>
+                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q2" value="Luôn muốn đúng, được công nhận và chứng tỏ" class="mt-0.5 accent-[#096886]"> <span>Khát khao phải luôn đúng, được công nhận và chứng tỏ bản thân</span></label>
+                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q2" value="Dính mắc sâu vào tình cảm, tiền bạc, kỳ vọng" class="mt-0.5 accent-[#096886]"> <span>Sự dính mắc sâu nặng vào tình cảm, tiền bạc hoặc kỳ vọng người khác</span></label>
+                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q2" value="Sợ cô đơn, sợ bị bỏ rơi nếu buông bỏ vỏ bọc" class="mt-0.5 accent-[#096886]"> <span>Nỗi sợ cô đơn, sợ bị bỏ rơi nếu buông bỏ những vỏ bọc bên ngoài</span></label>
+                    <input type="text" id="q2_other" placeholder="Hoặc tự viết điều đang trói buộc bạn..." class="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs text-slate-800 outline-none focus:border-[#096886]">
+                  </div>
+
+                  <!-- Câu 3 -->
+                  <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+                    <p class="text-xs font-bold text-[#041E2D]">3. Trên hành trình tìm sự bình an trước đây, điều gì khiến bạn vẫn dậm chân tại chỗ?</p>
+                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q3" value="Đọc nhiều sách nhưng bản ngã càng phình to" class="mt-0.5 accent-[#096886]"> <span>Càng đọc nhiều triết lý, bản ngã lại càng phình to thành "cái tôi hiểu biết"</span></label>
+                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q3" value="Ngồi thiền nhưng gặp nghịch cảnh vẫn sân hận, lo âu" class="mt-0.5 accent-[#096886]"> <span>Cố ngồi thiền tìm dễ chịu, nhưng gặp nghịch cảnh sân hận lại trỗi dậy</span></label>
+                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q3" value="Chưa từng thực hành quan sát tâm có hệ thống" class="mt-0.5 accent-[#096886]"> <span>Chưa từng thực hành quan sát tâm một cách có hệ thống bao giờ</span></label>
+                    <input type="text" id="q3_other" placeholder="Hoặc chia sẻ trải nghiệm cũ của bạn..." class="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs text-slate-800 outline-none focus:border-[#096886]">
+                  </div>
+
+                  <!-- Câu 4 -->
+                  <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+                    <p class="text-xs font-bold text-[#041E2D]">4. Nếu Ebook không cho lời an ủi ngọt ngào, mà vạch trần thẳng những ảo tưởng bạn đang bám vào — bạn có sẵn sàng đón nhận?</p>
+                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="radio" name="q4" value="Sẵn sàng - cần sự thật để tỉnh thức" checked class="mt-0.5 accent-[#096886]"> <span>Sẵn sàng — mình cần sự thật để tỉnh thức, không cần lời ru ngủ</span></label>
+                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="radio" name="q4" value="Hơi sợ đối diện nhưng vẫn muốn đọc để soi chiếu" class="mt-0.5 accent-[#096886]"> <span>Hơi sợ đối diện, nhưng vẫn muốn đọc để tự soi chiếu</span></label>
+                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="radio" name="q4" value="Chỉ muốn đọc tham khảo trước" class="mt-0.5 accent-[#096886]"> <span>Muốn đọc tham khảo trước</span></label>
+                  </div>
+
+                  <!-- Câu 5 -->
+                  <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+                    <p class="text-xs font-bold text-[#041E2D]">5. Điều gì thôi thúc bạn tìm đến cánh cửa Khai Sáng Vô Thức vào đúng thời điểm này?</p>
+                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q5" value="Nhìn thấu cơ chế vô thức để tự làm ngọn đèn soi sáng" class="mt-0.5 accent-[#096886]"> <span>Muốn nhìn thấu cơ chế vô thức để tự làm ngọn đèn soi sáng cho chính mình</span></label>
+                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q5" value="Thoát khỏi chi phối của tham - sân - si giữa đời thường" class="mt-0.5 accent-[#096886]"> <span>Muốn thoát khỏi sự chi phối của tham – sân – si ngay giữa đời sống</span></label>
+                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q5" value="Tìm Minh sư và cộng đồng thực chứng (Lớp Tuệ/Vipassana)" class="mt-0.5 accent-[#096886]"> <span>Muốn tìm môi trường thực chứng (Lớp Tuệ / Vipassana) có Minh sư chỉ đường</span></label>
+                  </div>
+
+                  <!-- Câu 6 -->
+                  <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3 space-y-2">
+                    <p class="text-xs font-bold text-[#041E2D]">6. Sau khi nhận sách, bạn có mong muốn được xét duyệt tham gia Cộng Đồng Khai Sáng Vô Thức (Lớp Tuệ) cùng Thầy Thái không?</p>
+                    <label class="flex items-start gap-2 text-xs text-slate-800 font-medium cursor-pointer"><input type="radio" name="q6" value="Có, muốn đăng ký xét duyệt vào Cộng đồng" class="mt-0.5 accent-[#EA580C]"> <span>Có, tôi khao khát được đồng hành và thực chứng cùng Thầy &amp; cộng đồng</span></label>
+                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="radio" name="q6" value="Đọc xong sách rồi lắng nghe trực giác" checked class="mt-0.5 accent-[#EA580C]"> <span>Tôi sẽ đọc sách trước rồi lắng nghe trực giác của mình</span></label>
+                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="radio" name="q6" value="Chỉ xin nhận sách" class="mt-0.5 accent-[#EA580C]"> <span>Tôi chỉ xin nhận sách miễn phí</span></label>
+                  </div>
+
+                  <!-- Câu 7 (Tự viết) -->
+                  <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1.5">
+                    <p class="text-xs font-bold text-[#041E2D]">7. Có một sự thật hoặc nỗi cô độc sâu kín nào trong tâm thức bạn mà chưa một ai xung quanh hiểu được không? <span class="font-normal text-slate-500">(Tự chia sẻ — được bảo mật tuyệt đối)</span></p>
+                    <textarea id="q7_open" rows="3" placeholder="Viết ra những gì bạn thật sự đang gánh chịu trong tâm thức..." class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs text-slate-800 outline-none focus:border-[#096886]"></textarea>
+                  </div>
+                </div>
+
+                <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-[#FF7A00] via-[#F59E0B] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C] text-white font-bold text-sm tracking-wider uppercase shadow-lg shadow-amber-600/30 transition transform active:scale-95">
+                  Hoàn Tất &amp; Tải Ebook Phi Ngã Ngay ➔
+                </button>
               </div>
 
-              <div>
-                <label class="block text-xs font-bold text-[#594C40] uppercase tracking-wider mb-1.5">Số điện thoại / Zalo</label>
-                <input id="lead_phone" type="tel" required placeholder="0912 345 678" class="w-full px-4 py-3 rounded-xl bg-[#FAF7F0] border border-[#D5C9B3] focus:border-[#8F1C28] focus:bg-white outline-none text-sm transition">
-              </div>
-
-              <button type="submit" class="w-full py-4 rounded-xl bg-[#8F1C28] hover:bg-[#72151F] text-[#FDF9F0] font-bold text-sm tracking-wider uppercase shadow-lg shadow-rose-950/20 transition transform active:scale-95 border border-[#A62734]">
-                Tải Ebook Phi Ngã Miễn Phí ➔
-              </button>
-
-              <div class="pt-2 text-center">
-                <p class="text-[11px] text-[#8C7D6D] leading-tight">
-                  🔒 Bảo mật tuyệt đối. Bạn sẽ được nhận vé mời tham gia Workshop Zoom chuyên sâu hàng tuần cùng Chị, Trang và Thầy Thái.
+              <div class="pt-1 text-center">
+                <p class="text-[11px] text-slate-500 leading-tight">
+                  🔒 Bảo mật tuyệt đối. Thông tin được đồng bộ vào hệ thống để gửi đúng Ebook &amp; vé mời Workshop cùng Thầy Thái.
                 </p>
               </div>
             </form>
@@ -181,17 +283,17 @@
   </header>
 
   <!-- BỘ TÁC PHẨM SÁCH GIẤY: PHI DỤC & PHI NGÃ -->
-  <section id="sach-giay" class="py-20 bg-[#F4EFE4] border-y border-[#E2D6C0]">
+  <section id="sach-giay" class="py-20 bg-enlightenment-section border-b border-cyan-500/20">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       
       <div class="text-center max-w-2xl mx-auto mb-14">
-        <span class="text-xs font-bold text-[#8F1C28] uppercase tracking-widest bg-rose-100/60 px-3.5 py-1 rounded-full border border-rose-200">
-          Bộ Tác Phẩm Nền Tảng
+        <span class="text-xs font-bold text-amber-300 uppercase tracking-widest bg-cyan-950/90 px-4 py-1.5 rounded-full border border-amber-400/30">
+          Bộ Tác Phẩm Nền Tảng • NXB Dân Trí &amp; NXB Thanh Niên
         </span>
-        <h2 class="serif-display text-4xl sm:text-5xl font-bold text-[#26201B] mt-3 mb-3">
+        <h2 class="serif-display text-4xl sm:text-5xl font-bold text-white mt-4 mb-3">
           Hai Cuốn Sách Giấy Chuyển Hóa Nội Tâm
         </h2>
-        <p class="text-[#695B4E] text-sm sm:text-base">
+        <p class="text-cyan-100/80 text-sm sm:text-base">
           Được chấp bút bởi Thầy Nguyễn Anh Thái, mang triết lý sâu xa về sự buông bỏ bản ngã và thấu triệt dòng chảy tính nữ.
         </p>
       </div>
@@ -199,70 +301,73 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
         
         <!-- Cuốn 1: Phi Dục -->
-        <div class="vintage-card p-8 rounded-3xl border border-[#D8CCB5] flex flex-col justify-between hover:border-[#8F1C28] transition duration-300">
+        <div class="light-editorial-card p-7 sm:p-8 rounded-3xl flex flex-col justify-between hover:border-amber-400 transition duration-300">
           <div>
-            <div class="flex items-center gap-4 mb-4">
-              <div class="w-16 h-24 rounded-lg overflow-hidden shadow-md shrink-0 border border-stone-200">
-                <img src="bia_phi_duc.png" alt="Phi Dục" class="w-full h-full object-cover">
+            <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 mb-5">
+              <div class="flex gap-2 shrink-0">
+                <div class="w-28 h-40 rounded-xl overflow-hidden shadow-lg border border-slate-200 bg-white hover:scale-105 transition">
+                  <img src="bia_phi_duc.jpg" alt="Bìa trước sách Phi Dục - Chữa Lành Tính Nữ" class="w-full h-full object-cover">
+                </div>
+                <div class="w-24 h-40 rounded-xl overflow-hidden shadow-md border border-slate-200 bg-white hidden sm:block hover:scale-105 transition">
+                  <img src="bia_phi_duc_sau.jpg" alt="Bìa sau sách Phi Dục - Chữa Lành Tính Nữ" class="w-full h-full object-cover">
+                </div>
               </div>
-              <div>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-[#234E43] block">Tác Phẩm Mới Xuất Bản</span>
-                <h3 class="serif-display text-3xl font-bold text-[#8F1C28]">PHI DỤC</h3>
-                <p class="text-xs text-[#7A6B5C] font-semibold italic">— Chữa Lành Tính Nữ —</p>
+              <div class="text-center sm:text-left">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#096886] block">NXB Dân Trí • Tác Phẩm Mới</span>
+                <h3 class="serif-display text-3xl sm:text-4xl font-bold text-[#B91C1C]">PHI DỤC</h3>
+                <p class="text-xs text-emerald-700 font-bold italic mb-2">— Chữa Lành Tính Nữ —</p>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Đóa hồng đỏ nở rộ tượng trưng cho sự khai nở của năng lượng tính nữ thiêng liêng. Giúp phái nữ trút bỏ gánh nặng gồng gánh, chữa lành tổn thương tiềm thức và sống an yên đúng bản tính tự nhiên.
+                </p>
               </div>
             </div>
-            
-            <p class="text-sm text-[#594C40] leading-relaxed mb-6">
-              Đóa hồng đỏ nở rộ trên bìa sách tượng trưng cho sự khai nở của năng lượng tính nữ thiêng liêng. Cuốn sách giúp phái nữ trút bỏ gánh nặng gồng gánh, chữa lành tổn thương tiềm thức và sống an yên, rực rỡ đúng bản tính tự nhiên.
-            </p>
 
-            <ul class="text-xs sm:text-sm text-[#594C40] space-y-2 mb-6">
-              <li class="flex items-center gap-2"><span class="text-[#234E43] font-bold">✓</span> Sách in ấn thẩm mỹ cổ điển, bìa dập nổi cao cấp</li>
-              <li class="flex items-center gap-2"><span class="text-[#234E43] font-bold">✓</span> Kèm cẩm nang bài tập chữa lành tính nữ 21 ngày</li>
+            <ul class="text-xs sm:text-sm text-slate-700 space-y-2 mb-6 bg-cyan-50/60 p-4 rounded-2xl border border-cyan-100">
+              <li class="flex items-center gap-2"><span class="text-[#096886] font-bold">✓</span> Sách in ấn thẩm mỹ chuẩn khổ 13 x 19 cm, xuất bản bởi NXB Dân Trí</li>
+              <li class="flex items-center gap-2"><span class="text-[#096886] font-bold">✓</span> Kèm cẩm nang bài tập chữa lành tính nữ 21 ngày</li>
             </ul>
           </div>
 
-          <div class="pt-4 border-t border-[#EAE1CF] flex items-center justify-between gap-4">
+          <div class="pt-4 border-t border-slate-200 flex items-center justify-between gap-4">
             <div>
-              <span class="text-xs text-[#8C7D6D] block">Giá Bìa Niêm Yết:</span>
-              <span class="text-xl font-bold text-[#8F1C28]">228.000 VNĐ</span>
+              <span class="text-xs text-slate-500 block">Giá Bìa Niêm Yết:</span>
+              <span class="text-2xl font-extrabold text-[#B91C1C]">228.000 VNĐ</span>
             </div>
-            <button onclick="openPaymentModal('Cuốn Sách: Phi Dục - Chữa Lành Tính Nữ', 228000, 'SACH PHIDUC')" class="px-6 py-3 rounded-full bg-[#8F1C28] hover:bg-[#72151F] text-white font-bold text-xs uppercase tracking-wider transition shadow">
+            <button onclick="openPaymentModal('Cuốn Sách: Phi Dục - Chữa Lành Tính Nữ', 228000, 'SACH PHIDUC')" class="px-6 py-3.5 rounded-full bg-gradient-to-r from-[#B91C1C] to-[#991B1B] hover:from-[#991B1B] hover:to-[#7F1D1D] text-white font-bold text-xs uppercase tracking-wider transition shadow-lg">
               Đặt Mua Sách "Phi Dục" ➔
             </button>
           </div>
         </div>
 
         <!-- Cuốn 2: Phi Ngã -->
-        <div class="vintage-card p-8 rounded-3xl border border-[#D8CCB5] flex flex-col justify-between hover:border-[#234E43] transition duration-300">
+        <div class="light-editorial-card p-7 sm:p-8 rounded-3xl flex flex-col justify-between hover:border-cyan-500 transition duration-300">
           <div>
-            <div class="flex items-center gap-4 mb-4">
-              <div class="w-16 h-24 rounded-lg overflow-hidden shadow-md shrink-0 border border-stone-200">
-                <img src="bia_phi_nga.png?v=denvang" alt="Phi Ngã" class="w-full h-full object-cover">
+            <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 mb-5">
+              <div class="w-28 h-40 rounded-xl overflow-hidden shadow-lg shrink-0 border border-slate-200 bg-white hover:scale-105 transition">
+                <img src="bia_phi_nga.jpg" alt="Bìa trước sách Phi Ngã - Khổ Đau Không Trở Lại" class="w-full h-full object-cover">
               </div>
-              <div>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-[#8F1C28] block">Tác Phẩm Cốt Lõi</span>
-                <h3 class="serif-display text-3xl font-bold text-[#234E43]">PHI NGÃ</h3>
-                <p class="text-xs text-[#7A6B5C] font-semibold italic">— Khai Sáng Tiềm Thức —</p>
+              <div class="text-center sm:text-left">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#EA580C] block">NXB Thanh Niên • Tác Phẩm Cốt Lõi</span>
+                <h3 class="serif-display text-3xl sm:text-4xl font-bold text-[#096886]">PHI NGÃ</h3>
+                <p class="text-xs text-emerald-700 font-bold italic mb-2">— Khổ Đau Không Trở Lại —</p>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Cuốn sách khai mở về bản ngã và cơ chế vô thức chi phối hành vi con người. Giúp bạn nhìn thấu những cạm bẫy của tâm trí, thoát khỏi trạng thái kiểm soát quá mức để tìm thấy sự tự do đích thực.
+                </p>
               </div>
             </div>
-            
-            <p class="text-sm text-[#594C40] leading-relaxed mb-6">
-              Cuốn sách khai mở về bản ngã và cơ chế vô thức chi phối hành vi con người. Giúp bạn nhìn thấu những cạm bẫy của tâm trí, thoát khỏi trạng thái kiểm soát quá mức để tìm thấy sự tự do đích thực.
-            </p>
 
-            <ul class="text-xs sm:text-sm text-[#594C40] space-y-2 mb-6">
-              <li class="flex items-center gap-2"><span class="text-[#234E43] font-bold">✓</span> Nền tảng tri thức của Cộng Đồng Khai Sáng Vô Thức</li>
-              <li class="flex items-center gap-2"><span class="text-[#234E43] font-bold">✓</span> Tác phẩm gốc của bản Ebook tặng độc giả</li>
+            <ul class="text-xs sm:text-sm text-slate-700 space-y-2 mb-6 bg-amber-50/60 p-4 rounded-2xl border border-amber-100">
+              <li class="flex items-center gap-2"><span class="text-[#EA580C] font-bold">✓</span> Nền tảng tri thức của Cộng Đồng Khai Sáng Vô Thức</li>
+              <li class="flex items-center gap-2"><span class="text-[#EA580C] font-bold">✓</span> Tác phẩm gốc xuất bản bởi NXB Thanh Niên</li>
             </ul>
           </div>
 
-          <div class="pt-4 border-t border-[#EAE1CF] flex items-center justify-between gap-4">
+          <div class="pt-4 border-t border-slate-200 flex items-center justify-between gap-4">
             <div>
-              <span class="text-xs text-[#8C7D6D] block">Giá Bìa Niêm Yết:</span>
-              <span class="text-xl font-bold text-[#234E43]">250.000 VNĐ</span>
+              <span class="text-xs text-slate-500 block">Giá Bìa Niêm Yết:</span>
+              <span class="text-2xl font-extrabold text-[#096886]">250.000 VNĐ</span>
             </div>
-            <button onclick="openPaymentModal('Cuốn Sách: Phi Ngã - Khai Sáng Tiềm Thức', 250000, 'SACH PHINGA')" class="px-6 py-3 rounded-full bg-[#234E43] hover:bg-[#183931] text-white font-bold text-xs uppercase tracking-wider transition shadow">
+            <button onclick="openPaymentModal('Cuốn Sách: Phi Ngã - Khổ Đau Không Trở Lại', 250000, 'SACH PHINGA')" class="px-6 py-3.5 rounded-full bg-gradient-to-r from-[#096886] to-[#064E67] hover:from-[#064E67] hover:to-[#043647] text-white font-bold text-xs uppercase tracking-wider transition shadow-lg">
               Đặt Mua Sách "Phi Ngã" ➔
             </button>
           </div>
@@ -273,238 +378,135 @@
     </div>
   </section>
 
-  <!-- KHÓA THIỆN NGUYỆN & WORKSHOP -->
-  <section id="khoa-hoc" class="py-20 bg-parchment">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+  <!-- CỘNG ĐỒNG ENLIGHTENMENT -->
+  <section id="cong-dong" class="py-20 bg-[#006E98] text-white relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-amber-400/15 rounded-full blur-3xl -mr-48 -mt-48 pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-96 h-96 bg-sky-300/20 rounded-full blur-3xl -ml-48 -mb-48 pointer-events-none"></div>
 
-      <div class="text-center max-w-2xl mx-auto mb-14">
-        <span class="text-xs font-bold text-[#234E43] uppercase tracking-widest bg-emerald-50 px-3.5 py-1 rounded-full border border-emerald-200">
-          Chương Trình Cộng Đồng
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 relative z-10 text-center">
+      <div class="rounded-3xl p-8 sm:p-12 bg-gradient-to-br from-[#007DA8] via-[#008EBF] to-[#00A6D6] border-2 border-sky-200/40 shadow-2xl">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-white p-2 shadow-lg">
+          <img src="logo_enlightenment.png" alt="Logo Enlightenment" class="w-full h-full object-contain">
+        </div>
+        <span class="text-[11px] font-extrabold uppercase tracking-widest text-amber-300 bg-amber-500/15 px-4 py-1.5 rounded-full border border-amber-400/30 inline-block mb-4">
+          Tham Gia Cộng Đồng
         </span>
-        <h2 class="serif-display text-4xl sm:text-5xl font-bold text-[#26201B] mt-3 mb-3">
-          Khóa Thiền Nguyện & Workshop Định Kỳ
+        <h2 class="serif-display text-3xl sm:text-5xl font-bold text-white leading-tight mb-4">
+          Cộng Đồng Khai Sáng Vô Thức
         </h2>
-        <p class="text-[#695B4E] text-sm sm:text-base">
-          Không gian tu dưỡng và đồng hành được tổ chức trực tiếp bởi Chị & Trang cùng sự cố vấn của Thầy Thái.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        
-        <!-- Khóa 1: Workshop Hàng Tuần -->
-        <div class="vintage-card p-7 rounded-3xl border border-[#D8CCB5] flex flex-col justify-between">
-          <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-100/70 text-[#234E43] inline-block mb-3">
-              Trực Tuyến Hàng Tuần
-            </span>
-            <h3 class="serif-display text-2xl font-bold text-[#26201B] mb-2">Workshop Khai Sáng</h3>
-            <p class="text-xs text-[#8C7D6D] mb-4">Chủ trì: Chị & Trang • Khách mời: Thầy Thái</p>
-            <p class="text-sm text-[#594C40] leading-relaxed mb-4">
-              Không gian hỏi đáp trực tiếp, lắng nghe và giải đáp mọi gút thắt tâm lý, giúp bạn tìm lại điểm tựa bình yên giữa cuộc sống bộn bề.
-            </p>
-          </div>
-          <div class="pt-4 border-t border-[#EAE1CF]">
-            <span class="text-[#234E43] font-bold text-sm block mb-3">Miễn Phí Dành Riêng Cho Độc Giả</span>
-            <a href="https://zalo.me/g/hjq2jotsedc9dtedeh3y" target="_blank" class="block text-center py-3 rounded-xl bg-[#FAF7F0] hover:bg-[#EAE2CF] text-[#26201B] text-xs font-bold uppercase tracking-wider transition border border-[#D5C9B3]">
-              Vào Nhóm Nhận Lịch Zoom
-            </a>
-          </div>
-        </div>
-
-        <!-- Khóa 2: Khóa Thiền Nguyện 30 Ngày (Nổi Bật) -->
-        <div class="vintage-card p-7 rounded-3xl border-2 border-[#8F1C28] shadow-lg flex flex-col justify-between relative bg-white">
-          <div class="absolute -top-3 right-6 bg-[#8F1C28] text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow">
-            Cam Kết Kỷ Luật
-          </div>
-          <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-rose-100/70 text-[#8F1C28] inline-block mb-3">
-              30 Ngày Thực Hành
-            </span>
-            <h3 class="serif-display text-2xl font-bold text-[#8F1C28] mb-2">Khóa Thiền Nguyện "Phi Dục"</h3>
-            <p class="text-xs text-[#8C7D6D] mb-4">Đóng cọc cam kết: 1.000.000 VNĐ</p>
-            <p class="text-sm text-[#594C40] leading-relaxed mb-4">
-              <strong>Hoàn lại 100% tiền cọc sau 30 ngày nếu hoàn thành đủ bài tập.</strong> Khóa học thực chiến giúp bạn tái sinh dòng năng lượng nữ tính, giải tỏa âu lo và thiết lập bình an sâu thẳm.
-            </p>
-          </div>
-          <div class="pt-4 border-t border-[#EAE1CF]">
-            <span class="text-[#8F1C28] font-bold text-sm block mb-3">100% Hoàn Tiền Sau 30 Ngày</span>
-            <button onclick="openPaymentModal('Khóa Thiền Nguyện Phi Dục (30 Ngày)', 1000000, 'THIENNGUYEN PHIDUC')" class="w-full py-3.5 rounded-xl bg-[#8F1C28] hover:bg-[#72151F] text-white text-xs font-bold uppercase tracking-wider transition shadow">
-              Đăng Ký & Quét VietQR ➔
-            </button>
-          </div>
-        </div>
-
-        <!-- Khóa 3: Chữa Lành Nỗi Lo Âu -->
-        <div class="vintage-card p-7 rounded-3xl border border-[#D8CCB5] flex flex-col justify-between">
-          <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100/70 text-[#7A5222] inline-block mb-3">
-              Gói Trị Liệu
-            </span>
-            <h3 class="serif-display text-2xl font-bold text-[#26201B] mb-2">Chữa Lành Nỗi Lo Âu</h3>
-            <p class="text-xs text-[#8C7D6D] mb-4">Lộ trình giải tỏa áp lực & sợ hãi</p>
-            <p class="text-sm text-[#594C40] leading-relaxed mb-4">
-              Dành riêng cho những ai đối diện với tình trạng mất ngủ, căng thẳng kéo dài và cảm giác bất an vô cớ. Phương pháp tiếp cận gốc rễ từ tầng vô thức.
-            </p>
-          </div>
-          <div class="pt-4 border-t border-[#EAE1CF]">
-            <span class="text-[#7A5222] font-bold text-sm block mb-3">Tư Vấn Cá Nhân Hóa</span>
-            <a href="https://zalo.me/g/hjq2jotsedc9dtedeh3y" target="_blank" class="block text-center py-3 rounded-xl bg-[#FAF7F0] hover:bg-[#EAE2CF] text-[#26201B] text-xs font-bold uppercase tracking-wider transition border border-[#D5C9B3]">
-              Liên Hệ Chị & Trang Tư Vấn
-            </a>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- GÓI VIP ĐỒNG HÀNH 6 THÁNG: BẬC THẦY PHI NGÃ -->
-  <section id="dong-hanh" class="py-20 bg-[#26201B] text-[#E8DFC9] border-t border-[#3D352E]">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6">
-      
-      <div class="p-8 sm:p-12 rounded-3xl border-2 border-[#D4A373]/30 bg-gradient-to-br from-[#2D251F] to-[#1F1A16] shadow-2xl relative overflow-hidden">
-        
-        <div class="inline-block px-3.5 py-1 bg-[#D4A373]/20 text-[#D4A373] text-xs font-bold uppercase tracking-widest rounded-full mb-4 border border-[#D4A373]/30">
-          👑 Chương Trình Đồng Hành Cao Cấp Nhất
-        </div>
-        
-        <h2 class="serif-display text-4xl sm:text-5xl font-bold mb-4 text-[#FDF9F0]">
-          Chương Trình 6 Tháng: "Bậc Thầy Phi Ngã"
-        </h2>
-        
-        <p class="text-[#C5B8A3] text-base sm:text-lg leading-relaxed mb-8 max-w-3xl font-light">
-          Được dẫn dắt và đồng hành trực tiếp bởi <strong>Thầy Thái, Chị & Trang</strong> trong suốt 6 tháng. Thiết kế lộ trình chuyển hóa chuyên sâu độc bản cho từng cá nhân, khai mở mọi tiềm năng vô thức và chạm tới tự do đích thực.
+        <p class="text-cyan-100/85 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed mb-8">
+          Tham gia nhóm cộng đồng để cùng nhau trao đổi, chia sẻ trải nghiệm đọc bộ sách <strong class="text-amber-300">Phi Ngã</strong> &amp; <strong class="text-amber-300">Phi Dục</strong>, và nhận thông báo sớm nhất về các buổi giao lưu cùng tác giả Nguyễn Anh Thái.
         </p>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8 text-xs sm:text-sm text-[#DDD3C2]">
-          <div class="flex items-center gap-2.5">
-            <span class="text-[#D4A373] font-bold text-base">✦</span> Cố vấn 1-1 chuyên sâu định kỳ cùng Thầy Thái
-          </div>
-          <div class="flex items-center gap-2.5">
-            <span class="text-[#D4A373] font-bold text-base">✦</span> Tham dự các kỳ tĩnh dưỡng và khai mở trực tiếp
-          </div>
-          <div class="flex items-center gap-2.5">
-            <span class="text-[#D4A373] font-bold text-base">✦</span> Kênh kết nối riêng biệt hỗ trợ chuyển hóa 24/7
-          </div>
-          <div class="flex items-center gap-2.5">
-            <span class="text-[#D4A373] font-bold text-base">✦</span> Số lượng giới hạn, chỉ nhận qua phỏng vấn
-          </div>
-        </div>
-
-        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pt-6 border-t border-[#3D352E]">
-          <div>
-            <span class="text-xs text-[#9E9080] uppercase tracking-wider block">Khoản Đầu Tư Chuyển Hóa:</span>
-            <span class="text-3xl sm:text-4xl font-black text-[#E5B54F]">150.000.000 VNĐ</span>
-          </div>
-
-          <a href="https://zalo.me/g/hjq2jotsedc9dtedeh3y" target="_blank" class="px-8 py-4 rounded-full bg-gradient-to-r from-[#D4A373] to-[#E5B54F] hover:from-[#E5B54F] hover:to-[#D4A373] text-[#26201B] font-extrabold text-xs uppercase tracking-widest transition shadow-xl">
-            Đăng Ký Phỏng Vấn 1-1 ➔
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="https://zalo.me/g/hjq2jotsedc9dtedeh3y" target="_blank" class="px-8 py-4 rounded-full bg-gradient-to-r from-[#FF7A00] to-[#F59E0B] hover:from-[#EA580C] hover:to-[#D97706] text-white font-extrabold text-xs sm:text-sm uppercase tracking-widest transition shadow-xl shadow-amber-900/40">
+            💬 Bấm Vào Đây Để Vào Nhóm Cộng Đồng Zalo ➔
+          </a>
+          <a href="#nhan-ngay" class="px-7 py-4 rounded-full bg-cyan-900/70 hover:bg-cyan-800 text-cyan-100 font-bold text-xs sm:text-sm uppercase tracking-wider transition border border-cyan-400/40">
+            📥 Tải Ebook Phi Ngã Miễn Phí
           </a>
         </div>
       </div>
-
     </div>
   </section>
 
-  <!-- POPUP MODAL: XÁC NHẬN NHẬN SÁCH & MỜI VÀO ZALO -->
-  <div id="leadModal" class="fixed inset-0 bg-stone-950/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-[#FFFEFA] rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl border-2 border-[#D8CCB5] animate-in fade-in zoom-in duration-200">
-      <div class="w-16 h-16 rounded-full bg-emerald-100 text-[#234E43] flex items-center justify-center text-3xl mx-auto mb-4 border border-emerald-300">
-        ✓
+  <!-- POPUP MODAL: BÁO KIỂM TRA EMAIL ĐỂ NHẬN LINK ĐỌC SÁCH -->
+  <div id="leadModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl border-2 border-cyan-500/40 animate-in fade-in zoom-in duration-200 text-slate-800">
+      <div class="w-16 h-16 rounded-full bg-cyan-50 text-[#096886] flex items-center justify-center text-3xl mx-auto mb-4 border border-cyan-200">
+        ✉️
       </div>
-      <h3 class="serif-display text-3xl font-bold text-[#8F1C28] mb-1">Đăng Ký Thành Công!</h3>
-      <p class="text-[#594C40] text-sm mb-5 leading-relaxed">
-        Cuốn Ebook <strong>"Phi Ngã — Khai Sáng Vô Thức"</strong> đã sẵn sàng để bạn đọc ngay:
+      <h3 class="serif-display text-3xl font-bold text-[#041E2D] mb-1">Kiểm Tra Hộp Thư Email!</h3>
+      <p class="text-slate-600 text-sm mb-4 leading-relaxed">
+        Chúng tôi đã gửi thư chào mừng tới <strong id="lead_email_echo" class="text-[#096886]">email của bạn</strong> kèm <strong>link đọc Ebook "Phi Ngã — Khai Sáng Vô Thức"</strong> ngay trên website và link vào <strong>Cộng Đồng Khai Sáng Vô Thức</strong>.
       </p>
 
-      <!-- Nút tải trực tiếp file PDF Phi Ngã -->
-      <div class="mb-5">
-        <a href="PHI_NGA_KHAI_SANG_VO_THUC.pdf?v=denvang" download="PHI_NGA_KHAI_SANG_VO_THUC_THAY_THAI.pdf" class="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl bg-[#8F1C28] hover:bg-[#72151F] text-white font-bold text-xs uppercase tracking-wider shadow-lg transition">
-          📥 BẤM VÀO ĐÂY ĐỂ TẢI FILE PDF SÁCH PHI NGÃ
-        </a>
-      </div>
-
-      <div class="p-4 rounded-2xl bg-[#F4EFE4] border border-[#D8CCB5] text-left mb-6">
-        <div class="flex items-center gap-2 font-bold text-[#234E43] text-sm mb-1">
-          <span>💬 Bước quan trọng tiếp theo:</span>
-        </div>
-        <p class="text-xs text-[#594C40] leading-relaxed mb-3">
-          Mời bạn tham gia nhóm Zalo để nhận thông báo lịch Workshop Zoom trực tiếp cùng Chị, Trang và Thầy Thái:
+      <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-300 border-l-4 border-l-amber-500 text-left mb-4">
+        <p class="text-xs text-amber-900 leading-relaxed">
+          📩 <strong>Lưu ý khi mở Email nhận quà:</strong> Ở lần đầu nhận thư, email có thể tự động rơi vào mục <strong>Quảng cáo (Promotions)</strong> hoặc <strong>Thư rác (Spam)</strong>. Bạn hãy kiểm tra kỹ 2 mục này và bấm <em>"Không phải thư rác"</em> để nhận đầy đủ link đọc sách và lịch Workshop nhé!
         </p>
-        <a href="https://zalo.me/g/hjq2jotsedc9dtedeh3y" target="_blank" class="block text-center w-full py-3.5 rounded-xl bg-[#234E43] hover:bg-[#1A3B33] text-white font-bold text-xs uppercase tracking-wider shadow transition">
-          👉 BẤM VÀO ĐÂY ĐỂ VÀO NHÓM ZALO
+      </div>
+
+      <div class="p-4 rounded-2xl bg-cyan-50/70 border border-cyan-200 text-left mb-6">
+        <div class="flex items-center gap-2 font-bold text-[#096886] text-sm mb-1">
+          <span>💡 Chưa thấy email sau 2 phút?</span>
+        </div>
+        <p class="text-xs text-slate-600 leading-relaxed mb-3">
+          Có thể email bị chặn hoặc nhập nhầm địa chỉ. Bạn nhắn vào nhóm Zalo để được hỗ trợ gửi lại link đọc sách nhé:
+        </p>
+        <a href="https://zalo.me/g/hjq2jotsedc9dtedeh3y" target="_blank" class="block text-center w-full py-3 rounded-xl bg-[#096886] hover:bg-[#064E67] text-white font-bold text-xs uppercase tracking-wider shadow transition">
+          💬 Nhắn Nhóm Zalo Để Được Hỗ Trợ
         </a>
       </div>
 
-      <button onclick="closeLeadModal()" class="text-[#8C7D6D] hover:text-[#594C40] text-xs font-semibold">
+      <button onclick="closeLeadModal()" class="text-slate-400 hover:text-slate-700 text-xs font-semibold">
         Đóng cửa sổ này
       </button>
     </div>
   </div>
 
   <!-- POPUP MODAL: QUÉT VIETQR THANH TOÁN (CẢ 2 TÀI KHOẢN CHỊ NHUNG & TRANG) -->
-  <div id="paymentModal" class="fixed inset-0 bg-stone-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-[#FFFEFA] rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border-2 border-[#D8CCB5] my-8">
+  <div id="paymentModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border-2 border-cyan-500/40 my-8 text-slate-800">
       
-      <div class="flex items-center justify-between pb-4 border-b border-[#EAE1CF] mb-4">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-200 mb-4">
         <div>
-          <span class="text-[11px] font-bold text-[#8F1C28] uppercase tracking-wider block">Thanh Toán Chuyển Khoản Tự Động</span>
-          <h3 id="modal_product_name" class="serif-display text-2xl font-bold text-[#26201B]">Khóa Thiện Nguyện "Phi Dục"</h3>
+          <span class="text-[11px] font-bold text-[#096886] uppercase tracking-wider block">Thanh Toán Chuyển Khoản Tự Động</span>
+          <h3 id="modal_product_name" class="serif-display text-2xl font-bold text-[#041E2D]">Cuốn Sách: Phi Dục - Chữa Lành Tính Nữ</h3>
         </div>
-        <button onclick="closePaymentModal()" class="w-8 h-8 rounded-full bg-[#FAF7F0] text-[#594C40] hover:bg-[#EAE2CF] flex items-center justify-center text-sm font-bold border border-[#D5C9B3]">
+        <button onclick="closePaymentModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center justify-center text-sm font-bold border border-slate-200">
           ✕
         </button>
       </div>
 
       <!-- Tab chọn tài khoản nhận tiền -->
       <div class="mb-4">
-        <label class="block text-xs font-bold text-[#594C40] uppercase tracking-wider mb-2">Chọn tài khoản thụ hưởng:</label>
+        <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Chọn tài khoản thụ hưởng:</label>
         <div class="grid grid-cols-2 gap-2 text-xs font-bold">
-          <button id="tab_tk1" onclick="switchAccount('nhung')" class="py-2.5 px-3 rounded-xl border-2 border-[#8F1C28] bg-rose-50/70 text-[#8F1C28] transition flex items-center justify-center gap-1.5 shadow-sm">
+          <button id="tab_tk1" onclick="switchAccount('nhung')" class="py-2.5 px-3 rounded-xl border-2 border-[#FF7A00] bg-amber-50 text-[#C2410C] transition flex items-center justify-center gap-1.5 shadow-sm">
             <span>VCB • Vũ Tuyết Nhung</span>
           </button>
-          <button id="tab_tk2" onclick="switchAccount('trang')" class="py-2.5 px-3 rounded-xl border border-[#D5C9B3] bg-[#FAF7F0] text-[#594C40] hover:bg-[#EAE2CF] transition flex items-center justify-center gap-1.5">
+          <button id="tab_tk2" onclick="switchAccount('trang')" class="py-2.5 px-3 rounded-xl border border-slate-300 bg-slate-50 text-slate-600 hover:bg-slate-100 transition flex items-center justify-center gap-1.5">
             <span>TCB • Phạm Thu Trang</span>
           </button>
         </div>
       </div>
 
       <!-- Khung hiển thị mã QR & Chi tiết CK -->
-      <div class="bg-[#FAF7F0] rounded-2xl p-5 border border-[#D8CCB5] text-center mb-4">
-        <div class="w-56 h-56 mx-auto bg-white p-2 rounded-2xl border border-[#D5C9B3] shadow-inner mb-3 flex items-center justify-center overflow-hidden">
+      <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 text-center mb-4">
+        <div class="w-56 h-56 mx-auto bg-white p-2 rounded-2xl border border-slate-200 shadow-inner mb-3 flex items-center justify-center overflow-hidden">
           <img id="qr_image" src="" alt="Mã VietQR" class="w-full h-full object-contain">
         </div>
 
-        <div class="space-y-1.5 text-xs text-left max-w-xs mx-auto text-[#594C40]">
-          <div class="flex justify-between py-1 border-b border-[#EAE1CF]">
-            <span class="text-[#8C7D6D]">Ngân hàng:</span>
-            <span id="txt_bank" class="font-bold text-[#26201B]">Vietcombank</span>
+        <div class="space-y-1.5 text-xs text-left max-w-xs mx-auto text-slate-600">
+          <div class="flex justify-between py-1 border-b border-slate-200">
+            <span class="text-slate-400">Ngân hàng:</span>
+            <span id="txt_bank" class="font-bold text-slate-800">Vietcombank</span>
           </div>
-          <div class="flex justify-between py-1 border-b border-[#EAE1CF]">
-            <span class="text-[#8C7D6D]">Số tài khoản:</span>
-            <span id="txt_stk" class="font-bold text-[#26201B] font-mono text-sm">0021001915794</span>
+          <div class="flex justify-between py-1 border-b border-slate-200">
+            <span class="text-slate-400">Số tài khoản:</span>
+            <span id="txt_stk" class="font-bold text-slate-800 font-mono text-sm">0021001915794</span>
           </div>
-          <div class="flex justify-between py-1 border-b border-[#EAE1CF]">
-            <span class="text-[#8C7D6D]">Chủ tài khoản:</span>
-            <span id="txt_name" class="font-bold text-[#26201B]">VU TUYET NHUNG</span>
+          <div class="flex justify-between py-1 border-b border-slate-200">
+            <span class="text-slate-400">Chủ tài khoản:</span>
+            <span id="txt_name" class="font-bold text-slate-800">VU TUYET NHUNG</span>
           </div>
-          <div class="flex justify-between py-1 border-b border-[#EAE1CF]">
-            <span class="text-[#8C7D6D]">Số tiền:</span>
-            <span id="txt_amount" class="font-black text-[#8F1C28] text-sm">1.000.000 VNĐ</span>
+          <div class="flex justify-between py-1 border-b border-slate-200">
+            <span class="text-slate-400">Số tiền:</span>
+            <span id="txt_amount" class="font-black text-[#EA580C] text-sm">1.000.000 VNĐ</span>
           </div>
           <div class="flex justify-between py-1">
-            <span class="text-[#8C7D6D]">Nội dung CK:</span>
-            <span id="txt_memo" class="font-bold text-[#234E43] font-mono">PHIDUC 0912345678</span>
+            <span class="text-slate-400">Nội dung CK:</span>
+            <span id="txt_memo" class="font-bold text-[#096886] font-mono">PHIDUC 0912345678</span>
           </div>
         </div>
       </div>
 
-      <div class="p-3 bg-[#EAE2CF]/60 rounded-xl border border-[#D5C9B3] text-xs text-[#594C40] mb-4 text-center">
+      <div class="p-3 bg-cyan-50 rounded-xl border border-cyan-200 text-xs text-cyan-900 mb-4 text-center">
         💡 Quét mã QR bằng App ngân hàng bất kỳ để tự động điền đúng số tiền và nội dung chuyển khoản.
       </div>
 
-      <a href="https://zalo.me/g/hjq2jotsedc9dtedeh3y" target="_blank" class="block w-full py-3.5 rounded-xl bg-[#234E43] hover:bg-[#1A3B33] text-white text-center font-bold text-xs uppercase tracking-wider shadow transition">
+      <a href="https://zalo.me/g/hjq2jotsedc9dtedeh3y" target="_blank" class="block w-full py-3.5 rounded-xl bg-[#096886] hover:bg-[#064E67] text-white text-center font-bold text-xs uppercase tracking-wider shadow transition">
         ĐÃ CHUYỂN KHOẢN ➔ VÀO NHÓM ZALO XÁC NHẬN
       </a>
 
@@ -512,15 +514,17 @@
   </div>
 
   <!-- FOOTER -->
-  <footer class="bg-[#1C1714] text-[#A69785] py-12 border-t border-[#2F2722] text-xs">
+  <footer class="bg-[#005275] text-sky-100/85 py-12 border-t border-sky-300/30 text-xs">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-2">
-        <span class="w-6 h-6 rounded-full bg-[#8F1C28] text-white font-bold flex items-center justify-center text-xs">Φ</span>
-        <span class="text-[#E8DFC9] font-bold">phinga.net</span>
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-white p-1 flex items-center justify-center">
+          <img src="logo_enlightenment.png" alt="Logo Enlightenment" class="w-full h-full object-contain">
+        </div>
+        <span class="text-white font-bold">phinga.net</span>
         <span>• Cộng Đồng Khai Sáng Vô Thức</span>
       </div>
       <div class="flex items-center gap-4">
-        <a href="https://zalo.me/g/hjq2jotsedc9dtedeh3y" target="_blank" class="text-[#D4A373] hover:underline">Nhóm Zalo Cộng Đồng</a>
+        <a href="https://zalo.me/g/hjq2jotsedc9dtedeh3y" target="_blank" class="text-amber-300 hover:underline">Nhóm Zalo Cộng Đồng</a>
         <span>•</span>
         <span>Mọi quyền được bảo lưu © 2026.</span>
       </div>
@@ -529,7 +533,7 @@
 
   <!-- JAVASCRIPT XỬ LÝ THANH TOÁN VÀ LEAD -->
   <script>
-    let currentProduct = { name: 'Khóa Thiện Nguyện "Phi Dục"', price: 1000000, memo: 'PHIDUC' };
+    let currentProduct = { name: 'Cuốn Sách: Phi Dục - Chữa Lành Tính Nữ', price: 228000, memo: 'SACH PHIDUC' };
     let currentAccount = 'nhung';
 
     const notifyEmails = {
@@ -552,44 +556,136 @@
       }
     };
 
+    function goToStep2() {
+      const nameEl = document.getElementById('lead_name');
+      const emailEl = document.getElementById('lead_email');
+      const phoneEl = document.getElementById('lead_phone');
+      if (!nameEl.reportValidity() || !emailEl.reportValidity() || !phoneEl.reportValidity()) {
+        return;
+      }
+      document.getElementById('step1_box').classList.add('hidden');
+      document.getElementById('step2_box').classList.remove('hidden');
+    }
+
+    function backToStep1() {
+      document.getElementById('step2_box').classList.add('hidden');
+      document.getElementById('step1_box').classList.remove('hidden');
+    }
+
+    function getCheckedValues(name, otherInputId) {
+      const vals = Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(el => el.value);
+      if (otherInputId) {
+        const other = document.getElementById(otherInputId)?.value.trim();
+        if (other) vals.push(`Tự viết: ${other}`);
+      }
+      return vals.length ? vals.join(' | ') : 'Chưa chọn';
+    }
+
+    function getRadioValue(name) {
+      const el = document.querySelector(`input[name="${name}"]:checked`);
+      return el ? el.value : 'Chưa chọn';
+    }
+
+    async function syncToMeoPhiNga(email, name, phone, survey) {
+      if (!email) return;
+      const formBody = new URLSearchParams();
+      formBody.append('EMAIL', email);
+      formBody.append('FNAME', name || 'Độc giả Phi Ngã');
+      if (phone) formBody.append('PHONE', phone);
+      if (survey) {
+        formBody.append('NGUON', survey.source);
+        formBody.append('LEAD_TYPE', survey.leadType);
+        formBody.append('Q1_TRANG_THAI', survey.q1);
+        formBody.append('Q2_BAN_NGA', survey.q2);
+        formBody.append('Q3_RAO_CAN', survey.q3);
+        formBody.append('Q4_SAN_SANG', survey.q4);
+        formBody.append('Q5_DONG_LUC', survey.q5);
+        formBody.append('Q6_LOP_TUE', survey.q6);
+        formBody.append('Q7_CHIA_SE', survey.q7);
+      }
+
+      await fetch('https://meo.fususu.com/index.php/lists/rm323e07m6d7e/subscribe', {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        body: formBody.toString()
+      });
+    }
+
     async function handleLeadSubmit(e) {
       e.preventDefault();
       
       const submitBtn = e.target.querySelector('button[type="submit"]');
       const originalText = submitBtn.innerText;
-      submitBtn.innerText = 'Đang xử lý & gửi thông báo...';
+      submitBtn.innerText = 'Đang xử lý & gửi sách về email...';
       submitBtn.disabled = true;
 
-      const name = document.getElementById('lead_name').value;
-      const email = document.getElementById('lead_email').value;
-      const phone = document.getElementById('lead_phone').value;
+      const name = document.getElementById('lead_name').value.trim();
+      const email = document.getElementById('lead_email').value.trim();
+      const phone = document.getElementById('lead_phone').value.trim();
+
+      const params = new URLSearchParams(window.location.search);
+      const source = params.get('src') || params.get('utm_source') || 'phinga.net (trực tiếp)';
+
+      const q1 = getCheckedValues('q1', 'q1_other');
+      const q2 = getCheckedValues('q2', 'q2_other');
+      const q3 = getCheckedValues('q3', 'q3_other');
+      const q4 = getRadioValue('q4');
+      const q5 = getCheckedValues('q5', null);
+      const q6 = getRadioValue('q6');
+      const q7 = document.getElementById('q7_open')?.value.trim() || 'Không chia sẻ thêm';
+
+      const isGoldenLead = q6.startsWith('Có') || (q4.startsWith('Sẵn sàng') && q7 !== 'Không chia sẻ thêm');
+      const leadType = isGoldenLead ? '🌟 LEAD VÀNG (Ưu tiên mời Lớp Tuệ / Khai vấn)' : 'Độc giả tiêu chuẩn';
+      const survey = { source, leadType, q1, q2, q3, q4, q5, q6, q7 };
 
       try {
-        // Bắn email thông báo tự động về cả 2 Gmail: nhungvubellydance & trang116.hanu
-        await fetch(`https://formsubmit.co/ajax/${notifyEmails.primary}`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify({
-            _subject: `[phinga.net] Độc giả mới nhận Ebook Phi Ngã: ${name}`,
-            _cc: notifyEmails.cc,
-            _template: 'table',
-            _captcha: 'false',
-            'Họ và Tên': name,
-            'Email': email,
-            'Số điện thoại (Zalo)': phone,
-            'Quà tặng': 'Ebook Phi Ngã — Khai Sáng Vô Thức',
-            'Thời gian đăng ký': new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }),
-            'Nguồn': 'Website phinga.net'
+        const backups = JSON.parse(localStorage.getItem('phinga_leads') || '[]');
+        backups.push({ name, email, phone, ...survey, createdAt: new Date().toISOString() });
+        localStorage.setItem('phinga_leads', JSON.stringify(backups));
+      } catch (_) {}
+
+      try {
+        await Promise.allSettled([
+          syncToMeoPhiNga(email, name, phone, survey),
+          fetch(`https://formsubmit.co/ajax/${notifyEmails.primary}`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              _subject: `[phinga.net] ${isGoldenLead ? '🌟 LEAD VÀNG' : 'Độc giả mới'} nhận Ebook Phi Ngã: ${name}`,
+              _cc: notifyEmails.cc,
+              _template: 'table',
+              _captcha: 'false',
+              'Phân loại': leadType,
+              'Họ và Tên': name,
+              'Email': email,
+              'Số điện thoại (Zalo)': phone,
+              'Nguồn traffic': source,
+              '1. Trạng thái hiện tại': q1,
+              '2. Áo giáp bản ngã': q2,
+              '3. Điều làm dậm chân': q3,
+              '4. Mức độ sẵn sàng đối diện': q4,
+              '5. Động lực tìm Khai Sáng': q5,
+              '6. Nguyện vọng Lớp Tuệ': q6,
+              '7. Tâm sự sâu kín (Tự viết)': q7,
+              'Quà tặng': 'Ebook Phi Ngã — Khai Sáng Vô Thức',
+              'Thời gian đăng ký': new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }),
+              'Đồng bộ Meo Susu': 'rm323e07m6d7e'
+            })
           })
-        });
+        ]);
       } catch (err) {
-        console.log('Lead notification sent:', err);
+        console.log('Lead notification error:', err);
       } finally {
         submitBtn.innerText = originalText;
         submitBtn.disabled = false;
+        const emailEcho = document.getElementById('lead_email_echo');
+        if (emailEcho) { emailEcho.innerText = email; }
         document.getElementById('leadModal').classList.remove('hidden');
       }
     }
@@ -616,11 +712,11 @@
       const tab2 = document.getElementById('tab_tk2');
 
       if (acc === 'nhung') {
-        tab1.className = 'py-2.5 px-3 rounded-xl border-2 border-[#8F1C28] bg-rose-50/70 text-[#8F1C28] transition flex items-center justify-center gap-1.5 shadow-sm';
-        tab2.className = 'py-2.5 px-3 rounded-xl border border-[#D5C9B3] bg-[#FAF7F0] text-[#594C40] hover:bg-[#EAE2CF] transition flex items-center justify-center gap-1.5';
+        tab1.className = 'py-2.5 px-3 rounded-xl border-2 border-[#FF7A00] bg-amber-50 text-[#C2410C] transition flex items-center justify-center gap-1.5 shadow-sm';
+        tab2.className = 'py-2.5 px-3 rounded-xl border border-slate-300 bg-slate-50 text-slate-600 hover:bg-slate-100 transition flex items-center justify-center gap-1.5';
       } else {
-        tab2.className = 'py-2.5 px-3 rounded-xl border-2 border-[#234E43] bg-emerald-50/70 text-[#234E43] transition flex items-center justify-center gap-1.5 shadow-sm';
-        tab1.className = 'py-2.5 px-3 rounded-xl border border-[#D5C9B3] bg-[#FAF7F0] text-[#594C40] hover:bg-[#EAE2CF] transition flex items-center justify-center gap-1.5';
+        tab2.className = 'py-2.5 px-3 rounded-xl border-2 border-[#096886] bg-cyan-50 text-[#096886] transition flex items-center justify-center gap-1.5 shadow-sm';
+        tab1.className = 'py-2.5 px-3 rounded-xl border border-slate-300 bg-slate-50 text-slate-600 hover:bg-slate-100 transition flex items-center justify-center gap-1.5';
       }
 
       updateQR();
@@ -628,12 +724,12 @@
 
     function updateQR() {
       const acc = accounts[currentAccount];
+      const userPhone = document.getElementById('lead_phone').value.trim();
+      const memo = currentProduct.memo + (userPhone ? ' ' + userPhone.replace(/\s+/g, '') : '');
+
       document.getElementById('txt_bank').innerText = acc.bankName;
       document.getElementById('txt_stk').innerText = acc.stk;
       document.getElementById('txt_name').innerText = acc.name;
-      
-      const phoneInput = document.getElementById('lead_phone')?.value || '';
-      const memo = currentProduct.memo + (phoneInput ? ' ' + phoneInput.replace(/\s+/g, '') : '');
       document.getElementById('txt_memo').innerText = memo;
 
       const qrUrl = `https://img.vietqr.io/image/${acc.bankCode}-${acc.stk}-compact2.png?amount=${currentProduct.price}&addInfo=${encodeURIComponent(memo)}&accountName=${encodeURIComponent(acc.name)}`;
