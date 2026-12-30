@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đang chuyển trang • phinga.net</title>
+  <script>
+    (function () {
+      var p = decodeURIComponent(window.location.pathname || '').toLowerCase();
+      // Link PDF cũ trong email trước đây -> chuyển về trang đọc sách mới
+      if (p.indexOf('phi_nga_khai_sang_vo_thuc') !== -1 || p.indexOf('.pdf') !== -1) {
+        window.location.replace('https://www.phinga.net/doc-sach/');
+      }
+    })();
+  </script>
+  <style>
+    body{margin:0;font-family:'Segoe UI',Roboto,Arial,sans-serif;background:#085a75;color:#fff;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px}
+    .box{max-width:420px}
+    h1{font-size:22px;margin:0 0 10px}
+    p{font-size:14px;color:#d7ecf4;line-height:1.6;margin:0 0 18px}
+    a{display:inline-block;background:linear-gradient(135deg,#ff8a00,#f59e0b);color:#fff;text-decoration:none;font-weight:700;padding:12px 24px;border-radius:999px;font-size:14px}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Không tìm thấy trang này</h1>
+    <p>Trang bạn tìm có thể đã được chuyển sang trang đọc sách mới trên phinga.net.</p>
+    <a href="/doc-sach/">📖 Mở trang đọc Ebook Phi Ngã</a>
+  </div>
+</body>
+</html>
