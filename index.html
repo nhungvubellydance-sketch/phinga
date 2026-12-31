@@ -138,7 +138,7 @@
               </div>
               <div class="flex items-start gap-2">
                 <span class="text-amber-400 font-bold text-base leading-none mt-0.5">✦</span>
-                <span>Nhận link tải Ebook PDF chất lượng cao qua Email sau 30 giây</span>
+                <span>Nhận link đọc Ebook trực tuyến chất lượng cao qua Email ngay lập tức</span>
               </div>
               <div class="pt-1.5">
                 <a href="https://zalo.me/g/hjq2jotsedc9dtedeh3y" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 hover:text-amber-200 hover:underline">
@@ -171,107 +171,46 @@
               <span class="text-[10px] font-bold uppercase tracking-widest text-[#096886] bg-cyan-50 px-3 py-1 rounded-full border border-cyan-200">
                 Tải Ebook Miễn Phí
               </span>
-              <h3 class="serif-display text-3xl font-bold text-[#041E2D] mt-2">Nhận Ebook Phi Ngã</h3>
-              <p class="text-xs text-[#475569] mt-1">Hệ thống sẽ gửi link đọc cuốn Ebook "Phi Ngã — Khai Sáng Vô Thức" (trực tiếp trên website) về hộp thư của bạn ngay lập tức</p>
+              <h3 id="formBookTitle" class="serif-display text-3xl font-bold text-[#041E2D] mt-2">Nhận Ebook Phi Ngã</h3>
+              <p id="formBookSub" class="text-xs text-[#475569] mt-1">Hệ thống sẽ gửi link đọc cuốn Ebook "Phi Ngã — Khai Sáng Vô Thức" (trực tiếp trên website) về hộp thư của bạn ngay lập tức</p>
             </div>
 
             <form id="phiNgaLeadForm" class="space-y-4" onsubmit="handleLeadSubmit(event)">
-              <!-- BƯỚC 1: THÔNG TIN CƠ BẢN -->
-              <div id="step1_box" class="space-y-4">
-                <div>
-                  <label class="block text-xs font-bold text-[#1E3A4C] uppercase tracking-wider mb-1.5">Họ và Tên *</label>
-                  <input id="lead_name" type="text" required placeholder="Ví dụ: Hoàng Lan Anh" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:border-[#096886] focus:ring-2 focus:ring-cyan-500/20 focus:bg-white outline-none text-sm text-slate-900 transition">
+              <div>
+                <label class="block text-xs font-bold text-[#1E3A4C] uppercase tracking-wider mb-2">1. Chọn sách bạn muốn đọc thử miễn phí *</label>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <label class="book-choice relative flex flex-col items-center text-center gap-1 p-3 rounded-xl border-2 border-[#096886] bg-cyan-50 cursor-pointer transition">
+                    <input type="radio" name="book_choice" value="phinga" checked class="sr-only">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-[#096886]">Ebook miễn phí</span>
+                    <span class="serif-display text-xl font-bold text-[#041E2D]">PHI NGÃ</span>
+                    <span class="text-[10.5px] text-slate-600 leading-tight">Khai Sáng Vô Thức<br>— Khổ Đau Không Trở Lại —</span>
+                  </label>
+                  <label class="book-choice relative flex flex-col items-center text-center gap-1 p-3 rounded-xl border-2 border-slate-200 bg-slate-50 cursor-pointer transition">
+                    <input type="radio" name="book_choice" value="phiduc" class="sr-only">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-[#B91C1C]">Ebook miễn phí</span>
+                    <span class="serif-display text-xl font-bold text-[#7F1D1D]">PHI DỤC</span>
+                    <span class="text-[10.5px] text-slate-600 leading-tight">Chữa Lành Tính Nữ<br>— Đánh Thức Năng Lượng Nữ —</span>
+                  </label>
                 </div>
-
-                <div>
-                  <label class="block text-xs font-bold text-[#1E3A4C] uppercase tracking-wider mb-1.5">Địa chỉ Email (Nhận link đọc sách) *</label>
-                  <input id="lead_email" type="email" required placeholder="lananh@gmail.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:border-[#096886] focus:ring-2 focus:ring-cyan-500/20 focus:bg-white outline-none text-sm text-slate-900 transition">
-                </div>
-
-                <div>
-                  <label class="block text-xs font-bold text-[#1E3A4C] uppercase tracking-wider mb-1.5">Số điện thoại / Zalo *</label>
-                  <input id="lead_phone" type="tel" required placeholder="0912 345 678" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:border-[#096886] focus:ring-2 focus:ring-cyan-500/20 focus:bg-white outline-none text-sm text-slate-900 transition">
-                </div>
-
-                <button type="button" onclick="goToStep2()" class="w-full py-4 rounded-xl bg-gradient-to-r from-[#FF7A00] via-[#F59E0B] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C] text-white font-bold text-sm tracking-wider uppercase shadow-lg shadow-amber-600/30 transition transform active:scale-95">
-                  Tiếp tục nhận Ebook (Bước 1/2) ➔
-                </button>
               </div>
 
-              <!-- BƯỚC 2: BỘ 7 CÂU HỎI SOI CHIẾU TÂM THỨC -->
-              <div id="step2_box" class="hidden space-y-4">
-                <div class="flex items-center justify-between bg-cyan-50 border border-cyan-200 rounded-xl px-3 py-2">
-                  <span class="text-[11px] font-bold text-[#096886] uppercase tracking-wider">Bước 2/2 • 7 Câu Soi Chiếu Tâm Thức</span>
-                  <button type="button" onclick="backToStep1()" class="text-[11px] font-bold text-slate-500 hover:text-slate-800 underline">← Sửa thông tin</button>
-                </div>
-
-                <div class="max-h-[410px] overflow-y-auto pr-1.5 space-y-4 text-left">
-                  <!-- Câu 1 -->
-                  <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
-                    <p class="text-xs font-bold text-[#041E2D]">1. Khi gạt bỏ danh vọng, tiền bạc và các vai diễn, trạng thái thật bên trong bạn lúc này là gì?</p>
-                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q1" value="Đủ đầy vật chất nhưng trống rỗng, cô độc" class="mt-0.5 accent-[#096886]"> <span>Có thành công/vật chất ổn định nhưng bên trong trống rỗng, cô độc</span></label>
-                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q1" value="Tâm trí quay cuồng toan tính và sợ mất mát" class="mt-0.5 accent-[#096886]"> <span>Tâm trí quay cuồng bởi toan tính, kiểm soát và nỗi sợ mất mát</span></label>
-                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q1" value="Đang trải qua biến cố lớn, niềm tin cũ sụp đổ" class="mt-0.5 accent-[#096886]"> <span>Đang đứng giữa biến cố lớn, mọi niềm tin từng bám víu đều sụp đổ</span></label>
-                    <input type="text" id="q1_other" placeholder="Hoặc tự viết trạng thái của bạn..." class="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs text-slate-800 outline-none focus:border-[#096886]">
-                  </div>
-
-                  <!-- Câu 2 -->
-                  <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
-                    <p class="text-xs font-bold text-[#041E2D]">2. "Lớp áo giáp bản ngã" nào đang khiến bạn khổ đau nhưng vẫn vô thức bảo vệ mỗi ngày?</p>
-                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q2" value="Luôn muốn đúng, được công nhận và chứng tỏ" class="mt-0.5 accent-[#096886]"> <span>Khát khao phải luôn đúng, được công nhận và chứng tỏ bản thân</span></label>
-                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q2" value="Dính mắc sâu vào tình cảm, tiền bạc, kỳ vọng" class="mt-0.5 accent-[#096886]"> <span>Sự dính mắc sâu nặng vào tình cảm, tiền bạc hoặc kỳ vọng người khác</span></label>
-                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q2" value="Sợ cô đơn, sợ bị bỏ rơi nếu buông bỏ vỏ bọc" class="mt-0.5 accent-[#096886]"> <span>Nỗi sợ cô đơn, sợ bị bỏ rơi nếu buông bỏ những vỏ bọc bên ngoài</span></label>
-                    <input type="text" id="q2_other" placeholder="Hoặc tự viết điều đang trói buộc bạn..." class="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs text-slate-800 outline-none focus:border-[#096886]">
-                  </div>
-
-                  <!-- Câu 3 -->
-                  <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
-                    <p class="text-xs font-bold text-[#041E2D]">3. Trên hành trình tìm sự bình an trước đây, điều gì khiến bạn vẫn dậm chân tại chỗ?</p>
-                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q3" value="Đọc nhiều sách nhưng bản ngã càng phình to" class="mt-0.5 accent-[#096886]"> <span>Càng đọc nhiều triết lý, bản ngã lại càng phình to thành "cái tôi hiểu biết"</span></label>
-                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q3" value="Ngồi thiền nhưng gặp nghịch cảnh vẫn sân hận, lo âu" class="mt-0.5 accent-[#096886]"> <span>Cố ngồi thiền tìm dễ chịu, nhưng gặp nghịch cảnh sân hận lại trỗi dậy</span></label>
-                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q3" value="Chưa từng thực hành quan sát tâm có hệ thống" class="mt-0.5 accent-[#096886]"> <span>Chưa từng thực hành quan sát tâm một cách có hệ thống bao giờ</span></label>
-                    <input type="text" id="q3_other" placeholder="Hoặc chia sẻ trải nghiệm cũ của bạn..." class="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs text-slate-800 outline-none focus:border-[#096886]">
-                  </div>
-
-                  <!-- Câu 4 -->
-                  <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
-                    <p class="text-xs font-bold text-[#041E2D]">4. Nếu Ebook không cho lời an ủi ngọt ngào, mà vạch trần thẳng những ảo tưởng bạn đang bám vào — bạn có sẵn sàng đón nhận?</p>
-                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="radio" name="q4" value="Sẵn sàng - cần sự thật để tỉnh thức" checked class="mt-0.5 accent-[#096886]"> <span>Sẵn sàng — mình cần sự thật để tỉnh thức, không cần lời ru ngủ</span></label>
-                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="radio" name="q4" value="Hơi sợ đối diện nhưng vẫn muốn đọc để soi chiếu" class="mt-0.5 accent-[#096886]"> <span>Hơi sợ đối diện, nhưng vẫn muốn đọc để tự soi chiếu</span></label>
-                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="radio" name="q4" value="Chỉ muốn đọc tham khảo trước" class="mt-0.5 accent-[#096886]"> <span>Muốn đọc tham khảo trước</span></label>
-                  </div>
-
-                  <!-- Câu 5 -->
-                  <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
-                    <p class="text-xs font-bold text-[#041E2D]">5. Điều gì thôi thúc bạn tìm đến cánh cửa Khai Sáng Vô Thức vào đúng thời điểm này?</p>
-                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q5" value="Nhìn thấu cơ chế vô thức để tự làm ngọn đèn soi sáng" class="mt-0.5 accent-[#096886]"> <span>Muốn nhìn thấu cơ chế vô thức để tự làm ngọn đèn soi sáng cho chính mình</span></label>
-                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q5" value="Thoát khỏi chi phối của tham - sân - si giữa đời thường" class="mt-0.5 accent-[#096886]"> <span>Muốn thoát khỏi sự chi phối của tham – sân – si ngay giữa đời sống</span></label>
-                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q5" value="Tìm Minh sư và cộng đồng thực chứng (Lớp Tuệ/Vipassana)" class="mt-0.5 accent-[#096886]"> <span>Muốn tìm môi trường thực chứng (Lớp Tuệ / Vipassana) có Minh sư chỉ đường</span></label>
-                  </div>
-
-                  <!-- Câu 6 -->
-                  <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3 space-y-2">
-                    <p class="text-xs font-bold text-[#041E2D]">6. Sau khi nhận sách, bạn có mong muốn được xét duyệt tham gia Cộng Đồng Khai Sáng Vô Thức (Lớp Tuệ) cùng Thầy Thái không?</p>
-                    <label class="flex items-start gap-2 text-xs text-slate-800 font-medium cursor-pointer"><input type="radio" name="q6" value="Có, muốn đăng ký xét duyệt vào Cộng đồng" class="mt-0.5 accent-[#EA580C]"> <span>Có, tôi khao khát được đồng hành và thực chứng cùng Thầy &amp; cộng đồng</span></label>
-                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="radio" name="q6" value="Đọc xong sách rồi lắng nghe trực giác" checked class="mt-0.5 accent-[#EA580C]"> <span>Tôi sẽ đọc sách trước rồi lắng nghe trực giác của mình</span></label>
-                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="radio" name="q6" value="Chỉ xin nhận sách" class="mt-0.5 accent-[#EA580C]"> <span>Tôi chỉ xin nhận sách miễn phí</span></label>
-                  </div>
-
-                  <!-- Câu 7 (Tự viết) -->
-                  <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1.5">
-                    <p class="text-xs font-bold text-[#041E2D]">7. Có một sự thật hoặc nỗi cô độc sâu kín nào trong tâm thức bạn mà chưa một ai xung quanh hiểu được không? <span class="font-normal text-slate-500">(Tự chia sẻ — được bảo mật tuyệt đối)</span></p>
-                    <textarea id="q7_open" rows="3" placeholder="Viết ra những gì bạn thật sự đang gánh chịu trong tâm thức..." class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs text-slate-800 outline-none focus:border-[#096886]"></textarea>
-                  </div>
-                </div>
-
-                <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-[#FF7A00] via-[#F59E0B] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C] text-white font-bold text-sm tracking-wider uppercase shadow-lg shadow-amber-600/30 transition transform active:scale-95">
-                  Hoàn Tất &amp; Tải Ebook Phi Ngã Ngay ➔
-                </button>
+              <div>
+                <label class="block text-xs font-bold text-[#1E3A4C] uppercase tracking-wider mb-1.5">Họ và Tên *</label>
+                <input id="lead_name" type="text" required placeholder="Ví dụ: Hoàng Lan Anh" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:border-[#096886] focus:ring-2 focus:ring-cyan-500/20 focus:bg-white outline-none text-sm text-slate-900 transition">
               </div>
+
+              <div>
+                <label class="block text-xs font-bold text-[#1E3A4C] uppercase tracking-wider mb-1.5">Địa chỉ Email (Nhận link đọc sách) *</label>
+                <input id="lead_email" type="email" required placeholder="lananh@gmail.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:border-[#096886] focus:ring-2 focus:ring-cyan-500/20 focus:bg-white outline-none text-sm text-slate-900 transition">
+              </div>
+
+              <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-[#FF7A00] via-[#F59E0B] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C] text-white font-bold text-sm tracking-wider uppercase shadow-lg shadow-amber-600/30 transition transform active:scale-95">
+                Nhận Link Đọc Ebook Miễn Phí ➔
+              </button>
 
               <div class="pt-1 text-center">
                 <p class="text-[11px] text-slate-500 leading-tight">
-                  🔒 Bảo mật tuyệt đối. Thông tin được đồng bộ vào hệ thống để gửi đúng Ebook &amp; vé mời Workshop cùng Thầy Thái.
+                  🔒 Bảo mật tuyệt đối. Hệ thống gửi link đọc sách trực tiếp trên website về hộp thư của bạn.
                 </p>
               </div>
             </form>
@@ -443,7 +382,7 @@
       </div>
       <h3 class="serif-display text-3xl font-bold text-[#041E2D] mb-1">Kiểm Tra Hộp Thư Email!</h3>
       <p class="text-slate-600 text-sm mb-4 leading-relaxed">
-        Chúng tôi đã gửi thư chào mừng tới <strong id="lead_email_echo" class="text-[#096886]">email của bạn</strong> kèm <strong>link đọc Ebook "Phi Ngã — Khai Sáng Vô Thức"</strong> ngay trên website và link vào <strong>Cộng Đồng Khai Sáng Vô Thức</strong>.
+        Chúng tôi đã gửi thư chào mừng tới <strong id="lead_email_echo" class="text-[#096886]">email của bạn</strong> kèm <strong>link đọc <span id="lead_book_echo">Ebook "Phi Ngã — Khai Sáng Vô Thức"</span></strong> ngay trên website và link vào <strong>Cộng Đồng Khai Sáng Vô Thức</strong>.
       </p>
 
       <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-300 border-l-4 border-l-amber-500 text-left mb-4">
@@ -581,126 +520,104 @@
       }
     };
 
-    function goToStep2() {
-      const nameEl = document.getElementById('lead_name');
-      const emailEl = document.getElementById('lead_email');
-      const phoneEl = document.getElementById('lead_phone');
-      if (!nameEl.reportValidity() || !emailEl.reportValidity() || !phoneEl.reportValidity()) {
-        return;
+    const BOOKS = {
+      phinga: {
+        listId: 'rm323e07m6d7e',
+        short: 'Phi Ngã',
+        title: 'Phi Ngã — Khai Sáng Vô Thức',
+        heading: 'Nhận Ebook Phi Ngã',
+        sub: 'Hệ thống sẽ gửi link đọc cuốn Ebook "Phi Ngã — Khai Sáng Vô Thức" (trực tiếp trên website) về hộp thư của bạn ngay lập tức'
+      },
+      phiduc: {
+        listId: 'ow7522p3ffb3a',
+        short: 'Phi Dục',
+        title: 'Phi Dục — Chữa Lành Tính Nữ',
+        heading: 'Nhận Ebook Phi Dục',
+        sub: 'Hệ thống sẽ gửi link đọc thử cuốn Ebook "Phi Dục — Chữa Lành Tính Nữ" (trực tiếp trên website) về hộp thư của bạn ngay lập tức'
       }
-      document.getElementById('step1_box').classList.add('hidden');
-      document.getElementById('step2_box').classList.remove('hidden');
+    };
+
+    function getSelectedBookKey() {
+      const el = document.querySelector('input[name="book_choice"]:checked');
+      return el && BOOKS[el.value] ? el.value : 'phinga';
     }
 
-    function backToStep1() {
-      document.getElementById('step2_box').classList.add('hidden');
-      document.getElementById('step1_box').classList.remove('hidden');
+    function updateBookChoiceUI() {
+      const selected = getSelectedBookKey();
+      document.querySelectorAll('.book-choice').forEach(function(label){
+        const input = label.querySelector('input[name="book_choice"]');
+        const isSel = input && input.value === selected;
+        const isPhiduc = input && input.value === 'phiduc';
+        label.classList.toggle('border-[#096886]', isSel && !isPhiduc);
+        label.classList.toggle('bg-cyan-50', isSel && !isPhiduc);
+        label.classList.toggle('border-[#B91C1C]', isSel && isPhiduc);
+        label.classList.toggle('bg-red-50', isSel && isPhiduc);
+        label.classList.toggle('border-slate-200', !isSel);
+        label.classList.toggle('bg-slate-50', !isSel);
+        label.classList.toggle('shadow-md', isSel);
+      });
+      const b = BOOKS[selected];
+      const t = document.getElementById('formBookTitle');
+      const s = document.getElementById('formBookSub');
+      if (t) t.textContent = b.heading;
+      if (s) s.textContent = b.sub;
     }
 
-    function getCheckedValues(name, otherInputId) {
-      const vals = Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(el => el.value);
-      if (otherInputId) {
-        const other = document.getElementById(otherInputId)?.value.trim();
-        if (other) vals.push(`Tự viết: ${other}`);
-      }
-      return vals.length ? vals.join(' | ') : 'Chưa chọn';
-    }
+    document.querySelectorAll('input[name="book_choice"]').forEach(function(el){
+      el.addEventListener('change', updateBookChoiceUI);
+    });
+    updateBookChoiceUI();
 
-    function getRadioValue(name) {
-      const el = document.querySelector(`input[name="${name}"]:checked`);
-      return el ? el.value : 'Chưa chọn';
-    }
-
-    async function syncToMeoPhiNga(email, name, phone, survey) {
+    async function syncToMeo(listId, email, name) {
       if (!email) return;
       const formBody = new URLSearchParams();
       formBody.append('EMAIL', email);
-      formBody.append('FNAME', name || 'Độc giả Phi Ngã');
-      if (phone) formBody.append('PHONE', phone);
-      if (survey) {
-        formBody.append('NGUON', survey.source);
-        formBody.append('LEAD_TYPE', survey.leadType);
-        formBody.append('Q1_TRANG_THAI', survey.q1);
-        formBody.append('Q2_BAN_NGA', survey.q2);
-        formBody.append('Q3_RAO_CAN', survey.q3);
-        formBody.append('Q4_SAN_SANG', survey.q4);
-        formBody.append('Q5_DONG_LUC', survey.q5);
-        formBody.append('Q6_LOP_TUE', survey.q6);
-        formBody.append('Q7_CHIA_SE', survey.q7);
-      }
-
-      await fetch('https://meo.fususu.com/index.php/lists/rm323e07m6d7e/subscribe', {
+      formBody.append('FNAME', name || 'Độc giả');
+      await fetch('https://meo.fususu.com/index.php/lists/' + listId + '/subscribe', {
         method: 'POST',
         mode: 'no-cors',
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded'
-        },
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: formBody.toString()
       });
     }
 
     async function handleLeadSubmit(e) {
       e.preventDefault();
-      
       const submitBtn = e.target.querySelector('button[type="submit"]');
       const originalText = submitBtn.innerText;
-      submitBtn.innerText = 'Đang xử lý & gửi sách về email...';
+      submitBtn.innerText = 'Đang gửi link đọc sách...';
       submitBtn.disabled = true;
 
       const name = document.getElementById('lead_name').value.trim();
       const email = document.getElementById('lead_email').value.trim();
-      const phone = document.getElementById('lead_phone').value.trim();
-
+      const bookKey = getSelectedBookKey();
+      const book = BOOKS[bookKey];
       const params = new URLSearchParams(window.location.search);
       const source = params.get('src') || params.get('utm_source') || 'phinga.net (trực tiếp)';
 
-      const q1 = getCheckedValues('q1', 'q1_other');
-      const q2 = getCheckedValues('q2', 'q2_other');
-      const q3 = getCheckedValues('q3', 'q3_other');
-      const q4 = getRadioValue('q4');
-      const q5 = getCheckedValues('q5', null);
-      const q6 = getRadioValue('q6');
-      const q7 = document.getElementById('q7_open')?.value.trim() || 'Không chia sẻ thêm';
-
-      const isGoldenLead = q6.startsWith('Có') || (q4.startsWith('Sẵn sàng') && q7 !== 'Không chia sẻ thêm');
-      const leadType = isGoldenLead ? '🌟 LEAD VÀNG (Ưu tiên mời Lớp Tuệ / Khai vấn)' : 'Độc giả tiêu chuẩn';
-      const survey = { source, leadType, q1, q2, q3, q4, q5, q6, q7 };
-
       try {
         const backups = JSON.parse(localStorage.getItem('phinga_leads') || '[]');
-        backups.push({ name, email, phone, ...survey, createdAt: new Date().toISOString() });
+        backups.push({ name, email, book: bookKey, source, createdAt: new Date().toISOString() });
         localStorage.setItem('phinga_leads', JSON.stringify(backups));
       } catch (_) {}
 
       try {
         await Promise.allSettled([
-          syncToMeoPhiNga(email, name, phone, survey),
+          syncToMeo(book.listId, email, name),
           fetch(`https://formsubmit.co/ajax/${notifyEmails.primary}`, {
             method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json'
-            },
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
             body: JSON.stringify({
-              _subject: `[phinga.net] ${isGoldenLead ? '🌟 LEAD VÀNG' : 'Độc giả mới'} nhận Ebook Phi Ngã: ${name}`,
+              _subject: `[phinga.net] Độc giả mới nhận Ebook ${book.short}: ${name}`,
               _cc: notifyEmails.cc,
               _template: 'table',
               _captcha: 'false',
-              'Phân loại': leadType,
               'Họ và Tên': name,
               'Email': email,
-              'Số điện thoại (Zalo)': phone,
+              'Sách đăng ký đọc thử': book.title,
               'Nguồn traffic': source,
-              '1. Trạng thái hiện tại': q1,
-              '2. Áo giáp bản ngã': q2,
-              '3. Điều làm dậm chân': q3,
-              '4. Mức độ sẵn sàng đối diện': q4,
-              '5. Động lực tìm Khai Sáng': q5,
-              '6. Nguyện vọng Lớp Tuệ': q6,
-              '7. Tâm sự sâu kín (Tự viết)': q7,
-              'Quà tặng': 'Ebook Phi Ngã — Khai Sáng Vô Thức',
               'Thời gian đăng ký': new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }),
-              'Đồng bộ Meo Susu': 'rm323e07m6d7e'
+              'Đồng bộ Meo Susu': book.listId
             })
           })
         ]);
@@ -710,7 +627,9 @@
         submitBtn.innerText = originalText;
         submitBtn.disabled = false;
         const emailEcho = document.getElementById('lead_email_echo');
-        if (emailEcho) { emailEcho.innerText = email; }
+        if (emailEcho) emailEcho.innerText = email;
+        const bookEcho = document.getElementById('lead_book_echo');
+        if (bookEcho) bookEcho.innerText = 'Ebook "' + book.title + '"';
         document.getElementById('leadModal').classList.remove('hidden');
       }
     }
@@ -749,7 +668,8 @@
 
     function updateQR() {
       const acc = accounts[currentAccount];
-      const userPhone = document.getElementById('lead_phone').value.trim();
+      const phoneEl = document.getElementById('lead_phone');
+      const userPhone = phoneEl ? phoneEl.value.trim() : '';
       const memo = currentProduct.memo + (userPhone ? ' ' + userPhone.replace(/\s+/g, '') : '');
 
       document.getElementById('txt_bank').innerText = acc.bankName;
