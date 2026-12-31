@@ -204,78 +204,6 @@
                 <input id="lead_email" type="email" required placeholder="lananh@gmail.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:border-[#096886] focus:ring-2 focus:ring-cyan-500/20 focus:bg-white outline-none text-sm text-slate-900 transition">
               </div>
 
-              <!-- KHẢO SÁT TÂM THỨC — KHÔNG BẮT BUỘC -->
-              <details id="survey_box" class="group rounded-xl border border-cyan-200 bg-cyan-50/60">
-                <summary class="cursor-pointer list-none px-3 py-2.5 flex items-start gap-2 select-none">
-                  <span class="mt-0.5 text-[#096886] font-bold text-base leading-none group-open:rotate-90 transition">▶</span>
-                  <span class="flex-1">
-                    <span class="block text-[11px] font-bold text-[#096886] uppercase tracking-wider">Bộ 7 câu khảo sát tâm thức (Không bắt buộc)</span>
-                    <span class="block text-[11px] text-slate-600 leading-tight mt-0.5">Điền để lại chút thông tin về bạn để được ưu tiên đồng hành &amp; tư vấn — <strong>bỏ trống vẫn nhận Ebook bình thường</strong>.</span>
-                  </span>
-                </summary>
-
-                <div class="px-3 pb-3 space-y-3 text-left">
-                  <div class="max-h-[380px] overflow-y-auto pr-1.5 space-y-3">
-                    <!-- Câu 1 -->
-                    <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2">
-                      <p class="text-xs font-bold text-[#041E2D]">1. Khi gạt bỏ danh vọng, tiền bạc và các vai diễn, trạng thái thật bên trong bạn lúc này là gì?</p>
-                      <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q1" value="Đủ đầy vật chất nhưng trống rỗng, cô độc" class="mt-0.5 accent-[#096886]"> <span>Có thành công/vật chất ổn định nhưng bên trong trống rỗng, cô độc</span></label>
-                      <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q1" value="Tâm trí quay cuồng toan tính và sợ mất mát" class="mt-0.5 accent-[#096886]"> <span>Tâm trí quay cuồng bởi toan tính, kiểm soát và nỗi sợ mất mát</span></label>
-                      <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q1" value="Đang trải qua biến cố lớn, niềm tin cũ sụp đổ" class="mt-0.5 accent-[#096886]"> <span>Đang đứng giữa biến cố lớn, mọi niềm tin từng bám víu đều sụp đổ</span></label>
-                      <input type="text" id="q1_other" placeholder="Hoặc tự viết trạng thái của bạn..." class="w-full px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-800 outline-none focus:border-[#096886]">
-                    </div>
-
-                    <!-- Câu 2 -->
-                    <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2">
-                      <p class="text-xs font-bold text-[#041E2D]">2. "Lớp áo giáp bản ngã" nào đang khiến bạn khổ đau nhưng vẫn vô thức bảo vệ mỗi ngày?</p>
-                      <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q2" value="Luôn muốn đúng, được công nhận và chứng tỏ" class="mt-0.5 accent-[#096886]"> <span>Khát khao phải luôn đúng, được công nhận và chứng tỏ bản thân</span></label>
-                      <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q2" value="Dính mắc sâu vào tình cảm, tiền bạc, kỳ vọng" class="mt-0.5 accent-[#096886]"> <span>Sự dính mắc sâu nặng vào tình cảm, tiền bạc hoặc kỳ vọng người khác</span></label>
-                      <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q2" value="Sợ cô đơn, sợ bị bỏ rơi nếu buông bỏ vỏ bọc" class="mt-0.5 accent-[#096886]"> <span>Nỗi sợ cô đơn, sợ bị bỏ rơi nếu buông bỏ những vỏ bọc bên ngoài</span></label>
-                      <input type="text" id="q2_other" placeholder="Hoặc tự viết điều đang trói buộc bạn..." class="w-full px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-800 outline-none focus:border-[#096886]">
-                    </div>
-
-                    <!-- Câu 3 -->
-                    <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2">
-                      <p class="text-xs font-bold text-[#041E2D]">3. Trên hành trình tìm sự bình an trước đây, điều gì khiến bạn vẫn dậm chân tại chỗ?</p>
-                      <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q3" value="Đọc nhiều sách nhưng bản ngã càng phình to" class="mt-0.5 accent-[#096886]"> <span>Càng đọc nhiều triết lý, bản ngã lại càng phình to thành "cái tôi hiểu biết"</span></label>
-                      <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q3" value="Ngồi thiền nhưng gặp nghịch cảnh vẫn sân hận, lo âu" class="mt-0.5 accent-[#096886]"> <span>Cố ngồi thiền tìm dễ chịu, nhưng gặp nghịch cảnh sân hận lại trỗi dậy</span></label>
-                      <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q3" value="Chưa từng thực hành quan sát tâm có hệ thống" class="mt-0.5 accent-[#096886]"> <span>Chưa từng thực hành quan sát tâm một cách có hệ thống bao giờ</span></label>
-                      <input type="text" id="q3_other" placeholder="Hoặc chia sẻ trải nghiệm cũ của bạn..." class="w-full px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-800 outline-none focus:border-[#096886]">
-                    </div>
-
-                    <!-- Câu 4 -->
-                    <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2">
-                      <p class="text-xs font-bold text-[#041E2D]">4. Nếu Ebook không cho lời an ủi ngọt ngào, mà vạch trần thẳng những ảo tưởng bạn đang bám vào — bạn có sẵn sàng đón nhận?</p>
-                      <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="radio" name="q4" value="Sẵn sàng - cần sự thật để tỉnh thức" class="mt-0.5 accent-[#096886]"> <span>Sẵn sàng — mình cần sự thật để tỉnh thức, không cần lời ru ngủ</span></label>
-                      <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="radio" name="q4" value="Hơi sợ đối diện nhưng vẫn muốn đọc để soi chiếu" class="mt-0.5 accent-[#096886]"> <span>Hơi sợ đối diện, nhưng vẫn muốn đọc để tự soi chiếu</span></label>
-                      <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="radio" name="q4" value="Chỉ muốn đọc tham khảo trước" class="mt-0.5 accent-[#096886]"> <span>Muốn đọc tham khảo trước</span></label>
-                    </div>
-
-                    <!-- Câu 5 -->
-                    <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2">
-                      <p class="text-xs font-bold text-[#041E2D]">5. Điều gì thôi thúc bạn tìm đến cánh cửa Khai Sáng Vô Thức vào đúng thời điểm này?</p>
-                      <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q5" value="Nhìn thấu cơ chế vô thức để tự làm ngọn đèn soi sáng" class="mt-0.5 accent-[#096886]"> <span>Muốn nhìn thấu cơ chế vô thức để tự làm ngọn đèn soi sáng cho chính mình</span></label>
-                      <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q5" value="Thoát khỏi chi phối của tham - sân - si giữa đời thường" class="mt-0.5 accent-[#096886]"> <span>Muốn thoát khỏi sự chi phối của tham – sân – si ngay giữa đời sống</span></label>
-                      <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q5" value="Tìm Minh sư và cộng đồng thực chứng (Lớp Tuệ/Vipassana)" class="mt-0.5 accent-[#096886]"> <span>Muốn tìm môi trường thực chứng (Lớp Tuệ / Vipassana) có Minh sư chỉ đường</span></label>
-                    </div>
-
-                    <!-- Câu 6 -->
-                    <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3 space-y-2">
-                      <p class="text-xs font-bold text-[#041E2D]">6. Sau khi nhận sách, bạn có mong muốn được xét duyệt tham gia Cộng Đồng Khai Sáng Vô Thức (Lớp Tuệ) cùng Thầy Thái không?</p>
-                      <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="radio" name="q6" value="Có, muốn đăng ký xét duyệt vào Cộng đồng" class="mt-0.5 accent-[#EA580C]"> <span>Có, tôi khao khát được đồng hành và thực chứng cùng Thầy &amp; cộng đồng</span></label>
-                      <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="radio" name="q6" value="Đọc xong sách rồi lắng nghe trực giác" class="mt-0.5 accent-[#EA580C]"> <span>Tôi sẽ đọc sách trước rồi lắng nghe trực giác của mình</span></label>
-                      <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="radio" name="q6" value="Chỉ xin nhận sách" class="mt-0.5 accent-[#EA580C]"> <span>Tôi chỉ xin nhận sách miễn phí</span></label>
-                    </div>
-
-                    <!-- Câu 7 (Tự viết) -->
-                    <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-1.5">
-                      <p class="text-xs font-bold text-[#041E2D]">7. Có một sự thật hoặc nỗi cô độc sâu kín nào trong tâm thức bạn mà chưa một ai xung quanh hiểu được không? <span class="font-normal text-slate-500">(Tự chia sẻ — được bảo mật tuyệt đối)</span></p>
-                      <textarea id="q7_open" rows="3" placeholder="Viết ra những gì bạn thật sự đang gánh chịu trong tâm thức..." class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-300 text-xs text-slate-800 outline-none focus:border-[#096886]"></textarea>
-                    </div>
-                  </div>
-                </div>
-              </details>
-
               <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-[#FF7A00] via-[#F59E0B] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C] text-white font-bold text-sm tracking-wider uppercase shadow-lg shadow-amber-600/30 transition transform active:scale-95">
                 Nhận Link Đọc Ebook Miễn Phí ➔
               </button>
@@ -447,8 +375,8 @@
   </section>
 
   <!-- POPUP MODAL: BÁO KIỂM TRA EMAIL ĐỂ NHẬN LINK ĐỌC SÁCH -->
-  <div id="leadModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl border-2 border-cyan-500/40 animate-in fade-in zoom-in duration-200 text-slate-800">
+  <div id="leadModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 text-center shadow-2xl border-2 border-cyan-500/40 animate-in fade-in zoom-in duration-200 text-slate-800 my-8 max-h-[92vh] overflow-y-auto">
       <div class="w-16 h-16 rounded-full bg-cyan-50 text-[#096886] flex items-center justify-center text-3xl mx-auto mb-4 border border-cyan-200">
         ✉️
       </div>
@@ -459,7 +387,7 @@
 
       <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-300 border-l-4 border-l-amber-500 text-left mb-4">
         <p class="text-xs text-amber-900 leading-relaxed">
-          📩 <strong>Lưu ý khi mở Email nhận quà:</strong> Ở lần đầu nhận thư, email có thể tự động rơi vào mục <strong>Quảng cáo (Promotions)</strong> hoặc <strong>Thư rác (Spam)</strong>. Bạn hãy kiểm tra kỹ 2 mục này và bấm <em>"Không phải thư rác"</em> để nhận đầy đủ link đọc sách và lịch Workshop nhé!
+          📩 <strong>Vui lòng mở Email để nhận sách:</strong> Ở lần đầu nhận thư, email có thể tự động rơi vào mục <strong>Thư rác (Spam)</strong>, <strong>Quảng cáo (Promotions)</strong> hoặc mục <strong>Quảng cáo/Thư rác</strong> trong Gmail/Outlook. Bạn hãy kiểm tra kỹ các mục này và bấm <em>"Không phải thư rác"</em> để thấy email kèm link đọc Ebook nhé!
         </p>
       </div>
 
@@ -468,11 +396,95 @@
           <span>💡 Chưa thấy email sau 2 phút?</span>
         </div>
         <p class="text-xs text-slate-600 leading-relaxed mb-3">
-          Có thể email bị chặn hoặc nhập nhầm địa chỉ. Bạn nhắn vào nhóm Zalo để được hỗ trợ gửi lại link đọc sách nhé:
+          Nếu đã kiểm tra cả Thư rác/Quảng cáo mà <strong>vẫn chưa nhận được email</strong>, hãy vào ngay <strong>nhóm Zalo Cộng Đồng Khai Sáng Vô Thức</strong> để được hỗ trợ nhanh nhất (gửi lại link đọc sách):
         </p>
         <a href="https://zalo.me/g/hjq2jotsedc9dtedeh3y" target="_blank" class="block text-center w-full py-3 rounded-xl bg-[#096886] hover:bg-[#064E67] text-white font-bold text-xs uppercase tracking-wider shadow transition">
           💬 Nhắn Nhóm Zalo Để Được Hỗ Trợ
         </a>
+      </div>
+
+      <!-- KHẢO SÁT TÂM THỨC — HIỆN SAU KHI ĐĂNG KÝ (KHÔNG BẮT BUỘC) -->
+      <div class="text-left mb-5">
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 mb-3">
+          <p class="text-xs font-bold text-[#041E2D]">📝 Bước cuối (không bắt buộc): chia sẻ thêm để được ưu tiên đồng hành</p>
+          <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">Bạn có thể đóng cửa sổ này và mở email để nhận link đọc sách ngay. Nếu điền bộ khảo sát bên dưới, chị Nhung &amp; chị Trang sẽ nắm được tình trạng của bạn để ưu tiên hỗ trợ, tư vấn.</p>
+        </div>
+        <form id="surveyForm" onsubmit="handleSurveySubmit(event)">
+          <details id="survey_box" class="group rounded-xl border border-cyan-200 bg-cyan-50/60">
+                          <summary class="cursor-pointer list-none px-3 py-2.5 flex items-start gap-2 select-none">
+                            <span class="mt-0.5 text-[#096886] font-bold text-base leading-none group-open:rotate-90 transition">▶</span>
+                            <span class="flex-1">
+                              <span class="block text-[11px] font-bold text-[#096886] uppercase tracking-wider">Bộ 7 câu khảo sát tâm thức (Không bắt buộc) — Dành Cho Người Muốn Được Đồng Hành</span>
+                              <span class="block text-[11px] text-slate-600 leading-tight mt-0.5">Sau khi đăng ký, nếu bạn muốn được ưu tiên tư vấn &amp; đồng hành thì dành 1 phút điền 7 câu bên dưới. <strong>Bỏ qua vẫn nhận Ebook bình thường.</strong></span>
+                            </span>
+                          </summary>
+          
+                          <div class="px-3 pb-3 space-y-3 text-left">
+                            <div class="max-h-[380px] overflow-y-auto pr-1.5 space-y-3">
+                              <!-- Câu 1 -->
+                              <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2">
+                                <p class="text-xs font-bold text-[#041E2D]">1. Khi gạt bỏ danh vọng, tiền bạc và các vai diễn, trạng thái thật bên trong bạn lúc này là gì?</p>
+                                <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q1" value="Đủ đầy vật chất nhưng trống rỗng, cô độc" class="mt-0.5 accent-[#096886]"> <span>Có thành công/vật chất ổn định nhưng bên trong trống rỗng, cô độc</span></label>
+                                <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q1" value="Tâm trí quay cuồng toan tính và sợ mất mát" class="mt-0.5 accent-[#096886]"> <span>Tâm trí quay cuồng bởi toan tính, kiểm soát và nỗi sợ mất mát</span></label>
+                                <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q1" value="Đang trải qua biến cố lớn, niềm tin cũ sụp đổ" class="mt-0.5 accent-[#096886]"> <span>Đang đứng giữa biến cố lớn, mọi niềm tin từng bám víu đều sụp đổ</span></label>
+                                <input type="text" id="q1_other" placeholder="Hoặc tự viết trạng thái của bạn..." class="w-full px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-800 outline-none focus:border-[#096886]">
+                              </div>
+          
+                              <!-- Câu 2 -->
+                              <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2">
+                                <p class="text-xs font-bold text-[#041E2D]">2. "Lớp áo giáp bản ngã" nào đang khiến bạn khổ đau nhưng vẫn vô thức bảo vệ mỗi ngày?</p>
+                                <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q2" value="Luôn muốn đúng, được công nhận và chứng tỏ" class="mt-0.5 accent-[#096886]"> <span>Khát khao phải luôn đúng, được công nhận và chứng tỏ bản thân</span></label>
+                                <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q2" value="Dính mắc sâu vào tình cảm, tiền bạc, kỳ vọng" class="mt-0.5 accent-[#096886]"> <span>Sự dính mắc sâu nặng vào tình cảm, tiền bạc hoặc kỳ vọng người khác</span></label>
+                                <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q2" value="Sợ cô đơn, sợ bị bỏ rơi nếu buông bỏ vỏ bọc" class="mt-0.5 accent-[#096886]"> <span>Nỗi sợ cô đơn, sợ bị bỏ rơi nếu buông bỏ những vỏ bọc bên ngoài</span></label>
+                                <input type="text" id="q2_other" placeholder="Hoặc tự viết điều đang trói buộc bạn..." class="w-full px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-800 outline-none focus:border-[#096886]">
+                              </div>
+          
+                              <!-- Câu 3 -->
+                              <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2">
+                                <p class="text-xs font-bold text-[#041E2D]">3. Trên hành trình tìm sự bình an trước đây, điều gì khiến bạn vẫn dậm chân tại chỗ?</p>
+                                <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q3" value="Đọc nhiều sách nhưng bản ngã càng phình to" class="mt-0.5 accent-[#096886]"> <span>Càng đọc nhiều triết lý, bản ngã lại càng phình to thành "cái tôi hiểu biết"</span></label>
+                                <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q3" value="Ngồi thiền nhưng gặp nghịch cảnh vẫn sân hận, lo âu" class="mt-0.5 accent-[#096886]"> <span>Cố ngồi thiền tìm dễ chịu, nhưng gặp nghịch cảnh sân hận lại trỗi dậy</span></label>
+                                <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q3" value="Chưa từng thực hành quan sát tâm có hệ thống" class="mt-0.5 accent-[#096886]"> <span>Chưa từng thực hành quan sát tâm một cách có hệ thống bao giờ</span></label>
+                                <input type="text" id="q3_other" placeholder="Hoặc chia sẻ trải nghiệm cũ của bạn..." class="w-full px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-800 outline-none focus:border-[#096886]">
+                              </div>
+          
+                              <!-- Câu 4 -->
+                              <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2">
+                                <p class="text-xs font-bold text-[#041E2D]">4. Nếu Ebook không cho lời an ủi ngọt ngào, mà vạch trần thẳng những ảo tưởng bạn đang bám vào — bạn có sẵn sàng đón nhận?</p>
+                                <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="radio" name="q4" value="Sẵn sàng - cần sự thật để tỉnh thức" class="mt-0.5 accent-[#096886]"> <span>Sẵn sàng — mình cần sự thật để tỉnh thức, không cần lời ru ngủ</span></label>
+                                <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="radio" name="q4" value="Hơi sợ đối diện nhưng vẫn muốn đọc để soi chiếu" class="mt-0.5 accent-[#096886]"> <span>Hơi sợ đối diện, nhưng vẫn muốn đọc để tự soi chiếu</span></label>
+                                <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="radio" name="q4" value="Chỉ muốn đọc tham khảo trước" class="mt-0.5 accent-[#096886]"> <span>Muốn đọc tham khảo trước</span></label>
+                              </div>
+          
+                              <!-- Câu 5 -->
+                              <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2">
+                                <p class="text-xs font-bold text-[#041E2D]">5. Điều gì thôi thúc bạn tìm đến cánh cửa Khai Sáng Vô Thức vào đúng thời điểm này?</p>
+                                <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q5" value="Nhìn thấu cơ chế vô thức để tự làm ngọn đèn soi sáng" class="mt-0.5 accent-[#096886]"> <span>Muốn nhìn thấu cơ chế vô thức để tự làm ngọn đèn soi sáng cho chính mình</span></label>
+                                <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q5" value="Thoát khỏi chi phối của tham - sân - si giữa đời thường" class="mt-0.5 accent-[#096886]"> <span>Muốn thoát khỏi sự chi phối của tham – sân – si ngay giữa đời sống</span></label>
+                                <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="q5" value="Tìm Minh sư và cộng đồng thực chứng (Lớp Tuệ/Vipassana)" class="mt-0.5 accent-[#096886]"> <span>Muốn tìm môi trường thực chứng (Lớp Tuệ / Vipassana) có Minh sư chỉ đường</span></label>
+                              </div>
+          
+                              <!-- Câu 6 -->
+                              <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3 space-y-2">
+                                <p class="text-xs font-bold text-[#041E2D]">6. Sau khi nhận sách, bạn có mong muốn được xét duyệt tham gia Cộng Đồng Khai Sáng Vô Thức (Lớp Tuệ) cùng Thầy Thái không?</p>
+                                <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="radio" name="q6" value="Có, muốn đăng ký xét duyệt vào Cộng đồng" class="mt-0.5 accent-[#EA580C]"> <span>Có, tôi khao khát được đồng hành và thực chứng cùng Thầy &amp; cộng đồng</span></label>
+                                <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="radio" name="q6" value="Đọc xong sách rồi lắng nghe trực giác" class="mt-0.5 accent-[#EA580C]"> <span>Tôi sẽ đọc sách trước rồi lắng nghe trực giác của mình</span></label>
+                                <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="radio" name="q6" value="Chỉ xin nhận sách" class="mt-0.5 accent-[#EA580C]"> <span>Tôi chỉ xin nhận sách miễn phí</span></label>
+                              </div>
+          
+                              <!-- Câu 7 (Tự viết) -->
+                              <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-1.5">
+                                <p class="text-xs font-bold text-[#041E2D]">7. Có một sự thật hoặc nỗi cô độc sâu kín nào trong tâm thức bạn mà chưa một ai xung quanh hiểu được không? <span class="font-normal text-slate-500">(Tự chia sẻ — được bảo mật tuyệt đối)</span></p>
+                                <textarea id="q7_open" rows="3" placeholder="Viết ra những gì bạn thật sự đang gánh chịu trong tâm thức..." class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-300 text-xs text-slate-800 outline-none focus:border-[#096886]"></textarea>
+                              </div>
+                            </div>
+                            <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#096886] to-[#0E7490] hover:from-[#064E67] hover:to-[#075985] text-white font-bold text-xs tracking-wider uppercase shadow-md transition transform active:scale-95">
+                              Gửi Khảo Sát (Không bắt buộc) ➔
+                            </button>
+                          </div>
+                        </details>
+        </form>
+        <p id="survey_thanks" class="hidden mt-2 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800 text-center">✅ Đã gửi khảo sát của bạn — cảm ơn bạn rất nhiều!</p>
       </div>
 
       <button onclick="closeLeadModal()" class="text-slate-400 hover:text-slate-700 text-xs font-semibold">
@@ -688,6 +700,8 @@
       });
     }
 
+    let lastLead = null;
+
     async function handleLeadSubmit(e) {
       e.preventDefault();
       const submitBtn = e.target.querySelector('button[type="submit"]');
@@ -701,26 +715,23 @@
       const book = BOOKS[bookKey];
       const params = new URLSearchParams(window.location.search);
       const source = params.get('src') || params.get('utm_source') || 'phinga.net (trực tiếp)';
-      const survey = collectSurvey();
-      const isGoldenLead = survey.filled && (survey.q6.startsWith('Có') || (survey.q4.startsWith('Sẵn sàng') && !!survey.q7));
-      const leadType = survey.filled
-        ? (isGoldenLead ? '🌟 LEAD VÀNG (Ưu tiên mời Lớp Tuệ / Khai vấn)' : 'Độc giả có điền khảo sát')
-        : 'Độc giả không điền khảo sát (chỉ nhận sách)';
+      const leadType = 'Độc giả mới (khảo sát hiện ở bước sau, không bắt buộc)';
+      lastLead = { name, email, bookKey, book, source, createdAt: new Date().toISOString() };
 
       try {
         const backups = JSON.parse(localStorage.getItem('phinga_leads') || '[]');
-        backups.push({ name, email, book: bookKey, source, leadType, survey, createdAt: new Date().toISOString() });
+        backups.push({ name, email, book: bookKey, source, leadType, createdAt: new Date().toISOString() });
         localStorage.setItem('phinga_leads', JSON.stringify(backups));
       } catch (_) {}
 
       try {
         await Promise.allSettled([
-          syncToMeo(book.listId, email, name, survey),
+          syncToMeo(book.listId, email, name, null),
           fetch(`https://formsubmit.co/ajax/${notifyEmails.primary}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
             body: JSON.stringify({
-              _subject: `[phinga.net] ${isGoldenLead ? '🌟 LEAD VÀNG' : 'Độc giả mới'} nhận Ebook ${book.short}: ${name}`,
+              _subject: `[phinga.net] Độc giả mới nhận Ebook ${book.short}: ${name}`,
               _cc: notifyEmails.cc,
               _template: 'table',
               _captcha: 'false',
@@ -731,14 +742,7 @@
               'Nguồn traffic': source,
               'Thời gian đăng ký': new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }),
               'Đồng bộ Meo Susu': book.listId,
-              '— KHẢO SÁT (không bắt buộc) —': survey.filled ? 'Có điền' : 'Không điền',
-              '1. Trạng thái hiện tại': survey.q1 || '(bỏ trống)',
-              '2. Áo giáp bản ngã': survey.q2 || '(bỏ trống)',
-              '3. Điều làm dậm chân': survey.q3 || '(bỏ trống)',
-              '4. Mức độ sẵn sàng đối diện': survey.q4 || '(bỏ trống)',
-              '5. Động lực tìm Khai Sáng': survey.q5 || '(bỏ trống)',
-              '6. Nguyện vọng Lớp Tuệ': survey.q6 || '(bỏ trống)',
-              '7. Tâm sự sâu kín (Tự viết)': survey.q7 || '(bỏ trống)'
+              'Khảo sát tâm thức': 'Không bắt buộc — khách có thể điền ở bước sau (nếu điền sẽ có email khảo sát riêng)'
             })
           })
         ]);
@@ -751,8 +755,88 @@
         if (emailEcho) emailEcho.innerText = email;
         const bookEcho = document.getElementById('lead_book_echo');
         if (bookEcho) bookEcho.innerText = 'Ebook "' + book.title + '"';
+        // Reset khu khảo sát trong popup cho lượt đăng ký mới
+        const sf = document.getElementById('surveyForm');
+        if (sf) {
+          sf.reset();
+          sf.classList.remove('hidden');
+          const sbtn = sf.querySelector('button[type="submit"]');
+          if (sbtn) { sbtn.disabled = false; sbtn.innerText = 'Gửi Khảo Sát (Không bắt buộc) ➔'; }
+        }
+        const sb = document.getElementById('survey_box');
+        if (sb) sb.removeAttribute('open');
+        const sth = document.getElementById('survey_thanks');
+        if (sth) { sth.classList.add('hidden'); sth.innerText = '✅ Đã gửi khảo sát của bạn — cảm ơn bạn rất nhiều!'; }
         document.getElementById('leadModal').classList.remove('hidden');
       }
+    }
+
+    async function handleSurveySubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const btn = form.querySelector('button[type="submit"]');
+      const survey = collectSurvey();
+      const lead = lastLead || {};
+      const name = lead.name || document.getElementById('lead_name').value.trim() || 'Độc giả';
+      const email = lead.email || document.getElementById('lead_email').value.trim();
+      const bookTitle = lead.book ? lead.book.title : 'Ebook Phinga.net';
+      const source = lead.source || 'phinga.net (trực tiếp)';
+      const th = document.getElementById('survey_thanks');
+
+      if (!survey.filled) {
+        th.innerText = 'Bạn chưa chọn câu nào — không sao cả, bạn vẫn nhận Ebook bình thường. Hãy mở email để nhận link đọc sách nhé!';
+        th.classList.remove('hidden');
+        return;
+      }
+
+      const originalText = btn.innerText;
+      btn.innerText = 'Đang gửi khảo sát...';
+      btn.disabled = true;
+
+      const isGoldenLead = survey.q6.startsWith('Có') || (survey.q4.startsWith('Sẵn sàng') && !!survey.q7);
+      const leadType = isGoldenLead ? '🌟 LEAD VÀNG (Ưu tiên mời Lớp Tuệ / Khai vấn)' : 'Độc giả có điền khảo sát';
+
+      try {
+        const backups = JSON.parse(localStorage.getItem('phinga_leads') || '[]');
+        let updated = false;
+        for (let i = backups.length - 1; i >= 0; i--) {
+          if (backups[i].email === email) { backups[i].survey = survey; backups[i].leadType = leadType; updated = true; break; }
+        }
+        if (!updated) backups.push({ name, email, book: lead.bookKey || getSelectedBookKey(), source, leadType, survey, createdAt: new Date().toISOString() });
+        localStorage.setItem('phinga_leads', JSON.stringify(backups));
+      } catch (_) {}
+
+      try {
+        await fetch(`https://formsubmit.co/ajax/${notifyEmails.primary}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            _subject: `[phinga.net] ${isGoldenLead ? '🌟 LEAD VÀNG — ' : ''}Khảo sát tâm thức: ${name}`,
+            _cc: notifyEmails.cc,
+            _template: 'table',
+            _captcha: 'false',
+            'Phân loại': leadType,
+            'Họ và Tên': name,
+            'Email': email,
+            'Sách đăng ký đọc thử': bookTitle,
+            'Nguồn traffic': source,
+            'Thời gian điền khảo sát': new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }),
+            '1. Trạng thái hiện tại': survey.q1 || '(bỏ trống)',
+            '2. Áo giáp bản ngã': survey.q2 || '(bỏ trống)',
+            '3. Điều làm dậm chân': survey.q3 || '(bỏ trống)',
+            '4. Mức độ sẵn sàng đối diện': survey.q4 || '(bỏ trống)',
+            '5. Động lực tìm Khai Sáng': survey.q5 || '(bỏ trống)',
+            '6. Nguyện vọng Lớp Tuệ': survey.q6 || '(bỏ trống)',
+            '7. Tâm sự sâu kín (Tự viết)': survey.q7 || '(bỏ trống)'
+          })
+        });
+      } catch (err) {
+        console.log('Survey notification error:', err);
+      }
+
+      btn.innerText = '✅ Đã Gửi Khảo Sát';
+      th.innerText = '✅ Đã gửi khảo sát của bạn — cảm ơn bạn rất nhiều! Chị Nhung & chị Trang sẽ ưu tiên đồng hành cùng bạn.';
+      th.classList.remove('hidden');
     }
 
     function closeLeadModal() {
