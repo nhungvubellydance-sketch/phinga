@@ -183,6 +183,34 @@
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-thumb { background: rgba(100,130,145,.45); border-radius: 8px; }
 
+
+    /* ===== LỜI KẾT & TÁC GIẢ ===== */
+    .end-block { font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; }
+    .end-block .end-lead { margin: 0 0 6px; font-size: 15px; line-height: 1.75; color: var(--text); }
+    .author-card { display: flex; gap: 16px; align-items: center; background: var(--sheet-soft); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin: 18px 0 14px; }
+    .author-ava { width: 62px; height: 62px; border-radius: 50%; flex-shrink: 0; background: linear-gradient(135deg, #076682, #0b4157); color: #ffd08a; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', Georgia, serif; font-size: 30px; font-weight: 700; }
+    .author-card .a-name { font-family: 'Playfair Display', Georgia, serif; font-size: 21px; font-weight: 700; color: var(--heading); line-height: 1.2; }
+    .author-card .a-role { font-size: 12.5px; color: var(--muted); margin: 4px 0 0; line-height: 1.6; }
+    .author-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 4px; }
+    .author-links a { font-size: 12.5px; font-weight: 700; text-decoration: none; color: var(--heading); background: var(--sheet-soft); border: 1px solid var(--line); padding: 8px 13px; border-radius: 999px; transition: .15s; }
+    .author-links a:hover { border-color: var(--accent); color: var(--accent); }
+    .end-note { font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; background: linear-gradient(135deg, rgba(255,138,0,.10), rgba(8,101,127,.09)); border: 1px dashed rgba(255,138,0,.55); border-radius: 18px; padding: 20px; margin-top: 20px; }
+    .end-note .en-kicker { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #c2410c; }
+    .end-note p { font-family: 'Lora', Georgia, serif; margin: 9px 0 0; font-size: 15.5px; line-height: 1.72; color: var(--text); }
+    .end-cta-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 13px 24px; border-radius: 999px; border: 0; cursor: pointer; background: linear-gradient(135deg, #ff8a00, #ea580c); color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 13.5px; letter-spacing: .02em; box-shadow: 0 12px 24px -10px rgba(234,88,12,.6); text-decoration: none; }
+    .end-cta-btn:hover { filter: brightness(1.06); }
+    .end-cta-sub { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; color: var(--muted); margin: 10px 0 0; line-height: 1.6; }
+    .colophon { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11.5px; color: var(--muted); margin: 18px 0 0; line-height: 1.65; }
+
+    /* CTA cuối sách: 1 cuốn duy nhất */
+    .cta-books.single { grid-template-columns: minmax(0, 560px); justify-content: center; }
+    .cta-book.single-book { flex-direction: column; text-align: center; padding: 24px 22px; gap: 16px; }
+    .cta-book.single-book img { width: 120px; height: 172px; }
+    .cta-book.single-book .bk-desc { font-size: 13px; max-width: 420px; margin: 8px auto 10px; }
+    .cta-book.single-book .bk-price { font-size: 22px; margin-bottom: 12px; }
+    .cta-book .bk-btn.big { font-size: 13.5px; padding: 14px 18px; }
+    .cta-book .bk-note { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11.5px; color: #64748b; margin: 10px 0 0; line-height: 1.6; }
+
     /* ===== CTA CUỐI SÁCH ===== */
     .cta-end {
       margin-top: 46px; padding: 34px 22px 30px; border-radius: 22px;
@@ -390,7 +418,7 @@
           <span class="font-semibold text-amber-700 dark:text-amber-400 mr-1.5">56.</span> THỰC TẠI
         </a>
         <a href="#chuong-57" class="block px-3 py-1.5 rounded-lg hover:bg-amber-500/10 hover:text-amber-600 transition text-stone-700 dark:text-stone-300">
-          <span class="font-semibold text-amber-700 dark:text-amber-400 mr-1.5">57.</span> TÁC GIẢ
+          <span class="font-semibold text-amber-700 dark:text-amber-400 mr-1.5">57.</span> LỜI KẾT &amp; TÁC GIẢ
         </a>
     </nav>
   </aside>
@@ -989,149 +1017,77 @@
       <article id="chuong-57" class="mb-20 pt-8 border-t border-stone-300/60 dark:border-gray-800">
         <div class="mb-6">
           <span class="sans-font text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">CHƯƠNG 57</span>
-          <h2 class="chapter-title serif-title text-2xl md:text-3xl font-bold text-stone-800 dark:text-stone-100 mt-1 mb-3">TÁC GIẢ</h2>
+          <h2 class="chapter-title serif-title text-2xl md:text-3xl font-bold text-stone-800 dark:text-stone-100 mt-1 mb-3">LỜI KẾT &amp; TÁC GIẢ</h2>
           <div class="w-12 h-1 bg-amber-500 rounded"></div>
         </div>
-        
-        <div class="prose dark:prose-invert max-w-none text-justify space-y-4">
-          <p class="drop-cap">Nguyễn Anh Thái</p>
-          <p class="">- Email:</p>
-          <p class="">anhthaiphinga@gmail.com</p>
-          <p class="">- Facebook:</p>
-          <p class="">facebook.com/pinus.tree</p>
-          <p class="">- Website:</p>
-          <p class="">phinga.net</p>
-          <p class="">- Nhóm thực hành Phi Ngã:</p>
-          <p class="">zalo.me/g/mxocvu918</p>
-          <p class="">MỤC LỤC</p>
-          <p class="">DÒNG SÔNG CUỘC ĐỜI2</p>
-          <p class="">NGHỊ LỰC9</p>
-          <p class="">TỰ DO10</p>
-          <p class="">CHÂN LÝ14</p>
-          <p class="">CHỊU TRÁCH NHIỆM VỚI CẢM XÚC TRONG MÌNH15</p>
-          <p class="">THÍCH VÀ GHÉT18</p>
-          <p class="">KHỔ TÂM20</p>
-          <p class="">NGUYÊN NHÂN KHỔ TÂM22</p>
-          <p class="">BẠN ĐANG DÍNH MẮC VÀO ĐIỀU GÌ?24</p>
-          <p class="">BẢN NGÃ28</p>
-          <p class="">BẢN NGÃ ĐƯỢC HÌNH THÀNH NHƯ THẾ NÀO?33</p>
-          <p class="">PHI NGÃ39</p>
-          <p class="">BUÔNG41</p>
-          <p class="">LOẠI BỎ MỘT CƠN ĐAU43</p>
-          <p class="">NHÂN QUẢ45</p>
-          <p class="">ĐỘNG LỰC SỐNG50</p>
-          <p class="">CHUYỂN HÓA53</p>
-          <p class="">ĐỐI MẶT56</p>
-          <p class="">SỐNG THẬT VỚI CẢM XÚC59</p>
-          <p class="">CHẤP NHẬN62</p>
-          <p class="">YÊU CHÍNH MÌNH LÀ YÊU TẤT CẢ65</p>
-          <p class="">YÊU THƯƠNG VÔ ĐIỀU KIỆN69</p>
-          <p class="">NGUỒN CỘI CỦA YÊU THƯƠNG75</p>
-          <p class="">BÌNH AN GIẢ DỐI79</p>
-          <p class="">NGÃ MẠN81</p>
-          <p class="">KHIÊM TỐN82</p>
-          <p class="">TÍNH HAI MẶT83</p>
-          <p class="">BAO DUNG84</p>
-          <p class="">HẠNH PHÚC85</p>
-          <p class="">TÂM THỨC (NHẬN THỨC, TIỀM THỨC, VÔ THỨC)93</p>
-          <p class="">BẢN CHẤT CỦA TÂM THỨC100</p>
-          <p class="">TÍNH KHÔNG104</p>
-          <p class="">CHÚNG TA LÀ MỘT107</p>
-          <p class="">VẠN VẬT ĐỒNG NHẤT THỂ109</p>
-          <p class="">TÔI LÀ AI?111</p>
-          <p class="">ƯỚC MƠ115</p>
-          <p class="">MỤC ĐÍCH SỐNG117</p>
-          <p class="">SỐNG TRONG HIỆN TẠI CÓ PHẢI SỐNG KHÔNG MỤC TIÊU?120</p>
-          <p class="">Ý NGHĨA CUỘC SỐNG122</p>
-          <p class="">CÁI CHẾT124</p>
-          <p class="">SỢ HÃI125</p>
-          <p class="">GIẬN DỮ126</p>
-          <p class="">LẠNH NHẠT129</p>
-          <p class="">CÔ ĐƠN130</p>
-          <p class="">SUY NGHĨ132</p>
-          <p class="">THÓI QUEN134</p>
-          <p class="">MỐI QUAN HỆ138</p>
-          <p class="">TRƯỞNG THÀNH142</p>
-          <p class="">TU DƯỠNG144</p>
-          <p class="">CẢM ƠN VÀ XIN LỖI146</p>
-          <p class="">TỰ PHÁN XÉT150</p>
-          <p class="">KHEN CHÊ153</p>
-          <p class="">ĐỘNG TÂM156</p>
-          <p class="">MÂU THUẪN159</p>
-          <p class="">HAM MUỐN VÀ NHU CẦU163</p>
-          <p class="">THỜI GIAN164</p>
-          <p class="">THỰC TẠI165</p>
-          <p class="">TÁC GIẢ167</p>
-          <p class="">NHÀ XUẤT BẢN THANH NIÊN</p>
-          <p class="">64 Bà Triệu – Hà Nội – ĐT (84.024) 6263 1716</p>
-          <p class="">Fax: 024. 39436024. Website: nxbthanhnien.vn; email infor@nxbthanhnien.vn</p>
-          <p class="">Chi nhánh 145 Pasteur, Phường 6, Quận 3,TP. Hồ Chí Minh.</p>
-          <p class="">ĐT 028 39106962 – 028 39106963</p>
-          <p class="">PHI NGÃ</p>
-          <p class="">NGUYỄN ANH THÁI</p>
-          <p class="">Chịu trách nhiệm xuất bản: Giám đốc – Tổng biên : Lê Thanh Hà</p>
-          <p class="">Biên tập: Ngụy Nguyên Hà</p>
-          <p class="">Bìa: Nguyễn Anh Thái</p>
-          <p class="">Chế bản: Lê Quang Quân</p>
-          <p class="">Sửa bản in thử: Đặng Thành Trung</p>
-          <p class="">Đối tác liên kết: Tác giả</p>
-          <p class="">Địa chỉ: 78 Phố Huế, Q. Hai Bà Trưng, TP. Hà Nội</p>
-          <p class="">In 1000 cuốn, khổ 13x19cm, tại Công ty CP in Truyền thông Việt Nam</p>
-          <p class="">Địa chỉ: 841 đường Hồng Hà – Phường Chương Dương – Quận Hoàn Kiếm – TP Hà Nội</p>
-          <p class="">Số xác nhận ĐKXB: 2306-2022/CXBIPH/13-76/TN</p>
-          <p class="">Theo QĐXB số: 1621/QĐ-NXBTN ngày 11/07/2022</p>
-          <p class="">In xong và nộp lưu chiểu năm 2022</p>
-          <p class="">ISBN: 978-604-381-132-2</p>
+
+        <div class="end-block">
+          <p class="end-lead">Bạn đã đi tới dòng cuối cùng của bản đọc trực tuyến này.</p>
+
+          <div class="author-card">
+            <div class="author-ava">N</div>
+            <div>
+              <div class="a-name">Nguyễn Anh Thái</div>
+              <div class="a-role">Tác giả cuốn <strong>Phi Ngã — Khổ Đau Không Trở Lại</strong> (NXB Thanh Niên, 2022)<br>Người sáng lập Cộng đồng Khai Sáng Vô Thức</div>
+            </div>
+          </div>
+
+          <div class="author-links">
+            <a href="https://facebook.com/pinus.tree" target="_blank" rel="noopener">Facebook tác giả</a>
+            <a href="https://www.phinga.net/" target="_blank" rel="noopener">phinga.net</a>
+            <a href="mailto:anhthaiphinga@gmail.com">Email tác giả</a>
+            <a href="https://zalo.me/g/hjq2jotsedc9dtedeh3y" target="_blank" rel="noopener">Nhóm thực hành Phi Ngã</a>
+          </div>
+
+          <div class="end-note">
+            <div class="en-kicker">Đây chỉ là một phần của cuốn sách</div>
+            <p>
+              Những chương bạn vừa đọc là <strong>bản trích đọc trực tuyến</strong> từ cuốn <strong>Phi Ngã — Khổ Đau Không Trở Lại</strong>.
+              Phần còn lại của con đường nằm trong <strong>bản sách giấy</strong> — để bạn đọc chậm, gạch chân và trở lại mỗi khi tâm bất an.
+            </p>
+            <p>
+              Nếu cuốn sách này giúp bạn thấy mình rõ hơn, cách <strong>ủng hộ tác giả</strong> thiết thực nhất là sở hữu bản sách giấy.
+              Mỗi cuốn sách giấy được mua là một cuốn sách nữa có thể được viết cho cộng đồng.
+            </p>
+            <button class="end-cta-btn" onclick="openOrderForm('phinga')">📚 Đặt Mua Sách Giấy Phi Ngã — 250.000đ</button>
+            <p class="end-cta-sub">Điền tên, số điện thoại và địa chỉ nhận sách — đơn hàng được xác nhận qua Zalo hoặc điện thoại.</p>
+          </div>
+
+          <p class="colophon">
+            <strong>Phi Ngã — Khổ Đau Không Trở Lại</strong> • Nguyễn Anh Thái<br>
+            Nhà xuất bản Thanh Niên, in năm 2022 • ISBN 978-604-381-132-2
+          </p>
         </div>
-        
+
         <div class="flex justify-between items-center mt-8 pt-4 border-t border-stone-200 dark:border-gray-800 sans-font text-xs text-stone-500">
           <a href="#chuong-56" class="hover:text-amber-600 flex items-center gap-1 font-semibold">← Chương 56</a>
-          <span class="text-amber-600 font-semibold">Hết cuốn Ebook</span>
+          <a href="#mua-sach" class="text-amber-600 font-semibold">Mua sách giấy ↓</a>
         </div>
       </article>
       <!-- CTA CHỐT SALE CUỐI SÁCH -->
       <footer class="cta-end" id="mua-sach">
-        <span class="cta-badge">Bạn Đã Đọc Xong Ebook</span>
-        <h3>Đọc xong 28 chương,<br>hành trình thật sự <em>bắt đầu từ đây</em></h3>
+        <span class="cta-badge">Đây Là Một Phần Của Cuốn Sách</span>
+        <h3>Bạn vừa đọc một phần<br><em>của cuốn Phi Ngã</em></h3>
         <p class="lead">
-          Những gì bạn vừa đọc là <strong>phần cốt tủy</strong> trích từ cuốn sách <strong>Phi Ngã</strong>.
-          Để đi trọn con đường nhìn thấu bản ngã và chữa lành nội tâm, mời bạn sở hữu
-          <strong>bản sách giấy đầy đủ</strong> — để đọc chậm, gạch chân, nghiền ngẫm mỗi ngày và đồng hành cùng cộng đồng.
+          Những chương trên đây chỉ là <strong>bản trích đọc trực tuyến</strong> từ cuốn sách
+          <strong>Phi Ngã — Khổ Đau Không Trở Lại</strong> (NXB Thanh Niên, 2022).
+          Muốn đọc trọn vẹn con đường nhìn thấu bản ngã, cách ủng hộ tác giả thiết thực nhất
+          là sở hữu <strong>bản sách giấy</strong> — đọc chậm, gạch chân và nghiền ngẫm mỗi ngày.
         </p>
 
-        <div class="cta-books">
-          <div class="cta-book phi-duc">
-            <img src="../bia_phi_duc.jpg" alt="Bìa sách Phi Dục - Chữa Lành Tính Nữ">
-            <div class="bk-info">
-              <div class="bk-tag">NXB Dân Trí</div>
-              <h4>PHI DỤC</h4>
-              <div class="bk-sub">— Chữa Lành Tính Nữ —</div>
-              <p class="bk-desc">Đánh thức năng lượng tính nữ, buông gánh nặng gồng gánh và trở về đúng bản tính tự nhiên.</p>
-              <div class="bk-price">228.000 VNĐ</div>
-              <button class="bk-btn" onclick="openOrderForm('phiduc')">Đặt Mua Sách Phi Dục ➔</button>
-            </div>
-          </div>
-
-          <div class="cta-book phi-nga">
+        <div class="cta-books single">
+          <div class="cta-book phi-nga single-book">
             <img src="../bia_phi_nga.jpg" alt="Bìa sách Phi Ngã - Khổ Đau Không Trở Lại">
             <div class="bk-info">
-              <div class="bk-tag">NXB Thanh Niên • Bản đầy đủ</div>
+              <div class="bk-tag">NXB Thanh Niên, 2022 • Bản đầy đủ</div>
               <h4>PHI NGÃ</h4>
               <div class="bk-sub">— Khổ Đau Không Trở Lại —</div>
-              <p class="bk-desc">Bản sách giấy đầy đủ của cuốn bạn vừa đọc — đọc trọn vẹn, gạch chân và thực hành mỗi ngày.</p>
+              <p class="bk-desc">Bản sách giấy đầy đủ của cuốn bạn vừa đọc — giữ trọn trong tay, đọc lại mỗi khi tâm bất an, và tặng thêm một cuốn cho người đang đau.</p>
               <div class="bk-price">250.000 VNĐ</div>
-              <button class="bk-btn" onclick="openOrderForm('phinga')">Đặt Mua Sách Phi Ngã ➔</button>
+              <button class="bk-btn big" onclick="openOrderForm('phinga')">📚 Đặt Mua Sách Giấy Phi Ngã ➔</button>
+              <p class="bk-note">Đặt hàng trong 30 giây • Xác nhận qua Zalo/điện thoại<br>Chuyển khoản QR hoặc theo hướng dẫn trong đơn</p>
             </div>
           </div>
-        </div>
-
-        <div style="grid-column:1/-1; background:linear-gradient(90deg,#fff7ed,#f0f9ff); border:2px solid #f59e0b; border-radius:18px; padding:20px 22px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-top:4px;">
-          <div>
-            <div style="display:inline-block; background:#b91c1c; color:#fff; font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; padding:3px 10px; border-radius:999px;">🔥 Combo tiết kiệm 78.000đ</div>
-            <h4 style="margin:8px 0 4px; font-size:20px; color:#041e2d;">Mua Cả Bộ 2 Cuốn — Chỉ 400.000 VNĐ</h4>
-            <p style="margin:0; font-size:13.5px; color:#475569;">Phi Dục (228.000đ) + Phi Ngã (250.000đ) = 478.000đ → mua combo tiết kiệm 78.000đ.</p>
-          </div>
-          <button class="bk-btn" onclick="openOrderForm('combo')" style="background:linear-gradient(135deg,#ff7a00,#ea580c); white-space:nowrap;">Đặt Mua Combo 2 Cuốn ➔</button>
         </div>
 
         <div class="cta-community">
