@@ -116,6 +116,10 @@ module.exports = async function handler(req, res) {
     }
 
     // 3) Mail báo đơn mới cho Nhung + Trang (FormSubmit — dự phòng, Meo cũng tự báo)
+    //    Kèm link xác nhận 1 chạm: bấm vào là mở trang xác nhận đơn + nút "Xác nhận đã nhận chuyển khoản".
+    const confirmUrl = notionId
+      ? `https://www.phinga.net/don-hang/?confirm=${encodeURIComponent(notionId)}`
+      : 'https://www.phinga.net/don-hang/';
     try {
       await fetch('https://formsubmit.co/ajax/nhungvubellydance@gmail.com', {
         method: 'POST',
@@ -125,6 +129,7 @@ module.exports = async function handler(req, res) {
           _cc: 'trang116.hanu@gmail.com',
           _template: 'table',
           _captcha: 'false',
+          '👉 XÁC NHẬN KHÁCH ĐÃ CHUYỂN KHOẢN (bấm link này)': confirmUrl,
           'Mã đơn': code,
           'Sản phẩm': product.title,
           'Số tiền': `${vnd(product.price)} VNĐ`,
@@ -135,7 +140,7 @@ module.exports = async function handler(req, res) {
           'Nội dung CK': memo,
           'Ghi chú': note || '(không)',
           'Thời gian': `${now.date} ${now.iso.slice(11, 16)} (giờ VN)`,
-          'Sổ đơn hàng (để tích đã thanh toán)': 'https://www.phinga.net/don-hang/',
+          'Sổ đơn hàng (xem tất cả đơn)': 'https://www.phinga.net/don-hang/',
         }),
       });
     } catch (err) {

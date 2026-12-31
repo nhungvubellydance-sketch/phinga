@@ -95,6 +95,16 @@
   .modal-btns{display:flex;gap:8px;margin-top:14px;}
   .modal-btns .btn{flex:1;justify-content:center;padding:12px;}
   .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:11px 18px;border-radius:999px;font-size:13.5px;font-weight:700;z-index:200;display:none;max-width:90vw;text-align:center;}
+  /* confirm panel */
+  #confirmPanel{margin-bottom:14px;}
+  .confirm-card{background:#fff;border:2px solid #f59e0b;border-radius:18px;padding:16px 16px 14px;box-shadow:0 10px 30px rgba(4,40,60,.12);}
+  .confirm-card.done{border-color:#10b981;background:#f0fdf4;}
+  .confirm-title{font-size:17px;font-weight:800;color:#043f54;margin:0 0 6px;}
+  .confirm-sub{font-size:13px;color:#475569;margin:0 0 12px;}
+  .confirm-info{font-size:14px;line-height:1.7;margin-bottom:12px;}
+  .confirm-btn{width:100%;padding:15px 16px;border:none;border-radius:14px;background:linear-gradient(135deg,#059669,#047857);color:#fff;font-weight:800;font-size:16px;letter-spacing:.02em;}
+  .confirm-btn:disabled{opacity:.6;}
+  .confirm-link{display:inline-block;margin-top:10px;font-size:13px;font-weight:800;color:#05516a;text-decoration:none;}
   .toast.show{display:block;}
   @media(max-width:560px){
     .info-grid{grid-template-columns:1fr;}
@@ -105,17 +115,8 @@
 </head>
 <body>
 <div class="wrap">
-  <!-- LOGIN -->
-  <div id="loginView">
-    <h1>📦 Sổ Đơn Hàng Phinga</h1>
-    <p>Dành cho Trang &amp; chị Nhung xem đơn khách vừa đặt, địa chỉ gửi hàng và tích trạng thái thanh toán / gửi sách.</p>
-    <input class="login-input" id="loginPass" type="password" placeholder="Nhập mật khẩu quản lý đơn" autocomplete="current-password">
-    <button class="btn-primary" id="loginBtn">Vào Sổ Đơn Hàng</button>
-    <div class="login-err" id="loginErr"></div>
-  </div>
-
-  <!-- APP -->
-  <div id="appView" style="display:none;">
+  <!-- APP: vào là xem được luôn, không cần mật khẩu -->
+  <div id="appView">
     <div class="topbar">
       <div class="brand">
         <h1>📦 Sổ Đơn Hàng — Phinga.net</h1>
@@ -124,9 +125,10 @@
       <div class="topbtns">
         <button class="btn btn-orange" id="addManualBtn">＋ Thêm đơn tay</button>
         <button class="btn btn-teal" id="refreshBtn">⟳ Tải lại</button>
-        <button class="btn" id="logoutBtn">Thoát</button>
       </div>
     </div>
+
+    <div id="confirmPanel"></div>
 
     <div class="stats" id="stats"></div>
 
@@ -183,7 +185,7 @@
 <script>
 (function(){
   var API = '/api/admin';
-  var state = { orders: [], filter: 'all', q: '', pass: '', busy: {} };
+  var state = { orders: [], filter: 'all', q: '', busy: {} };
   var $ = function(id){ return document.getElementById(id); };
 
   function toast(msg){
@@ -209,46 +211,79 @@
     try{ return new Date(iso).toLocaleDateString('en-CA', {timeZone:'Asia/Ho_Chi_Minh'}); }catch(e){ return ''; }
   }
 
-  function apiGet(){
-    return fetch(API, { headers: { 'x-admin-pass': state.pass }, cache:'no-store' })
+  function apiGet(query){
+    return fetch(API + (query || ''), { cache:'no-store' })
       .then(function(r){ return r.json().then(function(d){ return {status:r.status, data:d}; }); });
   }
   function apiPost(payload){
-    payload.pass = state.pass;
-    return fetch(API, { method:'POST', headers:{'Content-Type':'application/json','x-admin-pass':state.pass}, body: JSON.stringify(payload) })
+    return fetch(API, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) })
       .then(function(r){ return r.json().then(function(d){ return {status:r.status, data:d}; }); });
-  }
-
-  function showLogin(msg){
-    $('loginView').style.display = 'block';
-    $('appView').style.display = 'none';
-    $('loginErr').textContent = msg || '';
-  }
-  function showApp(){
-    $('loginView').style.display = 'none';
-    $('appView').style.display = 'block';
-  }
-
-  function login(pass){
-    state.pass = pass;
-    apiGet().then(function(res){
-      if(res.status === 200 && res.data && res.data.ok){
-        try{ sessionStorage.setItem('phinga_admin_pass', pass); }catch(e){}
-        showApp();
-        setOrders(res.data.orders || []);
-      } else {
-        showLogin((res.data && res.data.error) || 'Sai mật khẩu');
-      }
-    }).catch(function(){ showLogin('Không kết nối được máy chủ, thử lại giúp em.'); });
   }
 
   function loadOrders(silent){
     if(!silent) $('ordersList').innerHTML = '<div class="loading">Đang tải đơn hàng...</div>';
     return apiGet().then(function(res){
-      if(res.status === 401){ showLogin('Phiên đăng nhập hết hạn, nhập lại mật khẩu nhé.'); return; }
       if(!res.data || !res.data.ok){ toast((res.data && res.data.error) || 'Lỗi tải đơn'); return; }
       setOrders(res.data.orders || []);
     }).catch(function(){ toast('Lỗi kết nối, bấm Tải lại giúp em.'); });
+  }
+
+  // ---- Link xác nhận thanh toán trong mail (…/don-hang/?confirm=<id>) ----
+  var confirmId = '';
+  try{ confirmId = new URLSearchParams(location.search).get('confirm') || ''; }catch(e){}
+
+  function showConfirm(){
+    var panel = $('confirmPanel');
+    if(!panel || !confirmId) return;
+    panel.innerHTML = '<div class="confirm-card"><div class="confirm-title">⏳ Đang tải đơn cần xác nhận...</div></div>';
+    apiGet('?id=' + encodeURIComponent(confirmId)).then(function(res){
+      if(res.status !== 200 || !res.data || !res.data.ok || !res.data.order){
+        panel.innerHTML = '<div class="confirm-card"><div class="confirm-title">⚠️ Không tìm thấy đơn này</div><div class="confirm-sub">' + esc((res.data && res.data.error) || 'Link có thể đã cũ hoặc đơn đã bị xóa.') + '</div><a class="confirm-link" href="/don-hang/">← Về Sổ Đơn Hàng</a></div>';
+        return;
+      }
+      renderConfirm(res.data.order);
+    }).catch(function(){
+      panel.innerHTML = '<div class="confirm-card"><div class="confirm-title">⚠️ Lỗi kết nối</div><div class="confirm-sub">Thử tải lại trang giúp em.</div></div>';
+    });
+  }
+
+  function renderConfirm(o){
+    var panel = $('confirmPanel');
+    var info = '<div class="confirm-info">' +
+      '<div>Mã đơn: <b>' + esc(o.code) + '</b></div>' +
+      '<div>Khách: <b>' + esc(o.name) + '</b> — SĐT/Zalo: <b>' + esc(o.phone) + '</b></div>' +
+      '<div>Sản phẩm: <b>' + esc(o.product) + '</b> — <b>' + esc(vnd(o.amount)) + '</b></div>' +
+      '<div>Nội dung CK cần đối chiếu: <b style="font-family:Consolas,monospace">' + esc(o.memo || o.phone) + '</b></div>' +
+      (o.address ? '<div>Địa chỉ gửi sách: <b>' + esc(o.address) + '</b></div>' : '') +
+      '</div>';
+    if(o.paid){
+      panel.innerHTML = '<div class="confirm-card done"><div class="confirm-title">✅ Đơn ' + esc(o.code) + ' đã được xác nhận thanh toán</div>' +
+        '<div class="confirm-sub">Không cần làm gì thêm — đơn này đã nằm trong mục “Đã thanh toán” của Sổ Đơn Hàng.</div>' + info +
+        '<a class="confirm-link" href="/don-hang/">← Về Sổ Đơn Hàng</a></div>';
+      return;
+    }
+    panel.innerHTML = '<div class="confirm-card"><div class="confirm-title">Khách đã chuyển khoản chưa?</div>' +
+      '<div class="confirm-sub">Mở app ngân hàng đối chiếu sao kê đúng nội dung CK bên dưới, rồi bấm nút để lưu vào Sổ Đơn Hàng.</div>' + info +
+      '<button class="confirm-btn" id="confirmBtn">✅ Xác nhận khách đã chuyển khoản</button>' +
+      '<div><a class="confirm-link" href="/don-hang/">Xem toàn bộ Sổ Đơn Hàng →</a></div></div>';
+    var btn = $('confirmBtn');
+    btn.addEventListener('click', function(){
+      btn.disabled = true; btn.textContent = 'Đang lưu...';
+      apiPost({ action:'update', id: o.id, paid: true, shipped: false }).then(function(res){
+        if(res.status === 200 && res.data && res.data.ok){
+          o.paid = true; o.status = 'Đã thanh toán';
+          renderConfirm(o);
+          loadOrders(true);
+          toast('Đã xác nhận thanh toán đơn ' + (o.code || ''));
+        } else {
+          btn.disabled = false; btn.textContent = '✅ Xác nhận khách đã chuyển khoản';
+          toast((res.data && res.data.error) || 'Không lưu được, thử lại nhé');
+        }
+      }).catch(function(){
+        btn.disabled = false; btn.textContent = '✅ Xác nhận khách đã chuyển khoản';
+        toast('Lỗi kết nối, thử lại giúp em.');
+      });
+    });
   }
 
   function setOrders(orders){
@@ -399,10 +434,7 @@
   }
 
   // events
-  $('loginBtn').addEventListener('click', function(){ var p = $('loginPass').value; if(!p){ $('loginErr').textContent = 'Nhập mật khẩu giúp em'; return; } $('loginErr').textContent = ''; login(p); });
-  $('loginPass').addEventListener('keydown', function(e){ if(e.key === 'Enter') $('loginBtn').click(); });
-  $('refreshBtn').addEventListener('click', function(){ loadOrders(false); toast('Đang tải lại đơn...'); });
-  $('logoutBtn').addEventListener('click', function(){ try{ sessionStorage.removeItem('phinga_admin_pass'); }catch(e){} state.pass=''; showLogin(''); });
+  $('refreshBtn').addEventListener('click', function(){ loadOrders(false); if(confirmId) showConfirm(); toast('Đang tải lại đơn...'); });
   $('tabs').addEventListener('click', function(e){
     var b = e.target.closest('.tab'); if(!b) return;
     Array.prototype.forEach.call(document.querySelectorAll('#tabs .tab'), function(x){ x.classList.remove('active'); });
@@ -448,10 +480,9 @@
     }).catch(function(){ $('mSave').disabled = false; alert('Lỗi kết nối'); });
   });
 
-  // auto login nếu đã lưu mật khẩu trong session
-  var saved = '';
-  try{ saved = sessionStorage.getItem('phinga_admin_pass') || ''; }catch(e){}
-  if(saved){ login(saved); } else { showLogin(''); }
+  // vào là chạy luôn, không cần đăng nhập
+  if(confirmId) showConfirm();
+  loadOrders(false);
 })();
 </script>
 </body>

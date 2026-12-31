@@ -1,7 +1,6 @@
 // /api/admin — Trang quản lý Sổ Đơn Hàng Phinga.net (đọc / tích đã thanh toán / đã gửi sách / thêm đơn tay)
-const { queryOrders, updateOrderPage, createOrderPage } = require('../lib/notion');
-
-const ADMIN_PASS = process.env.ADMIN_PASS || 'Phinga@2026';
+const { queryOrders, updateOrderPage, createOrderPage, getOrderPage } = require('../lib/notion');
+const { sendPaidThanks } = require('../lib/meo');
 
 const MANUAL_PRODUCTS = {
   phiduc: { key: 'phiduc', title: 'Cuốn Sách: Phi Dục - Chữa Lành Tính Nữ', label: 'Phi Dục — 228k', price: 228000, memoPrefix: 'SACH PHIDUC' },
@@ -16,18 +15,20 @@ function vnNow() {
   return { iso: iso.slice(0, 19) + '+07:00', date: iso.slice(0, 10), stamp: iso.slice(2, 10).replace(/-/g, '') };
 }
 
-function checkAuth(req) {
-  const pass = req.headers['x-admin-pass'] || (req.body && req.body.pass) || '';
-  return String(pass) === String(ADMIN_PASS);
-}
-
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
 
-  // ---- GET: danh sách đơn ----
+  // ---- GET: danh sách đơn (hoặc ?id=<pageId> để lấy 1 đơn cho trang xác nhận) ----
+  // Không cần mật khẩu (theo yêu cầu chị: vào là xem được luôn)
   if (req.method === 'GET') {
-    if (!checkAuth(req)) { res.status(401).json({ ok: false, error: 'Sai mật khẩu' }); return; }
     try {
+      const qid = req.query && req.query.id ? String(req.query.id) : '';
+      if (qid) {
+        if (!/^[0-9a-f-]{32,36}$/i.test(qid)) { res.status(400).json({ ok: false, error: 'Mã đơn không hợp lệ' }); return; }
+        const order = await getOrderPage(qid);
+        res.status(200).json({ ok: true, order });
+        return;
+      }
       const orders = await queryOrders();
       res.status(200).json({ ok: true, orders });
     } catch (err) {
@@ -38,7 +39,6 @@ module.exports = async function handler(req, res) {
   }
 
   if (req.method !== 'POST') { res.status(405).json({ ok: false, error: 'Method not allowed' }); return; }
-  if (!checkAuth(req)) { res.status(401).json({ ok: false, error: 'Sai mật khẩu' }); return; }
 
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch (_) { body = {}; } }
@@ -75,8 +75,19 @@ module.exports = async function handler(req, res) {
       }
       if (typeof body.note === 'string') changes.note = body.note;
 
+      // Lấy trạng thái cũ để biết đơn vừa chuyển sang "Đã thanh toán" lần đầu
+      let before = null;
+      try { before = await getOrderPage(id); } catch (_) { before = null; }
+
       await updateOrderPage(id, changes);
-      res.status(200).json({ ok: true, changes });
+
+      // Nếu đơn vừa được xác nhận đã thanh toán (trước đó chưa) -> gửi email cảm ơn qua Meo Susu
+      let thanks = null;
+      const becamePaid = changes.paid === true && (!before || before.paid === false);
+      if (becamePaid && before) {
+        thanks = await sendPaidThanks(before);
+      }
+      res.status(200).json({ ok: true, changes, thanks });
       return;
     }
 
@@ -111,7 +122,15 @@ module.exports = async function handler(req, res) {
         shipped: false,
         note: String(body.note || '').trim(),
       });
-      res.status(200).json({ ok: true, code, id: page.id });
+      // Đơn thêm tay đã thanh toán sẵn -> gửi luôn mail cảm ơn nếu có email
+      let thanks = null;
+      if (paid && email) {
+        thanks = await sendPaidThanks({
+          code, name, phone, email, address,
+          product: product.label, amount,
+        });
+      }
+      res.status(200).json({ ok: true, code, id: page.id, thanks });
       return;
     }
 
