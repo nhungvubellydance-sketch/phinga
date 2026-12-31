@@ -65,7 +65,13 @@
     + '.ord-note-warn{background:#fffbeb;border-color:#fcd34d;color:#92400e;}'
     + '.ord-link{display:block;text-align:center;text-decoration:none;padding:13px 14px;border-radius:13px;background:#096886;color:#fff;font-weight:800;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px;}'
     + '.ord-copy{cursor:pointer;border:1px solid #cbd5e1;background:#fff;color:#0f172a;border-radius:8px;font-size:11px;font-weight:700;padding:4px 8px;margin-left:6px;font-family:inherit;}'
-    + '.ord-hidden{display:none !important;}';
+    + '.ord-hidden{display:none !important;}'
+    + '.ord-upsell{margin-top:9px;}'
+    + '.ord-upsell .up-box{display:flex;gap:10px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#fff7ed,#ecfeff);border:1.5px dashed #fb923c;border-radius:13px;padding:10px 12px;font-size:12px;line-height:1.55;color:#7c2d12;}'
+    + '.ord-upsell .up-box b{color:#c2410c;}'
+    + '.ord-upsell .up-ok{background:#ecfdf5;border:1.5px solid #34d399;color:#065f46;}'
+    + '.ord-upsell .up-ok b{color:#047857;}'
+    + '.ord-upsell .up-btn{flex-shrink:0;border:0;cursor:pointer;border-radius:999px;padding:8px 13px;font-size:11.5px;font-weight:800;font-family:inherit;color:#fff;background:linear-gradient(135deg,#ff7a00,#ea580c);white-space:nowrap;}';
 
   var html = ''
     + '<div class="ord-overlay" id="ordOverlay">'
@@ -89,6 +95,7 @@
     + '          <option value="phinga">Phi Ngã — Khổ Đau Không Trở Lại (250.000đ)</option>'
     + '          <option value="combo">Combo 2 cuốn Phi Dục + Phi Ngã — 400.000đ (tiết kiệm 78k)</option>'
     + '        </select>'
+    + '        <div class="ord-upsell" id="ordUpsell"></div>'
     + '      </div>'
     + '      <div class="ord-grid2">'
     + '        <div class="ord-field">'
@@ -168,6 +175,21 @@
     el.style.display = 'block';
   }
 
+  function renderUpsell() {
+    var el = $('ordUpsell');
+    if (!el) return;
+    var key = $('ordProduct').value;
+    if (key === 'combo') {
+      el.innerHTML = '<div class="up-box up-ok"><div>✅ Bạn đang chọn <b>Combo 2 cuốn</b> (Phi Dục + Phi Ngã) — tiết kiệm <b>78.000đ</b>.</div></div>';
+      return;
+    }
+    var add = key === 'phinga'
+      ? '<b>Phi Dục — Chữa Lành Tính Nữ</b> (228.000đ)'
+      : '<b>Phi Ngã — Khổ Đau Không Trở Lại</b> (250.000đ)';
+    el.innerHTML = '<div class="up-box"><div>🔥 Mua kèm ' + add + ' → nâng lên <b>Combo 2 cuốn chỉ 400.000đ</b>, tiết kiệm <b>78.000đ</b>.</div>'
+      + '<button type="button" class="up-btn" data-upsell="combo">Chọn Combo 2 cuốn</button></div>';
+  }
+
   function openOrderForm(productKey) {
     lastOrder = null;
     showError('');
@@ -177,6 +199,7 @@
     $('ordTitle').textContent = 'Thông tin nhận sách';
     $('ordSubtitle').textContent = 'Điền thông tin để Trang biết địa chỉ gửi sách. Sau đó quét QR chuyển khoản — đơn sẽ vào Sổ Đơn Hàng ngay.';
     if (productKey && PRODUCTS[productKey]) $('ordProduct').value = productKey;
+    renderUpsell();
     overlay.classList.add('open');
     document.body.style.overflow = 'hidden';
     setTimeout(function () { try { $('ordName').focus(); } catch (e) {} }, 60);
@@ -200,8 +223,15 @@
     $('ordQrImg').src = qr;
   }
 
+  $('ordProduct').addEventListener('change', renderUpsell);
   overlay.addEventListener('click', function (e) {
     if (e.target === overlay) closeOrderForm();
+    var up = e.target.closest ? e.target.closest('[data-upsell]') : null;
+    if (up) {
+      $('ordProduct').value = up.getAttribute('data-upsell');
+      renderUpsell();
+      return;
+    }
     var cp = e.target.closest ? e.target.closest('[data-copy]') : null;
     if (cp) {
       var val = cp.getAttribute('data-copy');

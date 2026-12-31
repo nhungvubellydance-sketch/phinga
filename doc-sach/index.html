@@ -184,6 +184,7 @@
     ::-webkit-scrollbar-thumb { background: rgba(100,130,145,.45); border-radius: 8px; }
 
 
+
     /* ===== LỜI KẾT & TÁC GIẢ ===== */
     .end-block { font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; }
     .end-block .end-lead { margin: 0 0 6px; font-size: 15px; line-height: 1.75; color: var(--text); }
@@ -201,6 +202,13 @@
     .end-cta-btn:hover { filter: brightness(1.06); }
     .end-cta-sub { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; color: var(--muted); margin: 10px 0 0; line-height: 1.6; }
     .colophon { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11.5px; color: var(--muted); margin: 18px 0 0; line-height: 1.65; }
+    .end-btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .end-cta-btn.gift { background: linear-gradient(135deg, #0e7490, #076682); box-shadow: 0 12px 24px -10px rgba(7,102,130,.55); }
+    .cta-upsell { margin: 6px 0 22px; padding: 20px 18px; border-radius: 18px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.18); text-align: left; }
+    .cta-upsell .up-tag { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #fff; background: linear-gradient(135deg, #ea580c, #f59e0b); padding: 4px 11px; border-radius: 999px; }
+    .cta-upsell h4 { font-family: 'Playfair Display', Georgia, serif; font-size: 22px; color: #ffcf7a; margin: 9px 0 6px; line-height: 1.25; }
+    .cta-upsell p.up-desc { font-family: 'Lora', Georgia, serif; font-size: 14px; line-height: 1.7; color: #d7ecf4; margin: 0 0 14px; }
+    .cta-upsell .cta-books { margin: 0; }
 
     /* CTA cuối sách: 1 cuốn duy nhất */
     .cta-books.single { grid-template-columns: minmax(0, 560px); justify-content: center; }
@@ -1049,8 +1057,11 @@
               Nếu cuốn sách này giúp bạn thấy mình rõ hơn, cách <strong>ủng hộ tác giả</strong> thiết thực nhất là sở hữu bản sách giấy.
               Mỗi cuốn sách giấy được mua là một cuốn sách nữa có thể được viết cho cộng đồng.
             </p>
-            <button class="end-cta-btn" onclick="openOrderForm('phinga')">📚 Đặt Mua Sách Giấy Phi Ngã — 250.000đ</button>
-            <p class="end-cta-sub">Điền tên, số điện thoại và địa chỉ nhận sách — đơn hàng được xác nhận qua Zalo hoặc điện thoại.</p>
+            <div class="end-btn-row">
+              <button class="end-cta-btn" onclick="openOrderForm('phinga')">📚 Đặt Mua Sách Giấy Phi Ngã — 250.000đ</button>
+              <button class="end-cta-btn gift" onclick="openOrderForm('combo')">📦 Mua Combo 2 Cuốn (Phi Ngã + Phi Dục) — 400.000đ</button>
+            </div>
+            <p class="end-cta-sub">Điền tên, số điện thoại và địa chỉ nhận sách — đơn hàng được xác nhận qua Zalo hoặc điện thoại. Combo 2 cuốn tiết kiệm 78.000đ.</p>
           </div>
 
           <p class="colophon">
@@ -1086,6 +1097,41 @@
               <div class="bk-price">250.000 VNĐ</div>
               <button class="bk-btn big" onclick="openOrderForm('phinga')">📚 Đặt Mua Sách Giấy Phi Ngã ➔</button>
               <p class="bk-note">Đặt hàng trong 30 giây • Xác nhận qua Zalo/điện thoại<br>Chuyển khoản QR hoặc theo hướng dẫn trong đơn</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-upsell">
+          <span class="up-tag">Mua Kèm • Tiết Kiệm 78.000đ</span>
+          <h4>Combo 2 cuốn: Phi Ngã + Phi Dục — chỉ 400.000đ</h4>
+          <p class="up-desc">
+            Nhiều người đọc <strong>Phi Ngã</strong> xong thì muốn đọc thêm <strong>Phi Dục — Chữa Lành Tính Nữ</strong> (NXB Dân Trí, 228.000đ):
+            đóa hồng đỏ nở rộ tượng trưng cho sự khai nở của năng lượng tính nữ thiêng liêng, giúp phái nữ trút bỏ gánh nặng gồng gánh,
+            chữa lành tổn thương tiềm thức và sống an yên đúng bản tính tự nhiên. Mua lẻ hai cuốn 478.000đ — mua combo chỉ còn <strong>400.000đ</strong>.
+          </p>
+          <div class="cta-books">
+            <div class="cta-book phi-duc">
+              <img src="../bia_phi_duc.jpg" alt="Bìa sách Phi Dục - Chữa Lành Tính Nữ">
+              <div class="bk-info">
+                <div class="bk-tag">NXB Dân Trí</div>
+                <h4>PHI DỤC</h4>
+                <div class="bk-sub">— Chữa Lành Tính Nữ —</div>
+                <p class="bk-desc">Trút bỏ gánh nặng gồng gánh, chữa lành tổn thương tiềm thức và sống an yên đúng bản tính tự nhiên.</p>
+                <div class="bk-price">228.000 VNĐ</div>
+                <button class="bk-btn" onclick="openOrderForm('phiduc')">Mua Sách Phi Dục ➔</button>
+              </div>
+            </div>
+
+            <div class="cta-book combo">
+              <img src="../bia_phi_nga.jpg" alt="Combo 2 cuốn Phi Ngã + Phi Dục">
+              <div class="bk-info">
+                <div class="bk-tag">Bán chạy nhất • Tiết kiệm 78.000đ</div>
+                <h4>COMBO 2 CUỐN</h4>
+                <div class="bk-sub">— Phi Ngã + Phi Dục —</div>
+                <p class="bk-desc">Trọn bộ đôi của tác giả: nhìn thấu bản ngã (Phi Ngã) và chữa lành tính nữ (Phi Dục). Giá lẻ 478.000đ.</p>
+                <div class="bk-price">400.000 VNĐ</div>
+                <button class="bk-btn" onclick="openOrderForm('combo')">📦 Đặt Combo 2 Cuốn ➔</button>
+              </div>
             </div>
           </div>
         </div>
