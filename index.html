@@ -333,7 +333,7 @@
               <span class="text-xs text-slate-500 block">Giá Bìa Niêm Yết:</span>
               <span class="text-2xl font-extrabold text-[#B91C1C]">228.000 VNĐ</span>
             </div>
-            <button onclick="openPaymentModal('Cuốn Sách: Phi Dục - Chữa Lành Tính Nữ', 228000, 'SACH PHIDUC')" class="px-6 py-3.5 rounded-full bg-gradient-to-r from-[#B91C1C] to-[#991B1B] hover:from-[#991B1B] hover:to-[#7F1D1D] text-white font-bold text-xs uppercase tracking-wider transition shadow-lg">
+            <button onclick="openOrderForm('phiduc')" class="px-6 py-3.5 rounded-full bg-gradient-to-r from-[#B91C1C] to-[#991B1B] hover:from-[#991B1B] hover:to-[#7F1D1D] text-white font-bold text-xs uppercase tracking-wider transition shadow-lg">
               Đặt Mua Sách "Phi Dục" ➔
             </button>
           </div>
@@ -367,12 +367,27 @@
               <span class="text-xs text-slate-500 block">Giá Bìa Niêm Yết:</span>
               <span class="text-2xl font-extrabold text-[#096886]">250.000 VNĐ</span>
             </div>
-            <button onclick="openPaymentModal('Cuốn Sách: Phi Ngã - Khổ Đau Không Trở Lại', 250000, 'SACH PHINGA')" class="px-6 py-3.5 rounded-full bg-gradient-to-r from-[#096886] to-[#064E67] hover:from-[#064E67] hover:to-[#043647] text-white font-bold text-xs uppercase tracking-wider transition shadow-lg">
+            <button onclick="openOrderForm('phinga')" class="px-6 py-3.5 rounded-full bg-gradient-to-r from-[#096886] to-[#064E67] hover:from-[#064E67] hover:to-[#043647] text-white font-bold text-xs uppercase tracking-wider transition shadow-lg">
               Đặt Mua Sách "Phi Ngã" ➔
             </button>
           </div>
         </div>
 
+      </div>
+
+      <!-- COMBO TIẾT KIỆM 2 CUỐN -->
+      <div class="mt-8 rounded-3xl p-7 sm:p-8 bg-gradient-to-r from-[#FFF7ED] via-white to-[#ECFEFF] border-2 border-amber-400 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="text-center md:text-left">
+          <span class="inline-block text-[11px] font-extrabold uppercase tracking-widest text-white bg-[#B91C1C] px-3 py-1 rounded-full">🔥 Combo tiết kiệm 78.000đ</span>
+          <h3 class="serif-display text-3xl sm:text-4xl font-bold text-[#041E2D] mt-3">Mua Cả Bộ 2 Cuốn — Chỉ 400.000 VNĐ</h3>
+          <p class="text-sm text-slate-600 mt-1">Trọn bộ <strong>Phi Dục</strong> (228.000đ) + <strong>Phi Ngã</strong> (250.000đ) — mua lẻ 478.000đ, mua combo chỉ còn <strong class="text-[#B91C1C]">400.000đ</strong>.</p>
+        </div>
+        <div class="flex flex-col items-center gap-2.5 shrink-0">
+          <span class="text-3xl sm:text-4xl font-extrabold text-[#B91C1C]">400.000 VNĐ</span>
+          <button onclick="openOrderForm('combo')" class="px-7 py-4 rounded-full bg-gradient-to-r from-[#FF7A00] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C] text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider transition shadow-lg shadow-amber-600/30">
+            Đặt Mua Combo 2 Cuốn ➔
+          </button>
+        </div>
       </div>
 
     </div>
@@ -736,6 +751,7 @@
       document.getElementById('qr_image').src = qrUrl;
     }
   </script>
+  <script src="/order.js"></script>
 
 </body>
 </html>

@@ -1108,7 +1108,7 @@
               <div class="bk-sub">— Chữa Lành Tính Nữ —</div>
               <p class="bk-desc">Đánh thức năng lượng tính nữ, buông gánh nặng gồng gánh và trở về đúng bản tính tự nhiên.</p>
               <div class="bk-price">228.000 VNĐ</div>
-              <button class="bk-btn" onclick="openPaymentModal('Cuốn Sách: Phi Dục - Chữa Lành Tính Nữ', 228000, 'SACH PHIDUC')">Đặt Mua Sách Phi Dục ➔</button>
+              <button class="bk-btn" onclick="openOrderForm('phiduc')">Đặt Mua Sách Phi Dục ➔</button>
             </div>
           </div>
 
@@ -1120,9 +1120,18 @@
               <div class="bk-sub">— Khổ Đau Không Trở Lại —</div>
               <p class="bk-desc">Bản sách giấy đầy đủ của cuốn bạn vừa đọc — đọc trọn vẹn, gạch chân và thực hành mỗi ngày.</p>
               <div class="bk-price">250.000 VNĐ</div>
-              <button class="bk-btn" onclick="openPaymentModal('Cuốn Sách: Phi Ngã - Khổ Đau Không Trở Lại', 250000, 'SACH PHINGA')">Đặt Mua Sách Phi Ngã ➔</button>
+              <button class="bk-btn" onclick="openOrderForm('phinga')">Đặt Mua Sách Phi Ngã ➔</button>
             </div>
           </div>
+        </div>
+
+        <div style="grid-column:1/-1; background:linear-gradient(90deg,#fff7ed,#f0f9ff); border:2px solid #f59e0b; border-radius:18px; padding:20px 22px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-top:4px;">
+          <div>
+            <div style="display:inline-block; background:#b91c1c; color:#fff; font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; padding:3px 10px; border-radius:999px;">🔥 Combo tiết kiệm 78.000đ</div>
+            <h4 style="margin:8px 0 4px; font-size:20px; color:#041e2d;">Mua Cả Bộ 2 Cuốn — Chỉ 400.000 VNĐ</h4>
+            <p style="margin:0; font-size:13.5px; color:#475569;">Phi Dục (228.000đ) + Phi Ngã (250.000đ) = 478.000đ → mua combo tiết kiệm 78.000đ.</p>
+          </div>
+          <button class="bk-btn" onclick="openOrderForm('combo')" style="background:linear-gradient(135deg,#ff7a00,#ea580c); white-space:nowrap;">Đặt Mua Combo 2 Cuốn ➔</button>
         </div>
 
         <div class="cta-community">
@@ -1259,5 +1268,6 @@
       if (e.target === this) { closePaymentModal(); }
     });
   </script>
+  <script src="/order.js"></script>
 </body>
 </html>
