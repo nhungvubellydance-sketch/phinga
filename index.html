@@ -403,24 +403,22 @@
         </a>
       </div>
 
-      <!-- KHẢO SÁT TÂM THỨC — HIỆN SAU KHI ĐĂNG KÝ (KHÔNG BẮT BUỘC) -->
+      <!-- KHẢO SÁT TÂM THỨC — HIỆN SAU KHI ĐĂNG KÝ -->
       <div class="text-left mb-5">
-        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 mb-3">
-          <p class="text-xs font-bold text-[#041E2D]">📝 Bước cuối (không bắt buộc): chia sẻ thêm để được ưu tiên đồng hành</p>
-          <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">Bạn có thể đóng cửa sổ này và mở email để nhận link đọc sách ngay. Nếu điền bộ khảo sát bên dưới, chị Nhung &amp; chị Trang sẽ nắm được tình trạng của bạn để ưu tiên hỗ trợ, tư vấn.</p>
+        <div class="p-3.5 rounded-2xl bg-cyan-50 border border-cyan-200 mb-3">
+          <p class="text-xs font-bold text-[#041E2D]">🌱 Để cộng đồng có thể hỗ trợ và đồng hành cùng bạn tốt nhất</p>
+          <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">Hãy chia sẻ đôi điều về bạn để cộng đồng có thể giúp hỗ trợ bạn nhiều hơn.</p>
         </div>
-        <form id="surveyForm" onsubmit="handleSurveySubmit(event)">
-          <details id="survey_box" class="group rounded-xl border border-cyan-200 bg-cyan-50/60">
-                          <summary class="cursor-pointer list-none px-3 py-2.5 flex items-start gap-2 select-none">
-                            <span class="mt-0.5 text-[#096886] font-bold text-base leading-none group-open:rotate-90 transition">▶</span>
-                            <span class="flex-1">
-                              <span class="block text-[11px] font-bold text-[#096886] uppercase tracking-wider">Bộ 7 câu khảo sát tâm thức (Không bắt buộc) — Dành Cho Người Muốn Được Đồng Hành</span>
-                              <span class="block text-[11px] text-slate-600 leading-tight mt-0.5">Sau khi đăng ký, nếu bạn muốn được ưu tiên tư vấn &amp; đồng hành thì dành 1 phút điền 7 câu bên dưới. <strong>Bỏ qua vẫn nhận Ebook bình thường.</strong></span>
-                            </span>
-                          </summary>
-          
-                          <div class="px-3 pb-3 space-y-3 text-left">
-                            <div class="max-h-[380px] overflow-y-auto pr-1.5 space-y-3">
+        <form id="surveyForm" onsubmit="handleSurveySubmit(event)" class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-[#041E2D] uppercase tracking-wider mb-1.5">Tên của bạn</label>
+            <input id="survey_name" type="text" placeholder="Tên của bạn" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-[#096886] outline-none text-sm text-slate-900">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#041E2D] uppercase tracking-wider mb-1.5">Số điện thoại (Zalo)</label>
+            <input id="survey_phone" type="tel" placeholder="Số điện thoại / Zalo của bạn" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-[#096886] outline-none text-sm text-slate-900">
+          </div>
+          <div class="max-h-[380px] overflow-y-auto pr-1.5 space-y-3">
                               <!-- Câu 1 -->
                               <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2">
                                 <p class="text-xs font-bold text-[#041E2D]">1. Khi gạt bỏ danh vọng, tiền bạc và các vai diễn, trạng thái thật bên trong bạn lúc này là gì?</p>
@@ -477,14 +475,12 @@
                                 <p class="text-xs font-bold text-[#041E2D]">7. Có một sự thật hoặc nỗi cô độc sâu kín nào trong tâm thức bạn mà chưa một ai xung quanh hiểu được không? <span class="font-normal text-slate-500">(Tự chia sẻ — được bảo mật tuyệt đối)</span></p>
                                 <textarea id="q7_open" rows="3" placeholder="Viết ra những gì bạn thật sự đang gánh chịu trong tâm thức..." class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-300 text-xs text-slate-800 outline-none focus:border-[#096886]"></textarea>
                               </div>
-                            </div>
-                            <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#096886] to-[#0E7490] hover:from-[#064E67] hover:to-[#075985] text-white font-bold text-xs tracking-wider uppercase shadow-md transition transform active:scale-95">
-                              Gửi Khảo Sát (Không bắt buộc) ➔
-                            </button>
-                          </div>
-                        </details>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#096886] to-[#0E7490] hover:from-[#064E67] hover:to-[#075985] text-white font-bold text-xs tracking-wider uppercase shadow-md transition transform active:scale-95">
+            Gửi Chia Sẻ Của Bạn ➔
+          </button>
         </form>
-        <p id="survey_thanks" class="hidden mt-2 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800 text-center">✅ Đã gửi khảo sát của bạn — cảm ơn bạn rất nhiều!</p>
+        <p id="survey_thanks" class="hidden mt-2 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800 text-center">✅ Đã gửi chia sẻ của bạn — cảm ơn bạn rất nhiều!</p>
       </div>
 
       <button onclick="closeLeadModal()" class="text-slate-400 hover:text-slate-700 text-xs font-semibold">
@@ -715,7 +711,7 @@
       const book = BOOKS[bookKey];
       const params = new URLSearchParams(window.location.search);
       const source = params.get('src') || params.get('utm_source') || 'phinga.net (trực tiếp)';
-      const leadType = 'Độc giả mới (khảo sát hiện ở bước sau, không bắt buộc)';
+      const leadType = 'Độc giả mới (chia sẻ khảo sát ở bước sau)';
       lastLead = { name, email, bookKey, book, source, createdAt: new Date().toISOString() };
 
       try {
@@ -742,7 +738,7 @@
               'Nguồn traffic': source,
               'Thời gian đăng ký': new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }),
               'Đồng bộ Meo Susu': book.listId,
-              'Khảo sát tâm thức': 'Không bắt buộc — khách có thể điền ở bước sau (nếu điền sẽ có email khảo sát riêng)'
+              'Khảo sát tâm thức': 'Khách có thể điền ở bước sau (nếu điền sẽ có email khảo sát riêng)'
             })
           })
         ]);
@@ -760,13 +756,15 @@
         if (sf) {
           sf.reset();
           sf.classList.remove('hidden');
+          const sn = document.getElementById('survey_name');
+          if (sn) sn.value = name;
+          const sp = document.getElementById('survey_phone');
+          if (sp) sp.value = '';
           const sbtn = sf.querySelector('button[type="submit"]');
-          if (sbtn) { sbtn.disabled = false; sbtn.innerText = 'Gửi Khảo Sát (Không bắt buộc) ➔'; }
+          if (sbtn) { sbtn.disabled = false; sbtn.innerText = 'Gửi Chia Sẻ Của Bạn ➔'; }
         }
-        const sb = document.getElementById('survey_box');
-        if (sb) sb.removeAttribute('open');
         const sth = document.getElementById('survey_thanks');
-        if (sth) { sth.classList.add('hidden'); sth.innerText = '✅ Đã gửi khảo sát của bạn — cảm ơn bạn rất nhiều!'; }
+        if (sth) { sth.classList.add('hidden'); sth.innerText = '✅ Đã gửi chia sẻ của bạn — cảm ơn bạn rất nhiều!'; }
         document.getElementById('leadModal').classList.remove('hidden');
       }
     }
@@ -777,20 +775,21 @@
       const btn = form.querySelector('button[type="submit"]');
       const survey = collectSurvey();
       const lead = lastLead || {};
-      const name = lead.name || document.getElementById('lead_name').value.trim() || 'Độc giả';
+      const name = (document.getElementById('survey_name')?.value.trim()) || lead.name || document.getElementById('lead_name').value.trim() || 'Độc giả';
+      const phone = (document.getElementById('survey_phone')?.value.trim()) || '';
       const email = lead.email || document.getElementById('lead_email').value.trim();
       const bookTitle = lead.book ? lead.book.title : 'Ebook Phinga.net';
       const source = lead.source || 'phinga.net (trực tiếp)';
       const th = document.getElementById('survey_thanks');
 
-      if (!survey.filled) {
-        th.innerText = 'Bạn chưa chọn câu nào — không sao cả, bạn vẫn nhận Ebook bình thường. Hãy mở email để nhận link đọc sách nhé!';
+      if (!survey.filled && !phone) {
+        th.innerText = 'Bạn chưa điền thông tin nào — bạn có thể đóng cửa sổ này để mở email nhận link đọc sách nhé!';
         th.classList.remove('hidden');
         return;
       }
 
       const originalText = btn.innerText;
-      btn.innerText = 'Đang gửi khảo sát...';
+      btn.innerText = 'Đang gửi chia sẻ...';
       btn.disabled = true;
 
       const isGoldenLead = survey.q6.startsWith('Có') || (survey.q4.startsWith('Sẵn sàng') && !!survey.q7);
@@ -800,9 +799,9 @@
         const backups = JSON.parse(localStorage.getItem('phinga_leads') || '[]');
         let updated = false;
         for (let i = backups.length - 1; i >= 0; i--) {
-          if (backups[i].email === email) { backups[i].survey = survey; backups[i].leadType = leadType; updated = true; break; }
+          if (backups[i].email === email) { backups[i].survey = survey; backups[i].phone = phone; backups[i].leadType = leadType; updated = true; break; }
         }
-        if (!updated) backups.push({ name, email, book: lead.bookKey || getSelectedBookKey(), source, leadType, survey, createdAt: new Date().toISOString() });
+        if (!updated) backups.push({ name, email, phone, book: lead.bookKey || getSelectedBookKey(), source, leadType, survey, createdAt: new Date().toISOString() });
         localStorage.setItem('phinga_leads', JSON.stringify(backups));
       } catch (_) {}
 
@@ -811,12 +810,13 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
-            _subject: `[phinga.net] ${isGoldenLead ? '🌟 LEAD VÀNG — ' : ''}Khảo sát tâm thức: ${name}`,
+            _subject: `[phinga.net] ${isGoldenLead ? '🌟 LEAD VÀNG — ' : ''}Khảo sát & chia sẻ: ${name}`,
             _cc: notifyEmails.cc,
             _template: 'table',
             _captcha: 'false',
             'Phân loại': leadType,
             'Họ và Tên': name,
+            'Số điện thoại/Zalo': phone || '(chưa điền)',
             'Email': email,
             'Sách đăng ký đọc thử': bookTitle,
             'Nguồn traffic': source,
@@ -834,8 +834,8 @@
         console.log('Survey notification error:', err);
       }
 
-      btn.innerText = '✅ Đã Gửi Khảo Sát';
-      th.innerText = '✅ Đã gửi khảo sát của bạn — cảm ơn bạn rất nhiều! Chị Nhung & chị Trang sẽ ưu tiên đồng hành cùng bạn.';
+      btn.innerText = '✅ Đã Gửi Chia Sẻ';
+      th.innerText = '✅ Đã gửi chia sẻ của bạn — cảm ơn bạn rất nhiều! Cộng đồng sẽ đồng hành cùng bạn.';
       th.classList.remove('hidden');
     }
 
