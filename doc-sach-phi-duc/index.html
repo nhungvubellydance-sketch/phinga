@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Đọc thử miễn phí 6 chương tiêu biểu trích từ cuốn Phi Dục — Chữa Lành Tính Nữ của tác giả Nguyễn Anh Thái (NXB Dân Trí).">
+  <title>Đọc thử Ebook Phi Dục — Chữa Lành Tính Nữ • phinga.net</title>
+  <link rel="icon" type="image/png" href="../logo_enlightenment.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root { --header-h: 66px; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+    body {
+      margin: 0;
+      font-family: 'Lora', Georgia, 'Times New Roman', serif;
+      font-size: 17.5px;
+      line-height: 1.78;
+      transition: background-color .25s, color .25s;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.theme-light {
+      background: #e9f2f5; color: #26363f;
+      --sheet: #fffdf8; --sheet-soft: #f4f9fb; --line: #d9e6ec;
+      --heading: #0b4157; --text: #26363f; --muted: #5c7482; --accent: #d96a0a;
+    }
+    body.theme-sepia {
+      background: #eadcc2; color: #3a2f21;
+      --sheet: #fbf4e4; --sheet-soft: #f5ead3; --line: #e0d1b4;
+      --heading: #7c3a12; --text: #3a2f21; --muted: #857458; --accent: #b45309;
+    }
+    body.theme-dark {
+      background: #04202b; color: #dcecf2;
+      --sheet: #0a3242; --sheet-soft: #0e3f52; --line: #1c5a70;
+      --heading: #ffd08a; --text: #dcecf2; --muted: #93bac8; --accent: #ffb454;
+    }
+    a { color: inherit; }
+    .serif-title { font-family: 'Playfair Display', Georgia, serif; }
+    .sans-font { font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif; }
+
+    /* ===== HEADER ===== */
+    header.rd-header {
+      position: sticky; top: 0; z-index: 70;
+      height: var(--header-h);
+      background: linear-gradient(135deg, #076682 0%, #085a75 52%, #05516a 100%);
+      color: #fff;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 0 16px;
+      border-bottom: 1px solid rgba(147,197,253,.28);
+      box-shadow: 0 6px 22px rgba(4,30,42,.28);
+    }
+    .rd-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .rd-brand img { width: 40px; height: 40px; border-radius: 12px; background: #fff; padding: 4px; object-fit: contain; flex-shrink: 0; }
+    .rd-brand-title { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 17px; line-height: 1.15; letter-spacing: .04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rd-brand-sub { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; color: #ffe0b2; letter-spacing: .06em; }
+    .rd-actions { display: flex; align-items: center; gap: 8px; }
+    .rd-btn {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 700;
+      border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.1);
+      color: #fff; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+      text-decoration: none; white-space: nowrap; transition: .18s;
+    }
+    .rd-btn:hover { background: rgba(255,255,255,.2); }
+    .rd-btn.buy { background: linear-gradient(135deg, #ff8a00, #f59e0b); border-color: transparent; color: #fff; }
+    .rd-btn.buy:hover { filter: brightness(1.07); }
+    .rd-seg { display: flex; align-items: center; background: rgba(255,255,255,.12); border-radius: 10px; padding: 2px; }
+    .rd-seg button { background: transparent; border: 0; color: #e6f4fa; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 700; padding: 5px 8px; border-radius: 8px; cursor: pointer; }
+    .rd-seg button:hover { background: rgba(255,255,255,.14); }
+    .rd-mobile-only { display: none; }
+
+    /* ===== PROGRESS ===== */
+    #progressBar { position: fixed; top: var(--header-h); left: 0; height: 3px; width: 0%; z-index: 75; background: linear-gradient(90deg, #ff8a00, #ffc266); transition: width .1s linear; }
+
+    /* ===== SIDEBAR ===== */
+    #sidebar {
+      position: fixed; top: var(--header-h); bottom: 0; left: 0; width: 322px; z-index: 65;
+      background: var(--sheet-soft); border-right: 1px solid var(--line);
+      overflow-y: auto; padding: 16px 14px 28px;
+      transform: translateX(-100%); transition: transform .25s ease;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+    }
+    #sidebar.open { transform: translateX(0); box-shadow: 24px 0 50px rgba(4,30,42,.25); }
+    .sb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 10px; }
+    .sb-head span:first-child { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+    .sb-pill { font-size: 10.5px; font-weight: 700; color: var(--heading); background: rgba(255,138,0,.14); border: 1px solid rgba(255,138,0,.25); padding: 2px 8px; border-radius: 999px; }
+    #sidebar nav a {
+      display: block; padding: 7px 10px; border-radius: 9px; text-decoration: none;
+      color: var(--text); font-size: 13.2px; line-height: 1.45; margin-bottom: 2px; transition: .15s;
+    }
+    #sidebar nav a:hover { background: rgba(255,138,0,.12); color: var(--accent); }
+    #sidebar nav a span { color: var(--accent); font-weight: 700; }
+    #sbBackdrop { display: none; position: fixed; inset: 0; z-index: 62; background: rgba(2,20,28,.55); }
+
+    /* ===== CONTENT ===== */
+    .rd-wrap { padding: 26px 14px 60px; }
+    main.reader {
+      background: var(--sheet); color: var(--text);
+      max-width: 820px; margin: 0 auto; padding: 34px 22px 40px;
+      border-radius: 20px; border: 1px solid var(--line);
+      box-shadow: 0 20px 46px -18px rgba(4,30,42,.35);
+    }
+    .rd-toplink { display: flex; justify-content: space-between; align-items: center; gap: 10px; max-width: 820px; margin: 0 auto 14px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; color: var(--muted); }
+    .rd-toplink a { color: var(--heading); font-weight: 700; text-decoration: none; }
+    .rd-toplink a:hover { text-decoration: underline; }
+
+    /* ===== UTILITY CLASSES DÙNG TRONG NỘI DUNG SÁCH ===== */
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-1 { gap: .25rem; }
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .text-right { text-align: right; }
+    .text-justify { text-align: justify; }
+    .uppercase { text-transform: uppercase; }
+    .italic { font-style: italic; }
+    .not-italic { font-style: normal; }
+    .font-bold { font-weight: 700; }
+    .font-semibold { font-weight: 600; }
+    .tracking-widest { letter-spacing: .18em; }
+    .text-xs { font-size: .78rem; }
+    .text-sm { font-size: .9rem; }
+    .text-xl { font-size: 1.25rem; }
+    .text-2xl { font-size: 1.55rem; }
+    .mt-1 { margin-top: .3rem; }
+    .mb-3 { margin-bottom: .8rem; }
+    .mb-6 { margin-bottom: 1.4rem; }
+    .mb-8 { margin-bottom: 2rem; }
+    .mb-16 { margin-bottom: 3.8rem; }
+    .mb-20 { margin-bottom: 4.4rem; }
+    .my-4 { margin-top: 1rem; margin-bottom: 1rem; }
+    .my-6 { margin-top: 1.4rem; margin-bottom: 1.4rem; }
+    .pt-4 { padding-top: 1rem; }
+    .pt-8 { padding-top: 2rem; }
+    .p-4 { padding: 1rem; }
+    .p-6 { padding: 1.5rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .max-w-sm { max-width: 24rem; }
+    .max-w-xl { max-width: 38rem; }
+    .max-w-none { max-width: none; }
+    .w-full { width: 100%; }
+    .w-12 { width: 3rem; }
+    .h-1 { height: .25rem; }
+    .h-auto { height: auto; }
+    .rounded { border-radius: .5rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .overflow-hidden { overflow: hidden; }
+    .shadow-sm { box-shadow: 0 2px 8px rgba(4,30,45,.08); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(4,30,45,.45); }
+    .border { border-width: 1px; border-style: solid; }
+    .border-t { border-top-width: 1px; border-top-style: solid; }
+    .border-2 { border-width: 2px; border-style: solid; }
+    .border-l-4 { border-left-width: 4px; border-left-style: solid; }
+    .border-stone-200 { border-color: var(--line); }
+    .border-stone-300\/60 { border-color: var(--line); }
+    .border-amber-500 { border-color: #f59e0b; }
+    .border-amber-600\/30 { border-color: rgba(217,119,6,.3); }
+    .bg-amber-500 { background-color: #f59e0b; }
+    .bg-amber-500\/10 { background-color: rgba(245,158,11,.1); }
+    .text-amber-600 { color: var(--accent); }
+    .text-amber-800 { color: var(--heading); }
+    .text-amber-900 { color: var(--heading); }
+    .text-stone-500 { color: var(--muted); }
+    .text-stone-800 { color: var(--heading); }
+    .hover\:text-amber-600:hover { color: var(--accent); }
+    .space-y-4 > * + * { margin-top: 1rem; }
+
+    .card-bg { background: var(--sheet-soft); border-color: var(--line); color: var(--text); }
+    .chapter-title { font-family: 'Playfair Display', Georgia, serif; color: var(--heading) !important; }
+    .prose p { margin: 0 0 1.1rem; }
+    .prose p:last-child { margin-bottom: 0; }
+    .drop-cap::first-letter {
+      font-family: 'Playfair Display', Georgia, serif;
+      float: left; font-size: 3.3rem; line-height: .82; padding-top: 5px; padding-right: 8px;
+      color: var(--accent); font-weight: 700;
+    }
+    article h2 { line-height: 1.3; }
+    #cover img { border-radius: 14px; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-thumb { background: rgba(100,130,145,.45); border-radius: 8px; }
+
+
+
+
+
+
+    /* ===== LỜI KẾT & TÁC GIẢ ===== */
+    .end-block { font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; }
+    .end-block .end-lead { margin: 0 0 6px; font-size: 15px; line-height: 1.75; color: var(--text); }
+    .author-card { display: flex; gap: 16px; align-items: center; background: var(--sheet-soft); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin: 18px 0 14px; }
+    .author-ava { width: 62px; height: 62px; border-radius: 50%; flex-shrink: 0; background: linear-gradient(135deg, #076682, #0b4157); color: #ffd08a; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', Georgia, serif; font-size: 30px; font-weight: 700; }
+    .author-card .a-name { font-family: 'Playfair Display', Georgia, serif; font-size: 21px; font-weight: 700; color: var(--heading); line-height: 1.2; }
+    .author-card .a-role { font-size: 12.5px; color: var(--muted); margin: 4px 0 0; line-height: 1.6; }
+    .author-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 4px; }
+    .author-links a { font-size: 12.5px; font-weight: 700; text-decoration: none; color: var(--heading); background: var(--sheet-soft); border: 1px solid var(--line); padding: 8px 13px; border-radius: 999px; transition: .15s; }
+    .author-links a:hover { border-color: var(--accent); color: var(--accent); }
+    .end-note { font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; background: linear-gradient(135deg, rgba(255,138,0,.10), rgba(8,101,127,.09)); border: 1px dashed rgba(255,138,0,.55); border-radius: 18px; padding: 20px; margin-top: 20px; }
+    .end-note .en-kicker { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #c2410c; }
+    .end-note p { font-family: 'Lora', Georgia, serif; margin: 9px 0 0; font-size: 15.5px; line-height: 1.72; color: var(--text); }
+    .end-cta-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 13px 24px; border-radius: 999px; border: 0; cursor: pointer; background: linear-gradient(135deg, #ff8a00, #ea580c); color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 13.5px; letter-spacing: .02em; box-shadow: 0 12px 24px -10px rgba(234,88,12,.6); text-decoration: none; }
+    .end-cta-btn:hover { filter: brightness(1.06); }
+    .end-cta-sub { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; color: var(--muted); margin: 10px 0 0; line-height: 1.6; }
+    .colophon { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11.5px; color: var(--muted); margin: 18px 0 0; line-height: 1.65; }
+    .end-btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .end-cta-btn.gift { background: linear-gradient(135deg, #0e7490, #076682); box-shadow: 0 12px 24px -10px rgba(7,102,130,.55); }
+    .end-cta-btn.ghost { background: var(--sheet); color: var(--heading); border: 1px solid var(--line); box-shadow: none; }
+    .end-cta-btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .bk-link { display: block; text-align: center; margin-top: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11.5px; font-weight: 800; color: #b91c1c; text-decoration: none; }
+    .bk-link:hover { text-decoration: underline; }
+    .cta-upsell { margin: 6px 0 22px; padding: 20px 18px; border-radius: 18px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.18); text-align: left; }
+    .cta-upsell .up-tag { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #fff; background: linear-gradient(135deg, #ea580c, #f59e0b); padding: 4px 11px; border-radius: 999px; }
+    .cta-upsell h4 { font-family: 'Playfair Display', Georgia, serif; font-size: 22px; color: #ffcf7a; margin: 9px 0 6px; line-height: 1.25; }
+    .cta-upsell p.up-desc { font-family: 'Lora', Georgia, serif; font-size: 14px; line-height: 1.7; color: #d7ecf4; margin: 0 0 14px; }
+    .cta-upsell .cta-books { margin: 0; }
+    .cta-book.combo { border-color: #fdba74; background: #fffaf3; }
+    .cta-book.combo h4 { color: #c2410c; }
+    .cta-book.combo .bk-tag { color: #b45309; }
+    .cta-book.combo .bk-price { color: #c2410c; }
+    .cta-book.combo .bk-btn { background: linear-gradient(135deg, #ff7a00, #ea580c); box-shadow: 0 8px 16px -8px rgba(234,88,12,.7); }
+    .cta-book.combo .bk-btn:hover { filter: brightness(1.06); }
+    .cta-book.phi-duc .bk-btn:hover, .cta-book.phi-nga .bk-btn:hover { filter: brightness(1.08); }
+
+    /* CTA cuối sách: 1 cuốn duy nhất */
+    .cta-books.single { grid-template-columns: minmax(0, 560px); justify-content: center; }
+    .cta-book.single-book { flex-direction: column; text-align: center; padding: 24px 22px; gap: 16px; }
+    .cta-book.single-book img { width: 120px; height: 172px; }
+    .cta-book.single-book .bk-desc { font-size: 13px; max-width: 420px; margin: 8px auto 10px; }
+    .cta-book.single-book .bk-price { font-size: 22px; margin-bottom: 12px; }
+    .cta-book .bk-btn.big { font-size: 13.5px; padding: 14px 18px; }
+    .cta-book .bk-note { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11.5px; color: #64748b; margin: 10px 0 0; line-height: 1.6; }
+
+    /* ===== CTA CUỐI SÁCH ===== */
+    .cta-end {
+      margin-top: 46px; padding: 34px 22px 30px; border-radius: 22px;
+      background: linear-gradient(150deg, #063d52 0%, #085a75 55%, #0a6e8c 100%);
+      color: #fff; font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+      text-align: center; border: 1px solid rgba(255,180,84,.35);
+      box-shadow: 0 24px 50px -20px rgba(4,30,42,.55);
+    }
+    .cta-badge { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #ffcf7a; background: rgba(255,138,0,.16); border: 1px solid rgba(255,180,84,.4); padding: 6px 14px; border-radius: 999px; }
+    .cta-end h3 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(26px, 4vw, 38px); line-height: 1.22; margin: 16px 0 12px; color: #fff; }
+    .cta-end h3 em { color: #ffc266; font-style: italic; }
+    .cta-end p.lead { font-family: 'Lora', Georgia, serif; font-size: 15.5px; line-height: 1.75; color: #d7ecf4; max-width: 640px; margin: 0 auto 24px; }
+    .cta-books { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; text-align: left; margin: 22px 0 24px; }
+    .cta-book { background: #fffdf8; color: #1f2f38; border-radius: 18px; padding: 18px; display: flex; gap: 14px; align-items: center; border: 1px solid #e3d9c8; box-shadow: 0 14px 28px -16px rgba(2,20,28,.55); }
+    .cta-book img { width: 84px; height: 120px; object-fit: cover; border-radius: 10px; box-shadow: 0 8px 18px rgba(2,20,28,.28); flex-shrink: 0; background: #fff; }
+    .cta-book .bk-info { min-width: 0; }
+    .cta-book .bk-tag { font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #0a6a87; }
+    .cta-book h4 { font-family: 'Playfair Display', Georgia, serif; font-size: 22px; margin: 3px 0 2px; line-height: 1.1; }
+    .cta-book.phi-duc h4 { color: #b91c1c; }
+    .cta-book.phi-nga h4 { color: #08657f; }
+    .cta-book .bk-sub { font-size: 11.5px; font-style: italic; color: #2f7a55; font-weight: 700; margin-bottom: 5px; }
+    .cta-book .bk-desc { font-size: 11.5px; color: #51626c; line-height: 1.5; margin: 0 0 8px; }
+    .cta-book .bk-price { font-size: 17px; font-weight: 800; color: #c2410c; margin-bottom: 8px; }
+    .cta-book.phi-nga .bk-price { color: #08657f; }
+    .bk-btn { display: inline-block; width: 100%; text-align: center; padding: 10px 12px; border-radius: 999px; border: 0; cursor: pointer; color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; text-decoration: none; }
+    .phi-duc .bk-btn { background: linear-gradient(135deg, #b91c1c, #991b1b); }
+    .phi-nga .bk-btn { background: linear-gradient(135deg, #096886, #064e67); }
+    .cta-community { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); border-radius: 16px; padding: 18px; margin-top: 6px; }
+    .cta-community h4 { font-size: 16px; margin: 0 0 6px; color: #ffcf7a; }
+    .cta-community p { font-size: 13px; color: #d7ecf4; margin: 0 0 12px; line-height: 1.6; }
+    .cta-community .btn-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .btn-zalo { display: inline-block; padding: 11px 20px; border-radius: 999px; background: linear-gradient(135deg, #ff8a00, #f59e0b); color: #fff; font-weight: 800; font-size: 12.5px; text-decoration: none; text-transform: uppercase; letter-spacing: .04em; }
+    .btn-yt { display: inline-block; padding: 11px 20px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28); color: #fff; font-weight: 700; font-size: 12.5px; text-decoration: none; }
+    .cta-end .home-link { display: inline-block; margin-top: 18px; font-size: 12px; color: #9fd3e4; text-decoration: none; }
+    .cta-end .home-link:hover { color: #fff; text-decoration: underline; }
+
+    /* ===== MODAL THANH TOÁN ===== */
+    .modal { position: fixed; inset: 0; z-index: 90; display: none; align-items: flex-start; justify-content: center; padding: 24px 14px; background: rgba(2,20,28,.8); backdrop-filter: blur(6px); overflow-y: auto; font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; }
+    .modal.open { display: flex; }
+    .modal-box { background: #fff; color: #1e2d36; border-radius: 22px; max-width: 460px; width: 100%; padding: 22px; margin: auto; border: 2px solid rgba(255,138,0,.35); box-shadow: 0 30px 70px rgba(0,0,0,.45); }
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 14px; }
+    .modal-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #096886; }
+    .modal-title { font-family: 'Playfair Display', Georgia, serif; font-size: 22px; font-weight: 700; color: #041e2d; margin: 4px 0 0; line-height: 1.2; }
+    .modal-x { width: 32px; height: 32px; border-radius: 999px; border: 1px solid #e2e8f0; background: #f8fafc; color: #475569; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .acc-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .acc-tab { padding: 9px 8px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #475569; font-weight: 700; font-size: 11.5px; cursor: pointer; }
+    .acc-tab.active-nhung { border-color: #ff8a00; background: #fff7ed; color: #c2410c; }
+    .acc-tab.active-trang { border-color: #096886; background: #ecfeff; color: #096886; }
+    .qr-panel { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px; text-align: center; margin-bottom: 12px; }
+    .qr-box { width: 208px; height: 208px; margin: 0 auto 10px; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 6px; display: flex; align-items: center; justify-content: center; }
+    .qr-box img { width: 100%; height: 100%; object-fit: contain; }
+    .qr-rows { max-width: 300px; margin: 0 auto; font-size: 12px; color: #475569; }
+    .qr-row { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-bottom: 1px solid #e2e8f0; }
+    .qr-row:last-child { border-bottom: 0; }
+    .qr-row b { color: #0f172a; text-align: right; }
+    .qr-note { background: #ecfeff; border: 1px solid #a5f3fc; border-radius: 12px; padding: 10px 12px; font-size: 11.5px; color: #155e75; text-align: center; margin-bottom: 12px; }
+    .modal-zalo { display: block; text-align: center; padding: 12px; border-radius: 12px; background: #096886; color: #fff; font-weight: 800; font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; text-decoration: none; }
+
+    @media (min-width: 980px) {
+      #sidebar { transform: translateX(0); }
+      .rd-wrap { margin-left: 322px; padding: 30px 28px 70px; }
+      main.reader { padding: 46px 48px 52px; }
+      .rd-mobile-only { display: none; }
+      #sbBackdrop { display: none !important; }
+    }
+    @media (max-width: 979px) {
+      .rd-desktop-only { display: none !important; }
+      .rd-mobile-only { display: inline-flex; }
+      #sbBackdrop.show { display: block; }
+      .rd-brand-sub { display: none; }
+      body { font-size: 16.5px; }
+      main.reader { padding: 26px 16px 30px; border-radius: 16px; }
+      .cta-end { padding: 26px 14px 24px; }
+    }
+    @media (max-width: 520px) {
+      .rd-brand-title { font-size: 14px; max-width: 148px; }
+      .rd-actions { gap: 5px; }
+      .rd-btn { padding: 6px 8px; font-size: 11px; }
+      .rd-seg button { padding: 4px 6px; font-size: 11px; }
+    }
+    @media print {
+      header.rd-header, #sidebar, #progressBar, .rd-toplink, .cta-end, .modal { display: none !important; }
+      .rd-wrap { margin: 0; padding: 0; }
+      main.reader { box-shadow: none; border: 0; max-width: none; padding: 0; }
+    }
+  </style>
+
+<style>
+    /* ===== TRANG ĐỌC THỬ PHI DỤC ===== */
+    body.theme-light.phi-duc-reader { --heading: #7f1d1d; --accent: #b91c1c; }
+    body.theme-sepia.phi-duc-reader { --heading: #7c2d12; --accent: #b45309; }
+    body.theme-dark.phi-duc-reader { --heading: #fecaca; --accent: #fb923c; }
+    .phi-duc-reader .rd-header { background: linear-gradient(135deg, #6b1220 0%, #8f1d2c 52%, #7f1d1d 100%); border-bottom-color: rgba(254,202,202,.28); }
+    .phi-duc-reader .cta-end { background: linear-gradient(150deg, #3b0512 0%, #7f1d1d 55%, #991b1b 100%); border-color: rgba(255,180,84,.35); }
+    .phi-duc-reader #progressBar { background: linear-gradient(90deg, #ffb454, #f87171); }
+    .pd-brand-long { display: inline; }
+    @media (max-width: 979px) {
+      .pd-brand-long { display: none; }
+      .phi-duc-reader .rd-brand-title { max-width: none; overflow: visible; }
+    }
+    .pd-cover-badge { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #b91c1c; background: rgba(185,28,28,.10); border: 1px solid rgba(185,28,28,.30); padding: 6px 14px; border-radius: 999px; }
+    .pd-cover-title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(34px, 6vw, 52px); font-weight: 800; color: var(--heading); margin: 14px 0 2px; line-height: 1.05; letter-spacing: .02em; }
+    .pd-cover-sub { font-family: 'Playfair Display', Georgia, serif; font-size: 19px; font-style: italic; color: var(--accent); margin: 0 0 6px; }
+    .pd-cover-meta { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+    .pd-intro { max-width: 640px; margin: 22px auto 0; padding: 22px 22px 20px; text-align: left; border-radius: 20px; background: var(--sheet-soft); border: 1px solid var(--line); }
+    .pd-intro h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 20px; color: var(--heading); margin: 0 0 10px; text-align: center; }
+    .pd-intro p { font-size: 15px; line-height: 1.75; margin: 0 0 11px; }
+    .pd-quote { margin: 16px 0 0; padding: 14px 16px; border-left: 4px solid var(--accent); background: rgba(185,28,28,.06); border-radius: 0 12px 12px 0; font-style: italic; font-size: 14.5px; line-height: 1.7; }
+    .pd-quote cite { display: block; text-align: right; font-style: normal; font-weight: 700; font-size: 12.5px; margin-top: 6px; color: var(--heading); }
+    .du-quote { margin: 20px 0; padding: 16px 18px; border-left: 4px solid var(--accent); background: rgba(185,28,28,.06); border-radius: 0 14px 14px 0; font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 18px; line-height: 1.65; color: var(--heading); }
+    .du-quote cite { display: block; text-align: right; font-style: normal; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 8px; }
+    .pd-btn-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 4px; }
+    .pd-cta-link { display: inline-flex; align-items: center; gap: 6px; padding: 11px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--sheet); color: var(--heading); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12.5px; font-weight: 800; text-decoration: none; }
+    .pd-cta-link:hover { border-color: var(--accent); color: var(--accent); }
+    .end-cta-btn.ghost { background: var(--sheet); color: var(--heading); border: 1px solid var(--line); box-shadow: none; }
+    .end-cta-btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .bk-link { display: block; text-align: center; margin-top: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11.5px; font-weight: 800; color: #b91c1c; text-decoration: none; }
+    .bk-link:hover { text-decoration: underline; }
+    .phi-duc-reader .cta-book.phi-nga h4 { color: #08657f; }
+    @media (max-width: 520px) {
+      .pd-intro { padding: 18px 16px; }
+      .du-quote { font-size: 16px; }
+    }
+
+</style>
+</head>
+<body class="theme-light phi-duc-reader">
+
+  <header class="rd-header">
+    <div class="rd-brand">
+      <button id="toggleSidebar" class="rd-btn rd-mobile-only" title="Mở mục lục">☰ Mục lục</button>
+      <img src="../logo_enlightenment.png" alt="Logo Enlightenment">
+      <div>
+        <div class="rd-brand-title">PHI DỤC<span class="pd-brand-long"> • CHỮA LÀNH TÍNH NỮ</span></div>
+        <div class="rd-brand-sub">Tác giả: Nguyễn Anh Thái • Bản đọc thử trên phinga.net</div>
+      </div>
+    </div>
+    <div class="rd-actions">
+      <div class="rd-seg rd-desktop-only" title="Cỡ chữ">
+        <button id="fontDec">A−</button>
+        <button id="fontInc">A+</button>
+      </div>
+      <div class="rd-seg rd-desktop-only" title="Nền đọc">
+        <button onclick="setTheme('theme-light')">Sáng</button>
+        <button onclick="setTheme('theme-sepia')">Giấy</button>
+        <button onclick="setTheme('theme-dark')">Tối</button>
+      </div>
+      <a href="#mua-sach" class="rd-btn buy">📚 Mua sách Phi Dục</a>
+    </div>
+  </header>
+
+  <div id="progressBar"></div>
+  <div id="sbBackdrop"></div>
+
+  <aside id="sidebar">
+    <div class="sb-head">
+      <span>Bản Đọc Thử • 6 Chương</span>
+      <span class="sb-pill">Phi Dục</span>
+    </div>
+    <nav>
+        <a href="#cover" class="block px-3 py-2 rounded-lg hover:bg-amber-500/10 hover:text-amber-600 transition font-medium">📖 Bìa Sách &amp; Lời Ngỏ</a>
+        <a href="#chuong-1"><span class="font-semibold text-amber-700 dark:text-amber-400 mr-1.5">1.</span> TÌNH YÊU</a>
+        <a href="#chuong-2"><span class="font-semibold text-amber-700 dark:text-amber-400 mr-1.5">2.</span> KHI NÀO NGƯỜI ĐÀN ÔNG YÊU?</a>
+        <a href="#chuong-3"><span class="font-semibold text-amber-700 dark:text-amber-400 mr-1.5">3.</span> CÁI ĐÀN ÔNG THỰC SỰ CẦN LÀ GÌ?</a>
+        <a href="#chuong-19"><span class="font-semibold text-amber-700 dark:text-amber-400 mr-1.5">19.</span> TÍNH NỮ</a>
+        <a href="#chuong-20"><span class="font-semibold text-amber-700 dark:text-amber-400 mr-1.5">20.</span> GIẢI PHÓNG TÍNH NỮ</a>
+        <a href="#chuong-32"><span class="font-semibold text-amber-700 dark:text-amber-400 mr-1.5">32.</span> BUÔNG</a>
+        <a href="#chuong-ket"><span class="font-semibold text-amber-700 dark:text-amber-400 mr-1.5">✦</span> Lời Kết &amp; Tác Giả</a>
+        <a href="#mua-sach"><span class="font-semibold text-amber-700 dark:text-amber-400 mr-1.5">📚</span> Đặt Mua Sách Giấy</a>
+    </nav>
+  </aside>
+  <div class="rd-wrap">
+    <div class="rd-toplink">
+      <a href="../">← Về trang chủ phinga.net</a>
+      <span>Bản đọc thử miễn phí • Trích 6 chương</span>
+    </div>
+<main class="reader">
+<section id="cover" class="text-center mb-16 pt-4">
+        <div class="inline-block shadow-2xl rounded-2xl overflow-hidden border-2 border-amber-600/30 mb-6 max-w-sm mx-auto">
+          <img src="../bia_phi_duc.jpg" alt="Bìa sách Phi Dục - Chữa Lành Tính Nữ" class="w-full h-auto">
+        </div>
+
+        <div>
+          <span class="pd-cover-badge">Bản Đọc Thử Miễn Phí • Trích 6 Chương</span>
+          <h1 class="pd-cover-title">PHI DỤC</h1>
+          <p class="pd-cover-sub">— Chữa Lành Tính Nữ —</p>
+          <p class="pd-cover-meta">Tác giả: NGUYỄN ANH THÁI • NXB Dân Trí</p>
+        </div>
+
+        <div class="pd-intro">
+          <h2>LỜI NGỎ BẢN ĐỌC THỬ</h2>
+          <p>
+            Cuốn sách <strong>Phi Dục — Chữa Lành Tính Nữ</strong> của tác giả <strong>Nguyễn Anh Thái</strong>
+            (NXB Dân Trí) là hành trình trở về với năng lượng tính nữ nguyên sơ: mềm lỏng như nước, giàu trực giác,
+            cảm xúc và yêu thương.
+          </p>
+          <p>
+            Bản đọc thử này gồm <strong>6 chương tiêu biểu</strong> được trích từ cuốn sách đầy đủ <strong>36 chương</strong>.
+            Đây chỉ là một phần của cuốn sách — để đi trọn vẹn hành trình chữa lành, mời bạn sở hữu bản sách giấy
+            hoặc <strong>Combo 2 cuốn Phi Dục + Phi Ngã</strong> (tiết kiệm 78.000đ).
+          </p>
+          <div class="pd-btn-row" style="margin-top:14px;">
+            <a class="pd-cta-link" href="#chuong-1">📖 Bắt đầu đọc thử</a>
+            <a class="pd-cta-link" href="#mua-sach">🛒 Đặt sách giấy / Combo</a>
+            <a class="pd-cta-link" href="../doc-sach/">📘 Đọc thử sách Phi Ngã</a>
+          </div>
+          <blockquote class="pd-quote">
+            “Trong cuốn sách, từ đàn ông và phụ nữ không được dùng để chỉ tất cả đàn ông hay tất cả phụ nữ,
+            mà được dùng để chỉ hai xu hướng về tính cách, được gọi là tính nam và tính nữ.”
+            <cite>— Anh Thái</cite>
+          </blockquote>
+        </div>
+      </section>
+      <article id="chuong-1" class="mb-20 pt-8 border-t border-stone-300/60 dark:border-gray-800">
+        <div class="mb-6">
+          <span class="sans-font text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">CHƯƠNG 1</span>
+          <h2 class="chapter-title serif-title text-2xl md:text-3xl font-bold text-stone-800 dark:text-stone-100 mt-1 mb-3">TÌNH YÊU</h2>
+          <div class="w-12 h-1 bg-amber-500 rounded"></div>
+        </div>
+
+        <div class="prose">
+        <p class="drop-cap">Tình yêu là một cái gì đó rất quan trọng trong đời sống tinh thần của con người. Nếu không có tình yêu thì cuộc sống này sẽ giống như địa ngục. Và nếu địa ngục mà tràn ngập tình yêu, thì chính tình yêu ấy sẽ biến địa ngục thành thiên đường. Thiên đường hay địa ngục chỉ khác ở chỗ có tình yêu hay không mà thôi.</p>
+        <p>Bạn đã bao giờ yêu một ai đó, hay làm một điều gì đó với động lực là tình yêu. Chắc hẳn mỗi người trong chúng ta đều đã từng làm một cái gì đó với tình yêu dù là thoáng qua hay sâu sắc. Như những lần hẹn hò, vượt mưa vượt nắng để đến một nơi rất xa, nơi mà có người mình yêu. Cho dù gặp chướng ngại hay bị cách trở bởi không gian địa lý nhưng nếu tình yêu có đấy, hai người vẫn luôn tìm đến với nhau bằng một cách nào đó mà không hề than phiền về những khó khăn trên con đường tìm kiếm ấy.</p>
+        <p>Tình yêu cho con người ta một động lực rất mạnh mẽ để sống với một mối quan hệ. Mối quan hệ mà không có tình yêu thì kể cả những điều rất dễ dàng cũng trở nên khó khăn, mệt mỏi. Nếu không có tình yêu, chúng ta chỉ cần nhờ nhau lấy một món đồ gì đó thôi cũng đã cảm thấy phiền toái rồi. Nhưng chỉ cần có tình yêu thôi, bạn có thể trèo đèo lội suối, phong ba bão táp không thành vấn đề. Tình yêu ở một mức độ nào đó có thể dành tất cả cho người mình yêu, hy sinh mọi thứ cho người ấy kể cả mạng sống. Sức mạnh của tình yêu có thể khiến cho con người ta làm được những điều phi thường.</p>
+        <blockquote class="du-quote">“Thiên đường hay địa ngục chỉ khác ở chỗ có tình yêu hay không mà thôi.”<cite>— Anh Thái</cite></blockquote>
+        </div>
+
+        <div class="flex justify-between items-center mt-8 pt-4 border-t border-stone-200 dark:border-gray-800 sans-font text-xs text-stone-500">
+          <a href="#cover" class="hover:text-amber-600 flex items-center gap-1 font-semibold">← Bìa sách</a>
+          <a href="#mua-sach" class="text-amber-600 font-semibold">Mua sách giấy ↓</a>
+          <a href="#chuong-2" class="hover:text-amber-600 flex items-center gap-1 font-semibold">Chương tiếp →</a>
+        </div>
+      </article>
+      <article id="chuong-2" class="mb-20 pt-8 border-t border-stone-300/60 dark:border-gray-800">
+        <div class="mb-6">
+          <span class="sans-font text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">CHƯƠNG 2</span>
+          <h2 class="chapter-title serif-title text-2xl md:text-3xl font-bold text-stone-800 dark:text-stone-100 mt-1 mb-3">KHI NÀO NGƯỜI ĐÀN ÔNG YÊU?</h2>
+          <div class="w-12 h-1 bg-amber-500 rounded"></div>
+        </div>
+
+        <div class="prose">
+        <p class="drop-cap">Yêu không phải cảm giác thích hay rung động, thích hay rung rộng là không lâu bền, những trạng thái ấy rất khác với yêu.</p>
+        <p>Yêu chỉ xuất hiện trong trái tim một người phụ nữ khi gặp gỡ một người đàn ông, người mà đem lại cho cô ấy cảm giác được an toàn. Cũng vậy, người đàn ông rơi vào tình yêu đối với một người phụ nữ chỉ khi cô ấy đem lại cho anh ta cảm giác bình yên.</p>
+        <p>Cảm giác bình yên ấy cũng chính là cảm giác được an toàn. Cảm giác an toàn nơi phụ nữ rất dễ được khơi gợi khi cô ấy bắt gặp một người đàn ông vững vàng, vì thế phụ nữ rất dễ yêu. Còn đàn ông dễ rung động nhưng yêu thì khó khăn hơn phụ nữ bởi đàn ông chỉ có thể cảm thấy an toàn khi anh ta tự thấy mình có đủ sức mạnh.</p>
+        <p>Cách để đàn ông tự thấy mình mạnh mẽ là vượt qua những thử thách trong công cuộc chinh phục phụ nữ. Phụ nữ nào cho anh ta thử thách càng lớn, anh ấy càng khí thế để chứng tỏ và cũng là để tự kiểm chứng sức mạnh bên trong chính mình. Khoảnh khắc người đàn ông chinh phục người phụ nữ thành công, anh ấy cảm thấy mình tràn đầy sức mạnh và bình yên đến lạ, nhưng cảm giác ấy cũng sẽ qua đi. Chính vì thế để duy trì sự thỏa mãn này người đàn ông phải luôn tìm kiếm một sự chinh phục mới mẻ và nỗ lực để đạt được. Nếu một người phụ nữ mà anh ta đã chinh phục hoàn toàn, trong anh ta liền xuất hiện cảm giác chán.</p>
+        <p>Ngược lại, nếu người phụ nữ hẵng còn bí ẩn, còn nhiều điều để khám phá, chỉ khi ấy trạng thái yêu trong người đàn ông mới được duy trì thông qua những thử thách vượt qua cái tôi bên trong chính người đàn ông, càng vượt qua, anh ta càng thấy mình mạnh mẽ và càng yêu say đắm người phụ nữ ấy. Bởi nếu không có người phụ nữ ấy, thì ai mới là người đem lại cho anh cảm giác mình mạnh mẽ. Nếu không có người phụ nữ ấy, anh không biết mình thế nào cả, không biết mình khiến anh ta cảm thấy bất an ghê gớm. Chỉ khi biết mình có sức mạnh, người đàn ông mới có cảm giác an toàn, mới có trạng thái bình yên. Đàn ông không thể yêu người phụ nữ không đem lại cho anh ta cảm giác &quot;tôi mạnh mẽ&quot;, nhiều nhất anh ta chỉ có thể rung động mà thôi.</p>
+        <blockquote class="du-quote">“Người đàn ông rơi vào tình yêu đối với một người phụ nữ chỉ khi cô ấy đem lại cho anh ta cảm giác bình yên.”<cite>— Anh Thái</cite></blockquote>
+        </div>
+
+        <div class="flex justify-between items-center mt-8 pt-4 border-t border-stone-200 dark:border-gray-800 sans-font text-xs text-stone-500">
+          <a href="#chuong-1" class="hover:text-amber-600 flex items-center gap-1 font-semibold">← Chương trước</a>
+          <a href="#mua-sach" class="text-amber-600 font-semibold">Mua sách giấy ↓</a>
+          <a href="#chuong-3" class="hover:text-amber-600 flex items-center gap-1 font-semibold">Chương tiếp →</a>
+        </div>
+      </article>
+      <article id="chuong-3" class="mb-20 pt-8 border-t border-stone-300/60 dark:border-gray-800">
+        <div class="mb-6">
+          <span class="sans-font text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">CHƯƠNG 3</span>
+          <h2 class="chapter-title serif-title text-2xl md:text-3xl font-bold text-stone-800 dark:text-stone-100 mt-1 mb-3">CÁI ĐÀN ÔNG THỰC SỰ CẦN LÀ GÌ?</h2>
+          <div class="w-12 h-1 bg-amber-500 rounded"></div>
+        </div>
+
+        <div class="prose">
+        <p class="drop-cap">Cái đàn ông thực sự cần không phải là tình dục, ham muốn tình dục chỉ là bề nổi của một khát khao thầm kín và sâu xa hơn, mà ngay cả chính người đàn ông cũng có thể không nhận ra.</p>
+        <p>Nếu phụ nữ mê hoặc đàn ông bằng tình dục và dùng tình dục như một phần thưởng khiến đàn ông say sưa trong công cuộc chinh phục phụ nữ, thì rốt cuộc người mà đàn ông yêu không phải là người phụ nữ ấy mà chỉ là chính bản thân anh ta.</p>
+        <p>Cái đàn ông khát khao thực sự không phải là một người phụ nữ quyến rũ, mà là một người phụ nữ khiến anh ta rơi vào trạng thái tự quên mình, tự nguyện hy sinh bản thân với người mà họ cảm thấy hoàn toàn xứng đáng. Khi ấy, đối với anh ta, tình dục không còn quan trọng nữa.</p>
+        <p>Phẩm chất ở người phụ nữ khiến người đàn ông hy sinh chỉ có thể là đẹp, cái đẹp về hình thể, đường nét chỉ là yếu tố ban đầu, tùy thuộc vào thẩm mỹ của mỗi người, còn cái quyết định người đàn ông có rơi vào trạng thái quên mình hay không lại là cái đẹp trong cách hành xử và thái độ sống của người phụ nữ ấy. Nếu cô gái nói anh phải bảo vệ em, anh phải hy sinh cho em, thì anh không, hoặc anh miễn cưỡng làm vì tình dục. Nhưng nếu cô gái nói em sẽ cố gắng độc lập, anh không cần hy sinh cho em, việc của anh là phải hạnh phúc, vậy thì có thể người đàn ông này sẽ rơi vào trạng thái tự quên mình.</p>
+        <blockquote class="du-quote">“Cái đàn ông khát khao thực sự không phải là một người phụ nữ quyến rũ, mà là một người phụ nữ khiến anh ta rơi vào trạng thái tự quên mình.”<cite>— Anh Thái</cite></blockquote>
+        </div>
+
+        <div class="flex justify-between items-center mt-8 pt-4 border-t border-stone-200 dark:border-gray-800 sans-font text-xs text-stone-500">
+          <a href="#chuong-2" class="hover:text-amber-600 flex items-center gap-1 font-semibold">← Chương trước</a>
+          <a href="#mua-sach" class="text-amber-600 font-semibold">Mua sách giấy ↓</a>
+          <a href="#chuong-19" class="hover:text-amber-600 flex items-center gap-1 font-semibold">Chương tiếp →</a>
+        </div>
+      </article>
+      <article id="chuong-19" class="mb-20 pt-8 border-t border-stone-300/60 dark:border-gray-800">
+        <div class="mb-6">
+          <span class="sans-font text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">CHƯƠNG 19</span>
+          <h2 class="chapter-title serif-title text-2xl md:text-3xl font-bold text-stone-800 dark:text-stone-100 mt-1 mb-3">TÍNH NỮ</h2>
+          <div class="w-12 h-1 bg-amber-500 rounded"></div>
+        </div>
+
+        <div class="prose">
+        <p class="drop-cap">Nếu đàn ông thích tận hưởng cảm giác chinh phục phụ nữ, thì ngược lại, phụ nữ thích tận hưởng cảm giác quy phục đàn ông. Chỉ có điều, anh ta có xứng đáng để quy phục hay không mà thôi.</p>
+        <p>Những định kiến về sự quy phục có thể khiến bạn cảm thấy thấp kém một cách đáng hổ thẹn, thậm chí là nhục nhã. Nhưng ngay cả khi không cần đàn ông, trạng thái quy phục vẫn mang một ý nghĩa rất quan trọng trên hành trình chữa lành tính nữ.</p>
+        <p>Trạng thái quy phục khiến cho bạn trở nên mềm lỏng, bởi mềm lỏng nên không thể bị tổn thương, cũng bởi mềm lỏng mà không phải chịu những cú sốc. Năng lượng tính nữ mềm lỏng như nước, tuy mềm nhưng có khi lại rất mạnh mẽ để xoay chuyển tình thế. Từ mặt biển phẳng lặng có thể biến thành những con sóng lớn, quét sạch bay mọi rác rưởi phiền não. Nước tuy mềm lỏng, nhưng nóng có thể bốc hơi theo gió, lạnh có thể sắc sảo như băng, sẵn sàng biến hóa muôn hình vạn trạng, dễ dàng thích nghi mà không mất đi bản chất. Nước luôn chảy chỗ trũng, không leo lên cao mà phủ phục dưới thấp, âm thầm nhưng thiết yếu, nuôi dưỡng sự sống với tình yêu bao la, không bao giờ cạn kiệt. Năng lượng tính nữ bên trong mỗi người cũng vậy.</p>
+        <p>Có những truyền thống trọng nam khinh nữ khiến người phụ nữ mặc cảm với những đặc tính bên trong mình. Thay vì xuống thấp, cô ấy trèo lên cao để rồi ngã đau. Thay vì cho phép mình được quy phục trước một người đàn ông xứng đáng, cô ấy lại giành lấy vị trí của anh ta. Thay vì lấy nhu thắng cương, cô ấy lấy cương thắng cương để rồi cả hai cùng thương tổn. Cô ấy có thể nghĩ rằng, trở nên cứng rắn để tự bảo vệ mình là điều tốt. Có bao giờ cô ấy tự hỏi, tận sâu bên trong trái tim của một người phụ nữ, được mềm yếu phải chăng mới là hạnh phúc?</p>
+        <p>Nếu một người phụ nữ không buông được cái tôi xuống để có thể hạ mình biết ơn và sùng kính, cô ấy sẽ không thể thấy được điều thiêng liêng bên trong chính mình.</p>
+        <blockquote class="du-quote">“Phụ nữ không thực sự đam mê quyền lực. Cho dù ở trên vạn người, cô ấy vẫn muốn ở dưới một người đàn ông.”<cite>— Anh Thái</cite></blockquote>
+        </div>
+
+        <div class="flex justify-between items-center mt-8 pt-4 border-t border-stone-200 dark:border-gray-800 sans-font text-xs text-stone-500">
+          <a href="#chuong-3" class="hover:text-amber-600 flex items-center gap-1 font-semibold">← Chương trước</a>
+          <a href="#mua-sach" class="text-amber-600 font-semibold">Mua sách giấy ↓</a>
+          <a href="#chuong-20" class="hover:text-amber-600 flex items-center gap-1 font-semibold">Chương tiếp →</a>
+        </div>
+      </article>
+      <article id="chuong-20" class="mb-20 pt-8 border-t border-stone-300/60 dark:border-gray-800">
+        <div class="mb-6">
+          <span class="sans-font text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">CHƯƠNG 20</span>
+          <h2 class="chapter-title serif-title text-2xl md:text-3xl font-bold text-stone-800 dark:text-stone-100 mt-1 mb-3">GIẢI PHÓNG TÍNH NỮ</h2>
+          <div class="w-12 h-1 bg-amber-500 rounded"></div>
+        </div>
+
+        <div class="prose">
+        <p class="drop-cap">Bên trong mỗi người đều có cả tính nam và tính nữ, nếu phần nam nổi trội hơn được gọi là người nam tính, nếu phần tính nữ nổi trội hơn được gọi là người nữ tính. Có người đàn ông nhiều tính nữ và cũng có những người phụ nữ nhiều tính nam, cuộc sống luôn muôn màu, nhưng những màu sắc thiên lệch luôn tự tìm đến với nhau để trở nên hài hòa hơn trong bức tranh tổng thể của tạo hóa. Cũng vậy, đàn ông và phụ nữ luôn tìm đến nhau để bù đắp phần thiếu sót và cân bằng năng lượng tính nam và tính nữ bên trong mỗi người, giúp cho người kia không bị rơi vào trạng thái cực đoan.</p>
+        <p>Tính nữ cực đoan sẽ thành mất lý trí. Tính nam cực đoan sẽ thành mù cảm xúc. Cực đoan toàn bộ sẽ thành vô tri, vô giác. Nếu cực đoan như thế, hai người sẽ trở nên hoàn toàn phụ thuộc vào nhau để sống, không có khả năng nào cho sự tự do cả. Không có tự do thì không có hạnh phúc đích thực, bởi sâu bên trong mỗi người luôn ẩn chứa một nỗi bất an, lo lắng sợ hãi vô thường sẽ cướp mất người kia.</p>
+        <p>Tính nữ được giải phóng chỉ khi bạn giải quyết được tất cả những nỗi âu lo sợ hãi còn tồn đọng bên trong tâm hồn. Vì sợ hãi khiến bạn không dám thả lỏng lý trí để cho phép cảm xúc thật được diễn ra bên trong trái tim mình. Nếu không dám sống thật như thế, cảm xúc luôn bị ức chế, dẫn đến tính nữ trong bạn cũng bị kìm hãm. Tính nữ chính là sự nhạy cảm, việc phải gồng lên để phòng thủ bằng lý trí, bằng sự mưu toan lo tính trước cuộc sống có quá nhiều điều hiểm nguy, sẽ làm cho sự nhạy cảm cũng như tính nữ trong bạn bị chai lỳ. Cuộc sống mà thiếu đi tính nhạy cảm là một cuộc sống không trọn vẹn. Bởi sống không là gì ngoài sự nhạy cảm, cái gì không biết cảm, cái đó là chết. Sống mà như nửa chết khiến bạn luôn cảm thấy hối tiếc một cái gì đó mơ hồ, từng ngày từng giờ trôi qua dường như đang phí hoài, không thực sự có ý nghĩa. Vẻ đẹp tính nữ bên trong tâm hồn người phụ nữ cũng vì thế mà dần mai một.</p>
+        <p>Biết rằng, lý trí mưu toan khiến cho tính nữ trong bạn mệt mỏi, nhưng bạn không dám buông lỏng lý trí của mình trừ phi có một người đem lại cho bạn cảm giác thực sự an toàn, đó chính là người tính nam. Người tính nữ gặp được người tính nam, như cá gặp nước, cô ấy bắt đầu được nếm trải hương vị khi được sống là chính mình, hay còn gọi là hương vị của tình yêu, hương vị này khiến cô ấy lưu luyến và cũng hy sinh rất nhiều. Nhưng như đã nói, cô ấy vẫn không thể hạnh phúc trọn vẹn ở chỗ dù sao hai người vẫn là những cá thể tách rời, có thể mất nhau bất kỳ lúc nào. Tình yêu có đấy nhưng ghen tuông cũng có đấy, sự sở hữu và nỗi sợ mất có đấy, khiến cô ấy lại phải gồng lên một lần nữa để bảo vệ hạnh phúc của chính mình, dòng chảy tính nữ lại một lần nữa bị ngăn chặn. Cho nên tình yêu hiện hữu, nhưng đau khổ cũng hiện hữu như cái giá phải trả của mật ngọt.</p>
+        <p>Vậy có cách nào để một người phụ nữ có thể giải phóng tính nữ trong mình mà không bị dằn vặt bởi nỗi đau? Điều đó chỉ có thể khi người phụ nữ ấy thấu hiểu được nỗi đau bên trong chính mình, thấy rõ được cách vận hành của những xung đột năng lượng bên trong cô ấy, cho phép nó được bộc lộ bên trong trái tim, để ngắm nhìn và chỉ khi ngắm nhìn và cảm nhận một cách thực sự chăm chú, cô ấy mới nhận ra đằng sau nỗi đau ấy là cội nguồn của năng lượng tính nữ với vẻ đẹp huy hoàng và nội lực khủng khiếp của nó. Ngay khi một người phụ nữ tự khai sáng chính mình, thì bên trong cốt lõi tâm hồn cô ấy, tính nữ đã gặp tính nam, trạng thái hợp nhất xuất hiện, năng lượng được bung tỏa và rung động ở tần số cao nhất. Khi người phụ nữ đã phát hiện ra người đàn ông bên trong cô ấy, cô ấy không còn phụ thuộc người đàn ông bên ngoài kia nữa. Thay vì phụ thuộc, cô ấy đơn giản yêu, yêu trong tự do, yêu một cách vô điều kiện. Khi tính nam có đấy, sự tự tin có đấy, năng lượng tính nữ liền được giải phóng như nước vỡ đê, như sông vỡ đập, tuôn chảy một cách tự nhiên như nó vốn là. Dòng chảy của tình yêu và niềm hạnh phúc tự thân sẽ cuốn đi sạch sẽ, không có bất kỳ nỗi sợ hãi nào còn sót lại.</p>
+        <p>Phương pháp và các bước giải phóng tính nữ bắt đầu với những nỗi sợ hãi. Sợ hãi là chướng ngại tương đối dễ dàng để vượt qua, loại bỏ nỗi sợ hãi một cách khá đơn giản là chỉ cần không cho nỗi sợ hãi ngừng rung động trong trái tim và đối diện với nó, nó sẽ tự tiêu ma đi.</p>
+        <p>Nếu bạn đang trong một mối quan hệ yêu đương, người kia chính là tấm gương để bạn soi vào và nhận biết chính dòng năng lượng đang tuôn chảy trong mình, cho dù đó là năng lượng gì đi chăng nữa. Bạn không cần phải cố nữ tính hay cố nam tính, chỉ cần cho phép để những năng lượng tiềm ẩn được trỗi dậy. Nếu năng lượng tính nữ trỗi dậy thì để nó trỗi dậy cho hết, nếu năng lượng tính nam trỗi dậy thì để nó trỗi dậy cho hết. Khi những bế tắc được giải phóng theo cách như thế, mọi thứ sẽ tự đâu vào đấy.</p>
+        <blockquote class="du-quote">“Tính nữ được giải phóng chỉ khi bạn giải quyết được tất cả những nỗi âu lo sợ hãi còn tồn đọng bên trong tâm hồn.”<cite>— Anh Thái</cite></blockquote>
+        </div>
+
+        <div class="flex justify-between items-center mt-8 pt-4 border-t border-stone-200 dark:border-gray-800 sans-font text-xs text-stone-500">
+          <a href="#chuong-19" class="hover:text-amber-600 flex items-center gap-1 font-semibold">← Chương trước</a>
+          <a href="#mua-sach" class="text-amber-600 font-semibold">Mua sách giấy ↓</a>
+          <a href="#chuong-32" class="hover:text-amber-600 flex items-center gap-1 font-semibold">Chương tiếp →</a>
+        </div>
+      </article>
+      <article id="chuong-32" class="mb-20 pt-8 border-t border-stone-300/60 dark:border-gray-800">
+        <div class="mb-6">
+          <span class="sans-font text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">CHƯƠNG 32</span>
+          <h2 class="chapter-title serif-title text-2xl md:text-3xl font-bold text-stone-800 dark:text-stone-100 mt-1 mb-3">BUÔNG</h2>
+          <div class="w-12 h-1 bg-amber-500 rounded"></div>
+        </div>
+
+        <div class="prose">
+        <p class="drop-cap">Buông không phải là vứt bỏ, mà buông là cầm lên được thì đặt xuống được. Buông không phải là chia tay, mà buông là yêu được thì chán được. Như vậy, buông mà chúng ta đang nói đến không phải là một hành động mà là một khả năng phản ánh tinh thần tự do.</p>
+        <p>Bạn khổ vì bị ám ảnh bởi một hình bóng ai đó hay một điều gì đó và được khuyên rằng hãy buông đi, những lời khuyên đó là vô ích bởi nếu buông được thì đã không thành vấn đề. Lúc này, thay vì cố gắng nỗ lực để buông, bạn có thể chấp nhận thái độ níu bám như bản năng trong mỗi con người, nếu níu thì cứ níu cho chặt, bám cho chắc, có khổ thì khổ trọn vẹn như thể không có gì khác ngoài nỗi khổ ấy, và chỉ quan sát, ngắm nhìn, gặm nhấm nỗi khổ ấy một cách toàn bộ, lúc ấy nỗi khổ sẽ cảm thấy đủ với chính nó và nó sẽ tự bỏ bạn mà một đi không trở lại, chứ không phải bạn là người quyết định buông bỏ nỗi khổ ấy.</p>
+        <blockquote class="du-quote">“Nếu bạn không buông được một nỗi niềm thì hãy để nỗi niềm đó buông bạn.”<cite>— Anh Thái</cite></blockquote>
+        </div>
+
+        <div class="flex justify-between items-center mt-8 pt-4 border-t border-stone-200 dark:border-gray-800 sans-font text-xs text-stone-500">
+          <a href="#chuong-20" class="hover:text-amber-600 flex items-center gap-1 font-semibold">← Chương trước</a>
+          <a href="#mua-sach" class="text-amber-600 font-semibold">Mua sách giấy ↓</a>
+          <a href="#chuong-ket" class="hover:text-amber-600 flex items-center gap-1 font-semibold">Lời kết →</a>
+        </div>
+      </article>
+      <article id="chuong-ket" class="mb-20 pt-8 border-t border-stone-300/60 dark:border-gray-800">
+        <div class="mb-6">
+          <span class="sans-font text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">LỜI KẾT</span>
+          <h2 class="chapter-title serif-title text-2xl md:text-3xl font-bold text-stone-800 dark:text-stone-100 mt-1 mb-3">LỜI KẾT &amp; TÁC GIẢ</h2>
+          <div class="w-12 h-1 bg-amber-500 rounded"></div>
+        </div>
+
+        <div class="end-block">
+          <p class="end-lead">Bạn đã đi tới dòng cuối cùng của bản đọc thử này.</p>
+
+          <div class="author-card">
+            <div class="author-ava">N</div>
+            <div>
+              <div class="a-name">Nguyễn Anh Thái</div>
+              <div class="a-role">Tác giả cuốn <strong>Phi Dục — Chữa Lành Tính Nữ</strong> (NXB Dân Trí) và <strong>Phi Ngã — Khổ Đau Không Trở Lại</strong> (NXB Thanh Niên, 2022)<br>Người sáng lập Nhóm Khai Sáng Vô Thức</div>
+            </div>
+          </div>
+
+          <div class="author-links">
+            <a href="mailto:anhthaiphinga@gmail.com">Email tác giả</a>
+            <a href="https://zalo.me/g/hjq2jotsedc9dtedeh3y" target="_blank" rel="noopener">Nhóm Khai Sáng Vô Thức</a>
+          </div>
+
+          <div class="end-note">
+            <div class="en-kicker">Đây chỉ là một phần của cuốn sách</div>
+            <p>
+              Những chương bạn vừa đọc là <strong>bản trích đọc thử</strong> từ cuốn <strong>Phi Dục — Chữa Lành Tính Nữ</strong> (NXB Dân Trí).
+              Bản đầy đủ gồm <strong>36 chương</strong> — phần còn lại của hành trình chữa lành tính nữ nằm trong <strong>bản sách giấy</strong>
+              để bạn đọc chậm, gạch chân và thực hành mỗi ngày.
+            </p>
+            <p>
+              Nếu cuốn sách này giúp bạn thấy mình rõ hơn, cách <strong>ủng hộ tác giả</strong> thiết thực nhất là sở hữu bản sách giấy.
+              Mỗi cuốn sách giấy được mua là một cuốn sách nữa có thể được viết cho cộng đồng.
+            </p>
+            <div class="end-btn-row">
+              <button class="end-cta-btn" onclick="openOrderForm('phiduc')">📚 Đặt Mua Sách Giấy Phi Dục — 228.000đ</button>
+              <button class="end-cta-btn gift" onclick="openOrderForm('combo')">📦 Mua Combo 2 Cuốn (Phi Dục + Phi Ngã) — 400.000đ</button>
+              <a class="end-cta-btn ghost" href="../doc-sach/">📖 Đọc thử sách Phi Ngã →</a>
+            </div>
+            <p class="end-cta-sub">Điền tên, số điện thoại và địa chỉ nhận sách — đơn hàng được xác nhận qua Zalo hoặc điện thoại. Combo 2 cuốn tiết kiệm 78.000đ.</p>
+          </div>
+
+          <p class="colophon">
+            <strong>Phi Dục — Chữa Lành Tính Nữ</strong> • Nguyễn Anh Thái<br>
+            Nhà xuất bản Dân Trí
+          </p>
+        </div>
+
+        <div class="flex justify-between items-center mt-8 pt-4 border-t border-stone-200 dark:border-gray-800 sans-font text-xs text-stone-500">
+          <a href="#chuong-32" class="hover:text-amber-600 flex items-center gap-1 font-semibold">← Chương 32</a>
+          <a href="#mua-sach" class="text-amber-600 font-semibold">Mua sách giấy ↓</a>
+        </div>
+      </article>
+      <!-- CTA CHỐT SALE CUỐI SÁCH -->
+      <footer class="cta-end" id="mua-sach">
+        <span class="cta-badge">Đây Là Một Phần Của Cuốn Sách</span>
+        <h3>Bạn vừa đọc bản trích<br><em>của cuốn Phi Dục</em></h3>
+        <p class="lead">
+          Những chương trên đây chỉ là <strong>bản đọc thử</strong> trích từ cuốn sách
+          <strong>Phi Dục — Chữa Lành Tính Nữ</strong> (NXB Dân Trí) của tác giả Nguyễn Anh Thái.
+          Muốn đọc trọn vẹn 36 chương và thực hành chữa lành tính nữ mỗi ngày, cách ủng hộ tác giả thiết thực nhất
+          là sở hữu <strong>bản sách giấy</strong> — hoặc mua <strong>Combo 2 cuốn</strong> cùng cuốn Phi Ngã để tiết kiệm 78.000đ.
+        </p>
+
+        <div class="cta-books single">
+          <div class="cta-book phi-duc single-book">
+            <img src="../bia_phi_duc.jpg" alt="Bìa sách Phi Dục - Chữa Lành Tính Nữ">
+            <div class="bk-info">
+              <div class="bk-tag">NXB Dân Trí • Bản đầy đủ 36 chương</div>
+              <h4>PHI DỤC</h4>
+              <div class="bk-sub">— Chữa Lành Tính Nữ —</div>
+              <p class="bk-desc">Bản sách giấy đầy đủ của cuốn bạn vừa đọc thử — đóa hồng đỏ giúp bạn trút bỏ gánh nặng gồng gánh, chữa lành tổn thương tiềm thức và sống an yên đúng bản tính tự nhiên.</p>
+              <div class="bk-price">228.000 VNĐ</div>
+              <button class="bk-btn big" onclick="openOrderForm('phiduc')">📚 Đặt Mua Sách Giấy Phi Dục ➔</button>
+              <p class="bk-note">Đặt hàng trong 30 giây • Xác nhận qua Zalo/điện thoại<br>Chuyển khoản QR hoặc theo hướng dẫn trong đơn</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-upsell">
+          <span class="up-tag">Mua Kèm • Tiết Kiệm 78.000đ</span>
+          <h4>Combo 2 cuốn: Phi Dục + Phi Ngã — chỉ 400.000đ</h4>
+          <p class="up-desc">
+            Nhiều người đọc <strong>Phi Dục</strong> xong thì muốn đọc thêm <strong>Phi Ngã — Khổ Đau Không Trở Lại</strong> (NXB Thanh Niên, 250.000đ):
+            cuốn sách giúp nhìn thấu bản ngã, buông bỏ sự kiểm soát và tìm thấy sự tự do đích thực bên trong.
+            Mua lẻ hai cuốn 478.000đ — mua combo chỉ còn <strong>400.000đ</strong>. Bạn cũng có thể đọc thử Phi Ngã miễn phí trước khi quyết định.
+          </p>
+          <div class="cta-books">
+            <div class="cta-book phi-nga">
+              <img src="../bia_phi_nga.jpg" alt="Bìa sách Phi Ngã - Khổ Đau Không Trở Lại">
+              <div class="bk-info">
+                <div class="bk-tag">NXB Thanh Niên, 2022</div>
+                <h4>PHI NGÃ</h4>
+                <div class="bk-sub">— Khổ Đau Không Trở Lại —</div>
+                <p class="bk-desc">Nhìn thấu cơ chế vô thức và bản ngã, buông bỏ sự kiểm soát để sống tự do, bình an.</p>
+                <div class="bk-price">250.000 VNĐ</div>
+                <button class="bk-btn" onclick="openOrderForm('phinga')">Mua Sách Phi Ngã ➔</button>
+                <a class="bk-link" href="../doc-sach/">📖 Đọc thử Phi Ngã miễn phí →</a>
+              </div>
+            </div>
+
+            <div class="cta-book combo">
+              <img src="../bia_phi_nga.jpg" alt="Combo 2 cuốn Phi Ngã + Phi Dục">
+              <div class="bk-info">
+                <div class="bk-tag">Bán chạy nhất • Tiết kiệm 78.000đ</div>
+                <h4>COMBO 2 CUỐN</h4>
+                <div class="bk-sub">— Phi Dục + Phi Ngã —</div>
+                <p class="bk-desc">Trọn bộ đôi của tác giả: chữa lành tính nữ (Phi Dục) và nhìn thấu bản ngã (Phi Ngã). Giá lẻ 478.000đ.</p>
+                <div class="bk-price">400.000 VNĐ</div>
+                <button class="bk-btn" onclick="openOrderForm('combo')">📦 Đặt Combo 2 Cuốn ➔</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-community">
+          <h4>💬 Bước tiếp theo: Đồng hành cùng Nhóm Khai Sáng Vô Thức</h4>
+          <p>
+            Tham gia cộng đồng để thảo luận sau khi đọc, nhận thông báo Workshop Zoom trực tiếp cùng tác giả
+            Nguyễn Anh Thái và các bài giảng mới mỗi tuần.
+          </p>
+          <div class="btn-row">
+            <a class="btn-zalo" href="https://zalo.me/g/hjq2jotsedc9dtedeh3y" target="_blank" rel="noopener">💬 Vào Nhóm Khai Sáng Vô Thức ➔</a>
+            <a class="btn-yt" href="https://www.youtube.com/@khaisangvothuc" target="_blank" rel="noopener">▶ YouTube Khai Sáng Vô Thức</a>
+          </div>
+        </div>
+
+        <a class="home-link" href="../">← Về trang chủ phinga.net để xem thêm</a>
+      </footer>
+    </main>
+  </div>
+
+  <!-- MODAL THANH TOÁN -->
+  <div class="modal" id="paymentModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker">Thanh Toán Chuyển Khoản Tự Động</div>
+          <h3 class="modal-title" id="modal_product_name">Cuốn Sách: Phi Dục - Chữa Lành Tính Nữ</h3>
+        </div>
+        <button class="modal-x" onclick="closePaymentModal()">✕</button>
+      </div>
+
+      <div class="acc-tabs">
+        <button id="tab_tk1" class="acc-tab active-nhung" onclick="switchAccount('nhung')">VCB • Vũ Tuyết Nhung</button>
+        <button id="tab_tk2" class="acc-tab" onclick="switchAccount('trang')">TCB • Phạm Thu Trang</button>
+      </div>
+
+      <div class="qr-panel">
+        <div class="qr-box"><img id="qr_image" src="" alt="Mã VietQR"></div>
+        <div class="qr-rows">
+          <div class="qr-row"><span>Ngân hàng:</span><b id="txt_bank">Vietcombank</b></div>
+          <div class="qr-row"><span>Số tài khoản:</span><b id="txt_stk">0021001915794</b></div>
+          <div class="qr-row"><span>Chủ tài khoản:</span><b id="txt_name">VU TUYET NHUNG</b></div>
+          <div class="qr-row"><span>Số tiền:</span><b id="txt_amount">228.000 VNĐ</b></div>
+          <div class="qr-row"><span>Nội dung CK:</span><b id="txt_memo">SACH PHIDUC</b></div>
+        </div>
+      </div>
+
+      <div class="qr-note">💡 Quét mã QR bằng App ngân hàng bất kỳ để tự động điền đúng số tiền và nội dung chuyển khoản.</div>
+
+      <a class="modal-zalo" href="https://zalo.me/g/hjq2jotsedc9dtedeh3y" target="_blank" rel="noopener">ĐÃ CHUYỂN KHOẢN ➔ VÀO NHÓM ZALO XÁC NHẬN</a>
+    </div>
+  </div>
+
+  <script>
+    // ===== THEME / FONT / PROGRESS =====
+    (function () {
+      var savedTheme = localStorage.getItem('phinga_reader_theme');
+      if (savedTheme) { setTheme(savedTheme); }
+      var savedFont = parseFloat(localStorage.getItem('phinga_reader_font') || '0');
+      if (savedFont >= 14 && savedFont <= 24) { document.body.style.fontSize = savedFont + 'px'; }
+
+      var fontSize = savedFont || 17.5;
+      document.getElementById('fontInc').addEventListener('click', function () {
+        if (fontSize < 24) { fontSize += 1; document.body.style.fontSize = fontSize + 'px'; localStorage.setItem('phinga_reader_font', fontSize); }
+      });
+      document.getElementById('fontDec').addEventListener('click', function () {
+        if (fontSize > 14) { fontSize -= 1; document.body.style.fontSize = fontSize + 'px'; localStorage.setItem('phinga_reader_font', fontSize); }
+      });
+
+      window.addEventListener('scroll', function () {
+        var el = document.documentElement;
+        var max = el.scrollHeight - el.clientHeight;
+        var pct = max > 0 ? (el.scrollTop / max) * 100 : 0;
+        document.getElementById('progressBar').style.width = pct + '%';
+      });
+
+      var sidebar = document.getElementById('sidebar');
+      var backdrop = document.getElementById('sbBackdrop');
+      document.getElementById('toggleSidebar').addEventListener('click', function () {
+        sidebar.classList.toggle('open');
+        backdrop.classList.toggle('show');
+      });
+      backdrop.addEventListener('click', function () {
+        sidebar.classList.remove('open');
+        backdrop.classList.remove('show');
+      });
+      sidebar.querySelectorAll('nav a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          if (window.innerWidth < 980) { sidebar.classList.remove('open'); backdrop.classList.remove('show'); }
+        });
+      });
+    })();
+
+    function setTheme(name) {
+      document.body.classList.remove('theme-light', 'theme-sepia', 'theme-dark');
+      document.body.classList.add(name);
+      localStorage.setItem('phinga_reader_theme', name);
+    }
+
+    // ===== THANH TOÁN VIETQR =====
+    var currentProduct = { name: 'Cuốn Sách: Phi Dục - Chữa Lành Tính Nữ', price: 228000, memo: 'SACH PHIDUC' };
+    var currentAccount = 'nhung';
+    var accounts = {
+      nhung: { bankCode: 'VCB', bankName: 'Vietcombank (PGD Trần Khát Chân)', stk: '0021001915794', name: 'VU TUYET NHUNG' },
+      trang: { bankCode: 'TCB', bankName: 'Techcombank', stk: '19035427634018', name: 'PHAM THU TRANG' }
+    };
+    function openPaymentModal(productName, price, memoPrefix) {
+      currentProduct = { name: productName, price: price, memo: memoPrefix };
+      document.getElementById('modal_product_name').innerText = productName;
+      document.getElementById('txt_amount').innerText = price.toLocaleString('vi-VN') + ' VNĐ';
+      updateQR();
+      document.getElementById('paymentModal').classList.add('open');
+    }
+    function closePaymentModal() {
+      document.getElementById('paymentModal').classList.remove('open');
+    }
+    function switchAccount(acc) {
+      currentAccount = acc;
+      var tab1 = document.getElementById('tab_tk1'), tab2 = document.getElementById('tab_tk2');
+      tab1.className = 'acc-tab' + (acc === 'nhung' ? ' active-nhung' : '');
+      tab2.className = 'acc-tab' + (acc === 'trang' ? ' active-trang' : '');
+      updateQR();
+    }
+    function updateQR() {
+      var acc = accounts[currentAccount];
+      var qrUrl = 'https://img.vietqr.io/image/' + acc.bankCode + '-' + acc.stk + '-compact2.png?amount=' + currentProduct.price +
+        '&addInfo=' + encodeURIComponent(currentProduct.memo) + '&accountName=' + encodeURIComponent(acc.name);
+      document.getElementById('txt_bank').innerText = acc.bankName;
+      document.getElementById('txt_stk').innerText = acc.stk;
+      document.getElementById('txt_name').innerText = acc.name;
+      document.getElementById('txt_memo').innerText = currentProduct.memo;
+      document.getElementById('qr_image').src = qrUrl;
+    }
+    document.getElementById('paymentModal').addEventListener('click', function (e) {
+      if (e.target === this) { closePaymentModal(); }
+    });
+  </script>
+  <script src="/order.js"></script>
+</body>
+</html>

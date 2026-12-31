@@ -187,6 +187,7 @@
 
 
 
+
     /* ===== LỜI KẾT & TÁC GIẢ ===== */
     .end-block { font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; }
     .end-block .end-lead { margin: 0 0 6px; font-size: 15px; line-height: 1.75; color: var(--text); }
@@ -206,6 +207,10 @@
     .colophon { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11.5px; color: var(--muted); margin: 18px 0 0; line-height: 1.65; }
     .end-btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .end-cta-btn.gift { background: linear-gradient(135deg, #0e7490, #076682); box-shadow: 0 12px 24px -10px rgba(7,102,130,.55); }
+    .end-cta-btn.ghost { background: var(--sheet); color: var(--heading); border: 1px solid var(--line); box-shadow: none; }
+    .end-cta-btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .bk-link { display: block; text-align: center; margin-top: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11.5px; font-weight: 800; color: #b91c1c; text-decoration: none; }
+    .bk-link:hover { text-decoration: underline; }
     .cta-upsell { margin: 6px 0 22px; padding: 20px 18px; border-radius: 18px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.18); text-align: left; }
     .cta-upsell .up-tag { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #fff; background: linear-gradient(135deg, #ea580c, #f59e0b); padding: 4px 11px; border-radius: 999px; }
     .cta-upsell h4 { font-family: 'Playfair Display', Georgia, serif; font-size: 22px; color: #ffcf7a; margin: 9px 0 6px; line-height: 1.25; }
@@ -1067,6 +1072,7 @@
             <div class="end-btn-row">
               <button class="end-cta-btn" onclick="openOrderForm('phinga')">📚 Đặt Mua Sách Giấy Phi Ngã — 250.000đ</button>
               <button class="end-cta-btn gift" onclick="openOrderForm('combo')">📦 Mua Combo 2 Cuốn (Phi Ngã + Phi Dục) — 400.000đ</button>
+              <a class="end-cta-btn ghost" href="../doc-sach-phi-duc/">📖 Đọc thử sách Phi Dục (miễn phí) →</a>
             </div>
             <p class="end-cta-sub">Điền tên, số điện thoại và địa chỉ nhận sách — đơn hàng được xác nhận qua Zalo hoặc điện thoại. Combo 2 cuốn tiết kiệm 78.000đ.</p>
           </div>
@@ -1126,6 +1132,7 @@
                 <p class="bk-desc">Trút bỏ gánh nặng gồng gánh, chữa lành tổn thương tiềm thức và sống an yên đúng bản tính tự nhiên.</p>
                 <div class="bk-price">228.000 VNĐ</div>
                 <button class="bk-btn" onclick="openOrderForm('phiduc')">Mua Sách Phi Dục ➔</button>
+                <a class="bk-link" href="../doc-sach-phi-duc/">📖 Đọc thử Phi Dục miễn phí →</a>
               </div>
             </div>
 
