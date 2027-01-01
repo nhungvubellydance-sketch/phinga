@@ -38,6 +38,15 @@
   .stat .s{font-size:12px;color:var(--muted);}
   .stat.warn .v{color:#b45309}
   .stat.good .v{color:var(--green)}
+  .monthly{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:14px;}
+  .monthly h2{font-size:13px;margin:0 0 8px;color:#043f54;letter-spacing:.02em;}
+  .monthly table{width:100%;border-collapse:collapse;font-size:13px;}
+  .monthly th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:4px 6px;border-bottom:1px solid var(--line);white-space:nowrap;}
+  .monthly td{padding:6px 6px;border-bottom:1px dashed #e2e8f0;font-weight:600;white-space:nowrap;}
+  .monthly tr:last-child td{border-bottom:none;}
+  .monthly td.num,.monthly th.num{text-align:right;font-variant-numeric:tabular-nums;}
+  .monthly .total-row td{font-weight:800;color:#043f54;border-top:2px solid var(--line);}
+  .monthly .muted{color:var(--muted);font-weight:500;font-size:13px;}
   /* filters */
   .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;}
   .tabs{display:flex;gap:6px;flex-wrap:wrap;}
@@ -131,6 +140,11 @@
     <div id="confirmPanel"></div>
 
     <div class="stats" id="stats"></div>
+
+    <div class="monthly" id="monthlyCard">
+      <h2>📊 Số Sách Bán Được Theo Tháng (đơn đã thanh toán)</h2>
+      <div id="monthlyTable"></div>
+    </div>
 
     <div class="filters">
       <div class="tabs" id="tabs">
@@ -295,21 +309,62 @@
   function todayKey(){ return new Date().toLocaleDateString('en-CA', {timeZone:'Asia/Ho_Chi_Minh'}); }
   function monthKey(){ var k = todayKey(); return k.slice(0,7); }
 
+  function bookUnits(product){
+    var s = String(product||'').toLowerCase();
+    if(s.indexOf('combo') >= 0) return { phiduc:1, phinga:1, total:2 };
+    if(s.indexOf('phi dục') >= 0 || s.indexOf('phi duc') >= 0) return { phiduc:1, phinga:0, total:1 };
+    if(s.indexOf('phi ngã') >= 0 || s.indexOf('phi nga') >= 0) return { phiduc:0, phinga:1, total:1 };
+    return { phiduc:0, phinga:0, total:0 };
+  }
+
+  function renderMonthly(){
+    var groups = {};
+    state.orders.forEach(function(o){
+      if(o.status === 'Hủy' || !o.paid) return;
+      var dk = vnDateKey(o.orderDate);
+      var mk = dk ? dk.slice(0,7) : 'khac';
+      if(!groups[mk]) groups[mk] = { orders:0, total:0, phiduc:0, phinga:0, amount:0 };
+      var g = groups[mk];
+      var u = bookUnits(o.product);
+      g.orders++; g.total += u.total; g.phiduc += u.phiduc; g.phinga += u.phinga; g.amount += Number(o.amount || 0);
+    });
+    var keys = Object.keys(groups).sort().reverse();
+    var el = document.getElementById('monthlyTable');
+    if(!el) return;
+    if(!keys.length){
+      el.innerHTML = '<div class="muted">Chưa có đơn nào đã thanh toán.</div>';
+      return;
+    }
+    var tot = { orders:0, total:0, phiduc:0, phinga:0, amount:0 };
+    var rows = keys.map(function(k){
+      var g = groups[k];
+      tot.orders += g.orders; tot.total += g.total; tot.phiduc += g.phiduc; tot.phinga += g.phinga; tot.amount += g.amount;
+      var label = k === 'khac' ? 'Khác' : (k.slice(5,7) + '/' + k.slice(0,4));
+      return '<tr><td>Tháng ' + label + '</td><td class="num">' + g.orders + '</td><td class="num"><b>' + g.total + '</b></td><td class="num">' + g.phiduc + '</td><td class="num">' + g.phinga + '</td><td class="num">' + vnd(g.amount) + '</td></tr>';
+    }).join('');
+    el.innerHTML = '<div style="overflow-x:auto;"><table><thead><tr>' +
+      '<th>Tháng</th><th class="num">Đơn</th><th class="num">Tổng cuốn</th><th class="num">Phi Dục</th><th class="num">Phi Ngã</th><th class="num">Doanh thu</th>' +
+      '</tr></thead><tbody>' + rows +
+      '<tr class="total-row"><td>Tổng tất cả</td><td class="num">' + tot.orders + '</td><td class="num">' + tot.total + '</td><td class="num">' + tot.phiduc + '</td><td class="num">' + tot.phinga + '</td><td class="num">' + vnd(tot.amount) + '</td></tr>' +
+      '</tbody></table></div>';
+  }
+
   function renderStats(){
     var today = todayKey(), month = monthKey();
-    var revToday = 0, cntToday = 0, revMonth = 0, cntMonth = 0, waitCnt = 0, waitAmt = 0, paidNotShip = 0, shipped = 0;
+    var revToday = 0, cntToday = 0, booksToday = 0, revMonth = 0, cntMonth = 0, booksMonth = 0, waitCnt = 0, waitAmt = 0, paidNotShip = 0, shipped = 0;
     state.orders.forEach(function(o){
       if(o.status === 'Hủy') return;
       var dk = vnDateKey(o.orderDate);
-      if(dk === today){ cntToday++; if(o.paid) revToday += o.amount; }
-      if(dk.slice(0,7) === month){ cntMonth++; if(o.paid) revMonth += o.amount; }
+      var u = bookUnits(o.product);
+      if(dk === today){ cntToday++; if(o.paid){ revToday += o.amount; booksToday += u.total; } }
+      if(dk.slice(0,7) === month){ cntMonth++; if(o.paid){ revMonth += o.amount; booksMonth += u.total; } }
       if(!o.paid && !o.shipped){ waitCnt++; waitAmt += o.amount; }
       if(o.paid && !o.shipped) paidNotShip++;
       if(o.shipped) shipped++;
     });
     $('stats').innerHTML =
-      '<div class="stat good"><div class="k">Hôm nay</div><div class="v">' + vnd(revToday) + '</div><div class="s">' + cntToday + ' đơn đặt hôm nay (đã TT)</div></div>' +
-      '<div class="stat"><div class="k">Tháng này</div><div class="v">' + vnd(revMonth) + '</div><div class="s">' + cntMonth + ' đơn trong tháng (đã TT)</div></div>' +
+      '<div class="stat good"><div class="k">Hôm nay</div><div class="v">' + vnd(revToday) + '</div><div class="s">' + booksToday + ' cuốn • ' + cntToday + ' đơn hôm nay (đã TT)</div></div>' +
+      '<div class="stat"><div class="k">Tháng này</div><div class="v">' + vnd(revMonth) + '</div><div class="s">' + booksMonth + ' cuốn • ' + cntMonth + ' đơn trong tháng (đã TT)</div></div>' +
       '<div class="stat warn"><div class="k">Chờ chuyển khoản</div><div class="v">' + waitCnt + '</div><div class="s">' + vnd(waitAmt) + ' chưa đối chiếu</div></div>' +
       '<div class="stat"><div class="k">Đã TT • chưa gửi</div><div class="v">' + paidNotShip + '</div><div class="s">cần đóng gói & gửi</div></div>' +
       '<div class="stat"><div class="k">Đã gửi sách</div><div class="v">' + shipped + '</div><div class="s">đơn hoàn tất</div></div>';
@@ -344,6 +399,7 @@
 
   function render(){
     renderStats();
+    renderMonthly();
     var list = filteredOrders();
     if(!list.length){
       $('ordersList').innerHTML = '<div class="empty">Không có đơn nào trong mục này' + (state.orders.length ? '' : ' — khi khách điền form đặt mua, đơn sẽ tự hiện ở đây.') + '</div>';
